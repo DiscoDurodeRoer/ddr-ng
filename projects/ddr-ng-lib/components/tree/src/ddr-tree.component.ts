@@ -8,6 +8,7 @@ import {
   Signal,
   OutputEmitterRef,
   effect,
+  inject,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { DdrTranslatePipe } from 'ddr-ng/translate';
@@ -39,9 +40,15 @@ export class DdrTreeComponent<T> {
   readonly selectAction: OutputEmitterRef<DdrAction<T>> = output<DdrAction<T>>();
   readonly clickNode: OutputEmitterRef<T> = output<T>();
 
+  // Árbol padre cuando este árbol es un nivel anidado (null en el árbol raíz)
+  private parentTree: DdrTreeComponent<unknown> | null = inject(DdrTreeComponent, { optional: true, skipSelf: true });
+
   constructor() {
     effect(() => {
-      this.setOpenRecursive(this.nodes(), this.open());
+      // Solo el árbol raíz aplica el input open a todo el árbol; los niveles anidados respetan el open de cada nodo
+      if (!this.parentTree) {
+        this.setOpenRecursive(this.nodes(), this.open());
+      }
     });
   }
 
@@ -68,6 +75,11 @@ export class DdrTreeComponent<T> {
   }
 
   onClickNode(event: MouseEvent, node: DdrTreeNode<T>) {
+    // Los clicks en las acciones (ddr-button-split) no deben llegar al nodo
+    const target = event?.target as Element | null;
+    if (target?.closest?.('.ddr-tree__container__node__actions')) {
+      return;
+    }
     if (this.canClick()) {
       event?.stopPropagation();
       this.clickNode.emit(node.data!);

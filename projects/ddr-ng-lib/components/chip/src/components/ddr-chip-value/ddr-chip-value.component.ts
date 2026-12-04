@@ -25,7 +25,8 @@ export class DdrChipValueComponent {
     this.clickValue.emit(this.value());
   }
 
-  onDelete() {
+  onDelete($event?: MouseEvent) {
+    $event?.stopPropagation();
     if (this.canDelete()) {
       this.delete.emit(this.value());
     }

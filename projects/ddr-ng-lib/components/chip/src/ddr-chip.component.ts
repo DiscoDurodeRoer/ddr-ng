@@ -40,6 +40,9 @@ export class DdrChipComponent implements FormValueControl<string[]> {
 
   public valueInput: WritableSignal<string> = signal('');
 
+  // Texto del input antes del último evento input (para saber si estaba vacío al pulsar Backspace)
+  private previousValueInput: string = '';
+
   constructor() {
     effect(() => {
       if (this.maxValues() > 0 && untracked(() => this.value().length) > 0) {
@@ -50,12 +53,14 @@ export class DdrChipComponent implements FormValueControl<string[]> {
 
   onInput(event: Event) {
     const input = event.target as HTMLInputElement;
+    this.previousValueInput = this.valueInput();
     this.valueInput.set(input.value);
   }
 
   onInsertElement() {
     const maxValues = this.maxValues();
     if (
+      !this.readonly() &&
       this.valueInput() &&
       !this.value().find((v: string) => v == this.valueInput()) &&
       (!maxValues || this.value().length < maxValues)
@@ -64,6 +69,7 @@ export class DdrChipComponent implements FormValueControl<string[]> {
       this.insertValue.emit(this.valueInput());
     }
     this.valueInput.set('');
+    this.previousValueInput = '';
     this.getValues.emit(this.value()!);
   }
 
@@ -81,7 +87,10 @@ export class DdrChipComponent implements FormValueControl<string[]> {
   }
 
   removeLastElement() {
-    if (!this.valueInput() && this.value().length > 0) {
+    // Solo se elimina el último valor si el campo ya estaba vacío antes de pulsar Backspace
+    const wasEmpty = !this.previousValueInput;
+    this.previousValueInput = this.valueInput();
+    if (!this.readonly() && wasEmpty && !this.valueInput() && this.value().length > 0) {
       const lastValue = this.value()[this.value().length - 1];
       this.value.update((value: string[]) => value.slice(0, -1));
       this.removeValue.emit(lastValue);
@@ -94,6 +103,9 @@ export class DdrChipComponent implements FormValueControl<string[]> {
   }
 
   onDelete(value: string) {
+    if (this.readonly()) {
+      return;
+    }
     this.removeValue.emit(value);
     this.value.update((values: string[]) =>
       values.filter((v: string) => v != value),

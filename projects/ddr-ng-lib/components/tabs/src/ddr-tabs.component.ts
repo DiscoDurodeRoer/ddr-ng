@@ -41,6 +41,9 @@ export class DdrTabsComponent implements AfterViewInit {
   }
 
   openByIndex(index: number) {
-    this.open(this.tabsItems()[index]);
+    const tab = this.tabsItems()[index];
+    if (tab) {
+      this.open(tab);
+    }
   }
 }

@@ -3,6 +3,7 @@ import {
   Component,
   ViewEncapsulation,
   inject,
+  OnDestroy,
   OnInit,
   input,
   output,
@@ -79,7 +80,7 @@ import { DdrOrientationDetail, DdrPositionDetail } from 'ddr-ng/types';
     ]),
   ],
 })
-export class DdrDetailComponent implements OnInit {
+export class DdrDetailComponent implements OnInit, OnDestroy {
   
   public readonly constants: DdrConstantsService = inject(DdrConstantsService);
   public readonly ddrDetailService: DdrDetailService = inject(DdrDetailService);
@@ -103,5 +104,9 @@ export class DdrDetailComponent implements OnInit {
     setTimeout(() => {
       this.close.emit(true);
     }, 600);
+  }
+
+  ngOnDestroy(): void {
+    this.ddrDetailService.remove(this.id());
   }
 }

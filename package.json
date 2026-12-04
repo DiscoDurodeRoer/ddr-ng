@@ -13,7 +13,10 @@
     "start-library": "ng serve --watch --port 5200",
     "install-library-local": "ng build ddr-ng-lib && npm i ./dist/ddr-ng",
     "publish": "npm run test-build-library && cd dist && npm publish ddr-ng",
-    "build-documentation": "ng build --aot --configuration=production"
+    "build-documentation": "ng build --aot --configuration=production",
+    "build-mcp": "npm --prefix projects/ddr-ng-mcp run build",
+    "test-mcp": "npm --prefix projects/ddr-ng-mcp test",
+    "check-docs": "npm --prefix projects/ddr-ng-mcp run check-docs"
   },
   "private": true,
   "dependencies": {

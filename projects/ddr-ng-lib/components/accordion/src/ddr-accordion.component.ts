@@ -50,7 +50,10 @@ export class DdrAccordionComponent implements AfterViewInit {
   public openAccordion: WritableSignal<boolean> = signal<boolean>(this.open());
 
   constructor() {
-    effect(() => this.openAccordion.set(this.open()));
+    effect(() => {
+      this.openAccordion.set(this.open());
+      this.state.set(this.open() ? 'open' : 'close');
+    });
   }
 
   ngAfterViewInit() {

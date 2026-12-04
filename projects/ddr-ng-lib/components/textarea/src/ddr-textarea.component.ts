@@ -66,8 +66,8 @@ export class DdrTextareaComponent implements FormValueControl<string> {
   readonly keyPressed: OutputEmitterRef<string> = output<string>();
   readonly blur: OutputEmitterRef<void> = output<void>();
 
-  readonly templateValid: Signal<TemplateRef<any> | null> = contentChild.required<TemplateRef<any> | null>('templateValid');
-  readonly templateErrors: Signal<TemplateRef<any> | null> = contentChild.required<TemplateRef<any> | null>('templateErrors');
+  readonly templateValid: Signal<TemplateRef<any> | null | undefined> = contentChild<TemplateRef<any> | null>('templateValid');
+  readonly templateErrors: Signal<TemplateRef<any> | null | undefined> = contentChild<TemplateRef<any> | null>('templateErrors');
 
   readonly textarea = viewChild.required<ElementRef<HTMLTextAreaElement>>('textarea');
 

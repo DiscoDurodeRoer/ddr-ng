@@ -468,6 +468,33 @@ $color-warning: #b4894b;
     }
   }
 
+  ddr-datepicker {
+    .ddr-datepicker {
+      &__calendar {
+        background-color: $primary;
+        border: 1px solid $input-border-color;
+        color: $panel-color;
+      }
+
+      &__nav:not(:disabled):hover,
+      &__day:not(.ddr-datepicker__day--empty):not(:disabled):hover {
+        background-color: $surface;
+      }
+
+      &__day {
+        &--today {
+          border-color: $input-border-color;
+        }
+
+        &--selected,
+        &--selected:hover {
+          background-color: $selected !important;
+          color: $text-color-secondary;
+        }
+      }
+    }
+  }
+
   ddr-badge-pill {
 
     display: inline-block;

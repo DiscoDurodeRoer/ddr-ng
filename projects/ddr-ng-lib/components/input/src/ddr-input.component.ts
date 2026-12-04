@@ -149,7 +149,7 @@ export class DdrInputComponent implements FormValueControl<string> {
 
     const errors: WithOptionalFieldTree<ValidationError>[] = [];
 
-    if (validity.valueMissing || !this.value()) errors.push(new RequiredValidationError());
+    if (validity.valueMissing || (this.required() && !this.value())) errors.push(new RequiredValidationError());
     if (validity.tooShort) errors.push(new MinLengthValidationError(this.minLength()!));
     if (validity.tooLong) errors.push(new MaxLengthValidationError(this.maxLength()!));
     if (validity.patternMismatch) errors.push(new PatternValidationError(this.pattern()[0]));

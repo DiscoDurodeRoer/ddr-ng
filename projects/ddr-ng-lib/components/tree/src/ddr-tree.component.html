@@ -43,7 +43,6 @@
         @if (node.open && node.children && node.children.length > 0) {
           <ddr-tree class="pe-0"
             [border]="border()"
-            [open]="node.open"
             [canClick]="canClick()"
             [nodes]="node.children"
             [actionsOnlyLeafs]="actionsOnlyLeafs()"

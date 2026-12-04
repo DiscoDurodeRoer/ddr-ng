@@ -29,6 +29,8 @@ export * from './components/input-group/src/ddr-input-group.component';
 export * from './components/input-password/src/ddr-input-password.component';
 // input-password
 export * from './components/input-file/src/ddr-input-file.component';
+// datepicker
+export * from './components/datepicker/src/ddr-datepicker.component';
 // login
 export * from './login/src/ddr-login.component';
 // modal

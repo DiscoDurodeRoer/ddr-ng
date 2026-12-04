@@ -1,0 +1,130 @@
+.ddr-datepicker {
+  position: relative;
+  min-width: 100px;
+
+  &--selectionable {
+    ddr-input-group {
+      input {
+        cursor: pointer;
+      }
+    }
+  }
+
+  &__calendar {
+    position: absolute;
+    top: calc(100% - 10px);
+    left: 0;
+    z-index: 999;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 10px;
+    border-radius: 8px;
+    user-select: none;
+
+    &--inline,
+    &--touch {
+      position: static;
+    }
+
+    &--inline {
+      display: inline-flex;
+    }
+
+    &--touch {
+      border: none !important;
+      font-size: 1.1rem;
+
+      .ddr-datepicker__month {
+        flex: 1 1 280px;
+        width: auto;
+      }
+    }
+  }
+
+  &__month {
+    width: 280px;
+  }
+
+  &__header {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  &__selectors {
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+
+    ddr-dropdown {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ddr-dropdown {
+      min-width: 0;
+    }
+
+    .ddr-input {
+      margin-bottom: 0;
+    }
+  }
+
+  &__nav,
+  &__day {
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  &__nav,
+  &__nav-space {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  &__nav {
+    border-radius: 50%;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+
+  &__weekday {
+    font-size: 0.8rem;
+    padding: 4px 0;
+  }
+
+  &__day {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 0;
+
+    &--empty {
+      cursor: default;
+    }
+
+    &--disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  // touchUI: el calendario va dentro de un ddr-modal
+  &__modal {
+    .ddr-modal__content .card-body {
+      overflow: visible;
+    }
+  }
+}

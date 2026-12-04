@@ -362,6 +362,14 @@ export const routes: Routes = [
         }
     },
     {
+        path: 'ddr-datepicker',
+        loadComponent: () => import('./showcase/datepicker-showcase/datepicker-showcase.component').then(c => c.DatepickerShowcaseComponent),
+        data: {
+            title: 'Datepicker',
+            type: 'component'
+        }
+    },
+    {
         path: 'ddr-nested-property',
         loadComponent: () => import('./showcase/nested-property-showcase/nested-property-showcase.component').then(c => c.NestedPropertyShowcaseComponent),
         data: {

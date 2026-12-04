@@ -1,0 +1,8 @@
+<ddr-datepicker
+    [label]="'datepicker.label' | ddrTranslate"
+    [placeholder]="'datepicker.placeholder' | ddrTranslate"
+    [formField]="datepickerForm.date" />
+
+<div class="mt-2">
+    <span>{{'datepicker.value' | ddrTranslate}}: {{datepickerForm.date().value() | date: 'dd/MM/yyyy'}}</span>
+</div>

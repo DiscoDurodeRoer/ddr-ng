@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ddr-ng": {
+      "command": "node",
+      "args": ["projects/ddr-ng-mcp/dist/server/index.js"],
+      "env": {
+        "DDR_NG_MCP_LANG": "es"
+      }
+    }
+  }
+}

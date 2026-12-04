@@ -25,7 +25,7 @@
       [attr.aria-label]="label() ? null : ariaLabel()"
       [attr.placeholder]="placeholder()"
       [attr.autocomplete]="autocomplete()"
-      [attr.required]="required()"
+      [attr.required]="required() || null"
       [attr.name]="name() ? name() : null"
       [readonly]="readonly()"
       [attr.pattern]="pattern().length ? pattern()[0].source : null"

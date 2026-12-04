@@ -160,6 +160,12 @@ export const MENU_ITEMS: DdrTreeNode<any>[] = [
             }
           },
           {
+            "name": "Datepicker",
+            "data": {
+              "route": "/ddr-datepicker"
+            }
+          },
+          {
             "name": "Dropdown",
             "data": {
               "route": "/ddr-dropdown"

@@ -3,10 +3,12 @@ import {
   ModelSignal,
   OnInit,
   ViewEncapsulation,
+  effect,
   inject,
   input,
   model,
   output,
+  untracked,
 } from '@angular/core';
 import { DdrButtonComponent } from 'ddr-ng/components/button';
 import { FormValueControl } from '@angular/forms/signals';
@@ -35,7 +37,26 @@ export class DdrButtonMultipleComponent implements OnInit, FormValueControl<stri
 
   public value: ModelSignal<string> = model<string>('');
 
+  constructor() {
+    // Si los botones (o showSelectedButton) llegan después del init, se autoselecciona el primero.
+    // value se lee sin rastrear: solo se selecciona si sigue vacío, sin pisar un valor ya elegido.
+    effect(() => {
+      this.buttons();
+      this.showSelectedButton();
+      untracked(() => this.selectFirstButton());
+    });
+  }
+
   ngOnInit(): void {
+    this.selectFirstButton();
+  }
+
+  clickButton(button: DdrButtonSelectable) {
+    this.value.set(button.value);
+    this.action.emit(button);
+  }
+
+  private selectFirstButton(): void {
     if (
       this.showSelectedButton() &&
       this.buttons().length > 0 &&
@@ -43,10 +64,5 @@ export class DdrButtonMultipleComponent implements OnInit, FormValueControl<stri
     ) {
       this.value.set(this.buttons()[0].value);
     }
-  }
-
-  clickButton(button: DdrButtonSelectable) {
-    this.value.set(button.value);
-    this.action.emit(button);
   }
 }

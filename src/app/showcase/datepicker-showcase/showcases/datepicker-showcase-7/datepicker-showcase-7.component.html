@@ -1,0 +1,11 @@
+<form [formGroup]="datepickerForm">
+    <ddr-datepicker
+        [label]="'datepicker.label' | ddrTranslate"
+        [placeholder]="'datepicker.placeholder' | ddrTranslate"
+        name="datepicker-7"
+        formControlName="date" />
+
+    <div class="mt-2">
+        <span>{{'datepicker.value' | ddrTranslate}}: {{datepickerForm.value.date | date: 'dd/MM/yyyy'}}</span>
+    </div>
+</form>

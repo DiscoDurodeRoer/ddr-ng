@@ -1,0 +1,49 @@
+{
+  "name": "ddr-ng-mcp",
+  "version": "22.0.3",
+  "description": "MCP server with the full documentation of the ddr-ng Angular library (components, directives, pipes, services, examples, themes and changelog)",
+  "type": "module",
+  "bin": {
+    "ddr-ng-mcp": "dist/server/index.js"
+  },
+  "main": "dist/server/index.js",
+  "files": [
+    "dist/server",
+    "data",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run generate",
+    "generate": "node dist/generator/generate.js",
+    "test": "node scripts/smoke-test.mjs",
+    "check-docs": "node dist/generator/check-docs.js",
+    "start": "node dist/server/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/server/index.js"
+  },
+  "keywords": [
+    "ddr-ng",
+    "angular",
+    "mcp",
+    "model-context-protocol",
+    "claude"
+  ],
+  "author": {
+    "name": "Fernando Ureña",
+    "url": "https://www.ddr-ng.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DiscoDurodeRoer/ddr-ng"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~6.0.3"
+  }
+}

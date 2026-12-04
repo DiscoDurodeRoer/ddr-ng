@@ -34,10 +34,17 @@ export class DdrToastComponent {
   public orientation!: DdrOrientationToast;
 
   closeToast(index: number) {
-    const toast: DdrToast = this.toasts[index];
+    const toast: DdrToast | undefined = this.toasts[index];
+    if (!toast) {
+      return;
+    }
     toast.rendered = false;
     setTimeout(() => {
-      this.toasts.splice(index, 1);
+      // Se busca la referencia al eliminar: los índices pueden haber cambiado durante la animación
+      const currentIndex: number = this.toasts.indexOf(toast);
+      if (currentIndex !== -1) {
+        this.toasts.splice(currentIndex, 1);
+      }
       this.changeDetectorRef.detectChanges();
     }, 195);
   }

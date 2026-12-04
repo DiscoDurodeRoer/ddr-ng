@@ -15,6 +15,7 @@ import {
   contentChild,
   computed,
   inject,
+  untracked,
 } from '@angular/core';
 import { DdrButtonComponent } from 'ddr-ng/components/button';
 import { NgTemplateOutlet } from '@angular/common';
@@ -56,19 +57,24 @@ export class DdrStepsComponent implements FormValueControl<number>, AfterViewIni
   public canJump: WritableSignal<boolean> = signal<boolean>(false);
   public stepsLength = computed(() => this.steps()?.length || 0);
 
+  // Indica que el último cambio de value viene de un salto en vertical que deja abiertos los pasos validados
+  private keepStepsOpened: boolean = false;
+
   constructor() {
     effect(() => this.canJump.set(
       (this.canJumpStep() || !this.showButtons()) &&
       !(this.openAll() && this.vertical())
     ));
     effect(() => {
+      const keepStepsOpened = this.keepStepsOpened;
+      this.keepStepsOpened = false;
       if (
         this.steps() &&
         !this.openAll() &&
         this.value()
       ) {
         for (const step of this.steps()) {
-          step.open.set(step.step() == this.value());
+          step.open.set(step.step() == this.value() || (keepStepsOpened && untracked(step.open)));
         }
       }
     });
@@ -92,10 +98,8 @@ export class DdrStepsComponent implements FormValueControl<number>, AfterViewIni
 
   goToStep(step: DdrStepComponent) {
     if (this.canJump() && this.value() != step.step()) {
-      if (
-        !this.vertical() ||
-        !this.steps()[this.value() - 1].canGoNext()
-      ) {
+      this.keepStepsOpened = this.vertical() && this.steps()[this.value() - 1].canGoNext();
+      if (!this.keepStepsOpened) {
         this.steps()[this.value() - 1].open.set(false);
       }
       this.value.set(step.step());

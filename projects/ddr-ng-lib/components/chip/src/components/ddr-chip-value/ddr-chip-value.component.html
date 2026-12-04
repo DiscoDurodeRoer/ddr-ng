@@ -2,7 +2,7 @@
   [class.ddr-chip-value--can-delete]="canDelete()" 
   (click)="onClickValue($event)">
   @if(canDelete()){
-    <i class="ddr-chip-value__icon bi bi-x-circle" (click)="onDelete()"></i> 
+    <i class="ddr-chip-value__icon bi bi-x-circle" (click)="onDelete($event)"></i> 
   }
   <span class="ddr-chip-value__value">{{ value() }}</span>
 </div>

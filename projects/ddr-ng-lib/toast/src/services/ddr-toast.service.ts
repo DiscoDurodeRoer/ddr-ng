@@ -69,10 +69,11 @@ export class DdrToastService {
       rendered: true
     };
 
-    let toasts: DdrToast[] = this.ddrToastComponent.instance.toasts;
+    // Solo cuentan los toasts visibles: los que ya se están cerrando no deben volver a cerrarse
+    const toasts: DdrToast[] = this.ddrToastComponent.instance.toasts.filter((t: DdrToast) => t.rendered);
 
     if (toasts.length >= this._maxToasts) {
-      this.ddrToastComponent.instance.closeToast(0);
+      this.closeToast(this.ddrToastComponent.instance.toasts.indexOf(toasts[0]));
     }
 
     this.ddrToastComponent.instance.toasts = [...this.ddrToastComponent.instance.toasts, toast];
@@ -80,7 +81,7 @@ export class DdrToastService {
 
     setTimeout(() => {
       if (toast.rendered) {
-        this.closeToast(0);
+        this.closeToast(this.ddrToastComponent.instance.toasts.indexOf(toast));
       }
     }, this._timeOut);
 

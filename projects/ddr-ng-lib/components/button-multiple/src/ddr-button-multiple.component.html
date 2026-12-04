@@ -13,7 +13,7 @@
        />
     }
     @if (buttons().length > 1) {
-      @for (button of buttons(); track button; let index = $index) {
+      @for (button of buttons(); track button.value; let index = $index) {
         <ddr-button [class]="{
           'ddr-button-multiple__selected': showSelectedButton() && value() == button.value,
           'ddr-button-multiple__first-button': index == 0,

@@ -28,10 +28,11 @@ export class DdrSpinnerBlockDirective {
   private createSpinner(): void {
     if (!this.spinnerRef) {
       this.spinnerRef = this.viewContainerRef.createComponent(DdrSpinnerComponent);
-      this.spinnerRef.instance.pathImg.set(this.spinnerPathImg());
       this.spinnerRef.instance.embedded.set(true);
       this.renderer.appendChild(this.el.nativeElement, this.spinnerRef.location.nativeElement);
     }
+    // Se actualiza siempre para reflejar cambios de spinnerPathImg con el spinner visible
+    this.spinnerRef.instance.pathImg.set(this.spinnerPathImg());
   }
 
   private removeSpinner(): void {
