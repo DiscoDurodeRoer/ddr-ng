@@ -89,8 +89,10 @@ export class DdrInputNumberComponent implements AfterViewInit, FormValueControl<
     effect(() => {
       const input = this.ddrInput().input().nativeElement;
       if (input) {
-        input.min = this.min() ? this.min()!.toString() : '';
-        input.max = this.max() ? this.max()!.toString() : '';
+        const min = this.min();
+        const max = this.max();
+        input.min = min !== undefined && min !== null ? min.toString() : '';
+        input.max = max !== undefined && max !== null ? max.toString() : '';
       }
     })
   }
@@ -126,7 +128,12 @@ export class DdrInputNumberComponent implements AfterViewInit, FormValueControl<
   }
 
   private minimunValue() {
-    return Math.min(this.min() ?? Infinity, this.max() ?? Infinity, 0)
+    const min = this.min();
+    // Con un mínimo positivo, el vacío no puede quedar por debajo de él
+    if (min !== undefined && min !== null && min > 0) {
+      return min;
+    }
+    return Math.min(min ?? Infinity, this.max() ?? Infinity, 0)
   }
 
 }

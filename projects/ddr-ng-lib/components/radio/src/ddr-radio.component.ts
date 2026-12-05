@@ -28,24 +28,21 @@ export class DdrRadioComponent<T> implements FormValueControl<T | null> {
   }
 
   private selectValue(value: T | null) {
-    if (value) {
-      const optionFound = this.options().find(s => this.compareFn()(value, s.value));
-      if (optionFound) {
-        optionFound.selected = true;
-        this.value.set(value);
-      }
-    } else {
-      this.options().forEach(op => op.selected = false);
-    }
+    const hasValue = value !== null && value !== undefined;
+    this.options().forEach(option => option.selected = hasValue && this.compareFn()(value, option.value));
   }
 
   onclickRadio($event?: DdrSelectItem<T>) {
-    if ($event && this.value() != $event.value) {
-      this.options().map(option => option.selected = false)
-      $event.selected = true;
+    if ($event && !this.isSelected($event)) {
+      this.options().forEach(option => option.selected = option === $event);
       this.value.set($event.value);
       this.clickRadio.emit(this.value()!);
     }
+  }
+
+  private isSelected(option: DdrSelectItem<T>): boolean {
+    const value = this.value();
+    return value !== null && value !== undefined && this.compareFn()(value, option.value);
   }
 
 }

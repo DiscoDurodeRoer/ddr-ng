@@ -1,0 +1,24 @@
+<ul>
+    @for(item of data() | ddrPaginator: page() : pageSize(); track item){
+        <li>{{item}}</li>
+    }
+</ul>
+
+<ddr-paginator
+    [(page)]="page"
+    [(pageSize)]="pageSize"
+    [totalItems]="data().length"
+    [showNavigation]="true"
+    [showSummary]="true"
+    [allowChangePageSize]="true"
+    [showGoToPage]="true"
+    [pageSizeValues]="[5, 10, 20]"
+    labelPrevious="paginator.custom.previous"
+    labelNext="paginator.custom.next"
+    labelOf="paginator.custom.of"
+    labelItems="paginator.custom.items"
+    labelPageSize="paginator.custom.page.size"
+    labelGoToPage="paginator.custom.go.to.page"
+    labelButtonGoToPage="paginator.custom.button.go.to.page"
+    pageSizeName="page-size-15"
+    goToPageName="go-to-page-15" />

@@ -25,6 +25,7 @@ import { DdrNoDataComponent } from 'ddr-ng/components/no-data';
 import { DdrThemeService } from 'ddr-ng/services/theme';
 import { DdrAction, DdrSelectItem } from 'ddr-ng/models';
 import { DdrTheme } from 'ddr-ng/types';
+import { VERSION } from '../../version';
 
 @Component({
   selector: 'app-header',
@@ -75,7 +76,7 @@ export class HeaderComponent implements OnInit {
   ];
   public themeActual: DdrTheme = 'ddr-blue';
 
-  public version: string = '22.0.3';
+  public version: string = VERSION;
   public versions: DdrSelectItem<string>[] = [];
   public components: DdrSelectItem<ItemSearch>[] = [];
   public search: string = '';
@@ -108,6 +109,11 @@ export class HeaderComponent implements OnInit {
       label: 'header.translate',
       icon: 'bi bi-translate',
       value: 'translate',
+    },
+    {
+      label: 'header.mcp',
+      icon: 'bi bi-robot',
+      value: 'mcp',
     },
     {
       label: 'header.changelog',

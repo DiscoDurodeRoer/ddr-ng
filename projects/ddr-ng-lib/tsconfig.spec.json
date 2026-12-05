@@ -2,6 +2,10 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "paths": {
+      "ddr-ng": ["./public-api.ts"],
+      "ddr-ng/*": ["./*/public-api.ts"]
+    },
     "outDir": "../../out-tsc/spec",
     "types": [
       "vitest/globals"

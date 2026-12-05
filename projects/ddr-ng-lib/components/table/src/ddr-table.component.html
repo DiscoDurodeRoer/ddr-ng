@@ -38,7 +38,7 @@
       @if (items() && items().length > 0) {
         @for (
           it of items()
-          | ddrPaginator: pageTable(): rows() : startPageZero() ; track
+          | ddrPaginator: pageItems() : rows() ; track
           index; let index = $index) {
           <tr class="ddr-table__table--body-row" 
             [class.ddr-table__table--body-row--hoveable]="canSelectItems()"
@@ -103,7 +103,7 @@
                   alignment="right"
                   [pageSizeName]="`change-page-size-${id}`"
                   [goToPageName]="`go-to-page-${id}`"
-                  (changePage)="onPageChange($event)"
+                  (pageChange)="onPageChange($event)"
                   (changePageSize)="onChangePageSize($event)"
                 />
               }

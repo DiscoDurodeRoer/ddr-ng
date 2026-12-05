@@ -1,0 +1,9 @@
+<ddr-chip  
+    [label]="'chip.example' | ddrTranslate"
+    name="chip-14"
+    [readonly]="true"
+    [(value)]="value" />
+
+<div class="mt-2">
+    <span>{{'chip.elements' | ddrTranslate}}: {{value() | json}}</span>
+</div>

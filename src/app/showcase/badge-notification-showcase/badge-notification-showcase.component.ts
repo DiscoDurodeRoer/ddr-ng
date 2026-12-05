@@ -28,214 +28,53 @@ export class BadgeNotificationShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `<ddr-button 
-    [text]="'badge.notification.text' | ddrTranslate"
-    ddrNotification 
-    [numberNotifications]="5" 
-    [limitNotifications]="9" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgeNotificationDirective } from 'ddr-ng/badge-notification';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'badge-notification-showcase-1',
-  templateUrl: './badge-notification-showcase-1.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrBadgeNotificationDirective,
-    DdrTranslatePipe
-  ]
-})
-export class BadgeNotificationShowcase1Component {}
-`
+        source: 'badge-notification-showcase/showcases/badge-notification-showcase-1/badge-notification-showcase-1.component',
       },
       {
-        htmlCode: `<ddr-button 
-    [text]="'badge.notification.text' | ddrTranslate"
-    ddrNotification 
-    [numberNotifications]="15" 
-    [limitNotifications]="9" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgeNotificationDirective } from 'ddr-ng/badge-notification';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'badge-notification-showcase-2',
-  templateUrl: './badge-notification-showcase-2.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrBadgeNotificationDirective,
-    DdrTranslatePipe
-  ],
-})
-export class BadgeNotificationShowcase2Component { }
-`
+        source: 'badge-notification-showcase/showcases/badge-notification-showcase-2/badge-notification-showcase-2.component',
       },
       {
-        htmlCode: `<ddr-button 
-    [text]="'badge.notification.text' | ddrTranslate"
-    ddrNotification 
-    [numberNotifications]="100" 
-    [limitNotifications]="99" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgeNotificationDirective } from 'ddr-ng/badge-notification';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'badge-notification-showcase-3',
-  templateUrl: './badge-notification-showcase-3.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrBadgeNotificationDirective,
-    DdrTranslatePipe
-  ]
-})
-export class BadgeNotificationShowcase3Component { }
-`
+        source: 'badge-notification-showcase/showcases/badge-notification-showcase-3/badge-notification-showcase-3.component',
       },
       {
-        htmlCode: `<i class="fs-2 bi bi-house-door-fill"
-    ddrNotification 
-    [numberNotifications]="15" 
-    [limitNotifications]="9">
-</i>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgeNotificationDirective } from 'ddr-ng/badge-notification';
-
-@Component({
-  selector: 'badge-notification-showcase-4',
-  templateUrl: './badge-notification-showcase-4.component.html',
-  imports: [
-    DdrBadgeNotificationDirective
-  ]
-})
-export class BadgeNotificationShowcase4Component {}
-`
+        source: 'badge-notification-showcase/showcases/badge-notification-showcase-4/badge-notification-showcase-4.component',
       },
       {
-        htmlCode: `<ddr-button 
-    [text]="(showNotifications() ? 'badge.notification.hide.notifications' :  'badge.notification.show.notifications') | ddrTranslate"
-    (action)="toggleNotifications()" />
-
-<i class="fs-2 bi bi-house-door-fill"
-    ddrNotification 
-    [numberNotifications]="15" 
-    [limitNotifications]="9"
-    [showNotifications]="showNotifications()">`,
-        tsCode: `import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrBadgeNotificationDirective } from 'ddr-ng/badge-notification';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'badge-notification-showcase-5',
-  templateUrl: './badge-notification-showcase-5.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrBadgeNotificationDirective,
-    DdrTranslatePipe
-  ]
-})
-export class BadgeNotificationShowcase5Component {
-
-  public showNotifications: WritableSignal<boolean> = signal<boolean>(false);
-
-  toggleNotifications() {
-    this.showNotifications.update((value) => !value);
-  }
-
-}
-`
+        source: 'badge-notification-showcase/showcases/badge-notification-showcase-5/badge-notification-showcase-5.component',
       },
       {
-        htmlCode: `<ddr-button 
-    icon="bi bi-house-door-fill"
-    [floatButton]="true"
-    ddrNotification 
-    [elementToInsert]="'button'"
-    [positionTop]="'0%'"
-    [positionRight]="'calc(0% - 10px)'"
-    [numberNotifications]="100" 
-    [limitNotifications]="99" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgeNotificationDirective } from 'ddr-ng/badge-notification';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-
-@Component({
-  selector: 'badge-notification-showcase-6',
-  templateUrl: './badge-notification-showcase-6.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrBadgeNotificationDirective
-  ]
-})
-export class BadgeNotificationShowcase6Component { }
-`
+        source: 'badge-notification-showcase/showcases/badge-notification-showcase-6/badge-notification-showcase-6.component',
       }
     ],
-    inputs: [
-      {
-        item: {
+    api: {
+      selector: 'ddrNotification',
+      inputs: [
+        {
           name: 'showNotifications',
-          description: 'badge.notification.input.shownotifications',
-          required: false,
-          default: 'true',
-          type: 'boolean'
-        }
-      },
-      {
-        item: {
+          description: 'badge.notification.input.shownotifications'
+        },
+        {
           name: 'numberNotifications',
-          description: 'badge.notification.input.numbernotifications',
-          required: false,
-          default: '0',
-          type: 'number'
-        }
-      },
-      {
-        item: {
+          description: 'badge.notification.input.numbernotifications'
+        },
+        {
           name: 'limitNotifications',
-          description: 'badge.notification.input.limitnotifications',
-          required: false,
-          default: '9',
-          type: 'number'
-        }
-      },
-      {
-        item: {
+          description: 'badge.notification.input.limitnotifications'
+        },
+        {
           name: 'elementToInsert',
-          description: 'badge.notification.input.elementtoinsert',
-          required: false,
-          default: "''",
-          type: 'string'
-        }
-      },
-      {
-        item: {
+          description: 'badge.notification.input.elementtoinsert'
+        },
+        {
           name: 'positionTop',
-          description: 'badge.notification.input.positiontop',
-          required: false,
-          default: "''",
-          type: 'string'
-        }
-      },
-      {
-        item: {
+          description: 'badge.notification.input.positiontop'
+        },
+        {
           name: 'positionRight',
-          description: 'badge.notification.input.positionright',
-          required: false,
-          default: "''",
-          type: 'string'
+          description: 'badge.notification.input.positionright'
         }
-      }
-    ],
+      ]
+    },
     styles: [
       {
         item: {

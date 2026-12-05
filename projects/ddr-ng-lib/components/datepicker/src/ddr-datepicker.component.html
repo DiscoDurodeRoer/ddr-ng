@@ -1,6 +1,7 @@
 <div class="ddr-datepicker"
-  [class.d-inline-block]="inline() || inlineCalendar()"
+  [class.d-inline-block]="inline()"
   [class.ddr-datepicker--selectionable]="!disabled()"
+  [class.ddr-datepicker--editable]="editable() && !disabled()"
   [class.ddr-datepicker--inline-calendar]="inlineCalendar()">
   @if (inlineCalendar()) {
     <ng-container [ngTemplateOutlet]="calendarTemplate" />
@@ -10,7 +11,7 @@
       [name]="name()"
       [placeholder]="placeholder()"
       [icon]="icon()"
-      [readonly]="true"
+      [readonly]="!editable()"
       [required]="required()"
       [disabled]="disabled()"
       [inline]="inline()"
@@ -23,9 +24,11 @@
       [validate]="validate()"
       [dirty]="dirtyInput()"
       [errors]="currentErrors()"
-      [value]="formattedValue()"
+      [value]="inputValue()"
+      (valueChange)="onTyped($event)"
+      (focusLost)="onFocusLost()"
       (action)="toggleCalendar()"
-      (clickInput)="toggleCalendar()">
+      (clickInput)="onClickInput()">
 
       <ng-template #templateValid>
         <ng-container [ngTemplateOutlet]="templateValidOutside()" />
@@ -44,7 +47,6 @@
         [type]="constants.MODAL.NO_BUTTONS"
         [size]="monthsCount() > 1 ? constants.SIZE.MEDIUM : constants.SIZE.SMALL"
         (close)="onCloseModal()">
-        <span modal-title>{{ label() }}</span>
         <div modal-content>
           @if (showCalendar()) {
             <ng-container [ngTemplateOutlet]="calendarTemplate" />
@@ -60,87 +62,186 @@
 <ng-template #calendarTemplate>
   <div class="ddr-datepicker__calendar"
     [class.ddr-datepicker__calendar--inline]="inlineCalendar()"
-    [class.ddr-datepicker__calendar--touch]="touchUI() && !inlineCalendar()">
-    @for (month of months(); track $index; let first = $first; let last = $last) {
-      <div class="ddr-datepicker__month">
-        <div class="ddr-datepicker__header d-flex justify-content-between align-items-center">
-          @if (first) {
+    [class.ddr-datepicker__calendar--touch]="touchUI() && !inlineCalendar()"
+    [class.ddr-datepicker__calendar--top]="orientation() === constants.ORIENTATION_DROPDOWN.TOP && !touchUI() && !inlineCalendar()">
+    @switch (viewMode()) {
+      @case ('month') {
+        <div class="ddr-datepicker__month ddr-datepicker__picker ddr-datepicker__picker--months">
+          <div class="ddr-datepicker__header d-flex justify-content-between align-items-center">
             <button type="button" class="ddr-datepicker__nav"
-              [disabled]="!canGoPrevious()"
-              [attr.aria-label]="labelPreviousMonth() | ddrTranslate"
-              (click)="previousMonth()">
+              [disabled]="!canGoPreviousYear()"
+              [attr.aria-label]="labelPreviousYear() | ddrTranslate"
+              (click)="previousYear()">
               <i class="bi bi-chevron-left" aria-hidden="true"></i>
             </button>
-          } @else {
-            <span class="ddr-datepicker__nav-space" aria-hidden="true"></span>
-          }
 
-          @if (first && (showMonthSelector() || showYearSelector())) {
-            <div class="ddr-datepicker__selectors d-flex justify-content-center">
-              @if (showMonthSelector()) {
-                <ddr-dropdown class="ddr-datepicker__select-month"
-                  [options]="monthOptions()"
-                  [value]="month.date.getMonth()"
-                  [showFilter]="false"
-                  [translate]="false"
-                  [size]="constants.SIZE.SMALL"
-                  [ariaLabel]="labelSelectMonth() | ddrTranslate"
-                  (selectItem)="onSelectMonth($event)" />
-              } @else {
-                <span class="ddr-datepicker__title fw-bold text-capitalize">{{ month.monthName }}</span>
-              }
-              @if (showYearSelector()) {
-                <ddr-dropdown class="ddr-datepicker__select-year"
-                  [options]="yearOptions()"
-                  [value]="month.date.getFullYear()"
-                  [showFilter]="false"
-                  [translate]="false"
-                  [size]="constants.SIZE.SMALL"
-                  [ariaLabel]="labelSelectYear() | ddrTranslate"
-                  (selectItem)="onSelectYear($event)" />
-              } @else {
-                <span class="ddr-datepicker__title fw-bold">{{ month.date.getFullYear() }}</span>
-              }
-            </div>
-          } @else {
-            <span class="ddr-datepicker__title fw-bold text-capitalize" aria-live="polite">{{ month.title }}</span>
-          }
+            @if (changeYear()) {
+              <div class="ddr-datepicker__title d-flex justify-content-center">
+                <ddr-button class="ddr-datepicker__title-button fw-bold"
+                  [text]="'' + pickerYear()"
+                  [border]="false"
+                  [ariaLabel]="(labelSelectYear() | ddrTranslate) + ': ' + pickerYear()"
+                  (action)="openYearView()" />
+              </div>
+            } @else {
+              <span class="ddr-datepicker__title fw-bold" aria-live="polite">{{ pickerYear() }}</span>
+            }
 
-          @if (last) {
             <button type="button" class="ddr-datepicker__nav"
-              [disabled]="!canGoNext()"
-              [attr.aria-label]="labelNextMonth() | ddrTranslate"
-              (click)="nextMonth()">
+              [disabled]="!canGoNextYear()"
+              [attr.aria-label]="labelNextYear() | ddrTranslate"
+              (click)="nextYear()">
               <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </button>
-          } @else {
-            <span class="ddr-datepicker__nav-space" aria-hidden="true"></span>
-          }
-        </div>
+          </div>
 
-        <div class="ddr-datepicker__grid">
-          @for (weekDay of weekDays(); track $index) {
-            <span class="ddr-datepicker__weekday text-capitalize" aria-hidden="true">{{ weekDay }}</span>
-          }
-          @for (cell of month.days; track $index) {
-            @if (cell) {
-              <button type="button" class="ddr-datepicker__day"
-                [class.ddr-datepicker__day--selected]="cell.selected"
-                [class.ddr-datepicker__day--today]="cell.today"
-                [class.ddr-datepicker__day--disabled]="cell.disabled"
-                [disabled]="cell.disabled"
-                [attr.aria-label]="cell.label"
-                [attr.aria-pressed]="cell.selected"
-                [attr.aria-current]="cell.today ? 'date' : null"
-                (click)="onSelectDay(cell)">
-                {{ cell.day }}
-              </button>
-            } @else {
-              <span class="ddr-datepicker__day ddr-datepicker__day--empty" aria-hidden="true"></span>
-            }
-          }
+          <ng-container [ngTemplateOutlet]="pickerGridTemplate"
+            [ngTemplateOutletContext]="{ cells: monthCells(), mode: 'month' }" />
         </div>
+      }
+      @case ('year') {
+        <div class="ddr-datepicker__month ddr-datepicker__picker ddr-datepicker__picker--years">
+          <div class="ddr-datepicker__header d-flex justify-content-between align-items-center">
+            <button type="button" class="ddr-datepicker__nav"
+              [disabled]="!canGoPreviousYears()"
+              [attr.aria-label]="labelPreviousYears() | ddrTranslate"
+              (click)="previousYears()">
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <span class="ddr-datepicker__title fw-bold" aria-live="polite">{{ yearPageTitle() }}</span>
+
+            <button type="button" class="ddr-datepicker__nav"
+              [disabled]="!canGoNextYears()"
+              [attr.aria-label]="labelNextYears() | ddrTranslate"
+              (click)="nextYears()">
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <ng-container [ngTemplateOutlet]="pickerGridTemplate"
+            [ngTemplateOutletContext]="{ cells: yearCells(), mode: 'year' }" />
+        </div>
+      }
+      @default {
+        @for (month of months(); track $index; let first = $first; let last = $last) {
+          <div class="ddr-datepicker__month">
+            <div class="ddr-datepicker__header d-flex justify-content-between align-items-center">
+              @if (first) {
+                <button type="button" class="ddr-datepicker__nav"
+                  [disabled]="!canGoPrevious()"
+                  [attr.aria-label]="labelPreviousMonth() | ddrTranslate"
+                  (click)="previousMonth()">
+                  <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+              } @else {
+                <span class="ddr-datepicker__nav-space" aria-hidden="true"></span>
+              }
+
+              @if (first && (changeMonth() || changeYear())) {
+                <div class="ddr-datepicker__title d-flex justify-content-center align-items-center" aria-live="polite">
+                  @if (changeMonth()) {
+                    <ddr-button class="ddr-datepicker__title-button ddr-datepicker__title-month fw-bold text-capitalize"
+                      [text]="month.monthName"
+                      [border]="false"
+                      [ariaLabel]="(labelSelectMonth() | ddrTranslate) + ': ' + month.monthName"
+                      (action)="openMonthView()" />
+                  } @else {
+                    <span class="ddr-datepicker__title-month fw-bold text-capitalize">{{ month.monthName }}</span>
+                  }
+                  @if (changeYear()) {
+                    <ddr-button class="ddr-datepicker__title-button ddr-datepicker__title-year fw-bold"
+                      [text]="'' + month.date.getFullYear()"
+                      [border]="false"
+                      [ariaLabel]="(labelSelectYear() | ddrTranslate) + ': ' + month.date.getFullYear()"
+                      (action)="openYearView()" />
+                  } @else {
+                    <span class="ddr-datepicker__title-year fw-bold">{{ month.date.getFullYear() }}</span>
+                  }
+                </div>
+              } @else {
+                <span class="ddr-datepicker__title fw-bold text-capitalize" aria-live="polite">{{ month.title }}</span>
+              }
+
+              @if (last) {
+                <button type="button" class="ddr-datepicker__nav"
+                  [disabled]="!canGoNext()"
+                  [attr.aria-label]="labelNextMonth() | ddrTranslate"
+                  (click)="nextMonth()">
+                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+              } @else {
+                <span class="ddr-datepicker__nav-space" aria-hidden="true"></span>
+              }
+            </div>
+
+            <div class="ddr-datepicker__grid">
+              @for (weekDay of weekDays(); track $index) {
+                <span class="ddr-datepicker__weekday text-capitalize" aria-hidden="true">{{ weekDay }}</span>
+              }
+              @for (cell of month.days; track $index) {
+                @if (cell && cell.otherMonth && !selectOtherMonths()) {
+                  <!-- Día de otro mes sólo visible: no es un botón para no añadir ruido al lector de pantalla -->
+                  <span class="ddr-datepicker__day ddr-datepicker__day--other-month" aria-hidden="true">{{ cell.day }}</span>
+                } @else if (cell) {
+                  <button type="button" class="ddr-datepicker__day"
+                    [class.ddr-datepicker__day--other-month]="cell.otherMonth"
+                    [class.ddr-datepicker__day--selected]="cell.selected"
+                    [class.ddr-datepicker__day--today]="cell.today"
+                    [class.ddr-datepicker__day--disabled]="cell.disabled"
+                    [disabled]="cell.disabled"
+                    [attr.aria-label]="cell.label"
+                    [attr.aria-pressed]="cell.selected"
+                    [attr.aria-current]="cell.today ? 'date' : null"
+                    (click)="onSelectDay(cell)">
+                    {{ cell.day }}
+                  </button>
+                } @else {
+                  <span class="ddr-datepicker__day ddr-datepicker__day--empty" aria-hidden="true"></span>
+                }
+              }
+            </div>
+          </div>
+        }
+      }
+    }
+
+    @if (showToday() || showClear()) {
+      <div class="ddr-datepicker__footer d-flex justify-content-between">
+        @if (showToday()) {
+          <ddr-button class="ddr-datepicker__footer-button ddr-datepicker__today"
+            [text]="labelToday() | ddrTranslate"
+            [size]="constants.SIZE.SMALL"
+            [disabled]="!canSelectToday()"
+            (action)="selectToday()" />
+        }
+        @if (showClear()) {
+          <ddr-button class="ddr-datepicker__footer-button ddr-datepicker__clear ms-auto"
+            [text]="labelClear() | ddrTranslate"
+            [size]="constants.SIZE.SMALL"
+            [disabled]="!value()"
+            (action)="clear()" />
+        }
       </div>
+    }
+  </div>
+</ng-template>
+
+<!-- Cuadrícula de 3 columnas de las vistas de meses y años -->
+<ng-template #pickerGridTemplate let-cells="cells" let-mode="mode">
+  <div class="ddr-datepicker__picker-grid">
+    @for (cell of cells; track cell.value) {
+      <ddr-button class="ddr-datepicker__cell"
+        [class.ddr-datepicker__cell--selected]="cell.selected"
+        [class.ddr-datepicker__cell--current]="cell.current"
+        [class.ddr-datepicker__cell--disabled]="cell.disabled"
+        [text]="cell.label"
+        [block]="true"
+        [border]="false"
+        [disabled]="cell.disabled"
+        [ariaPressed]="cell.selected"
+        [ariaCurrent]="cell.current ? 'date' : undefined"
+        (action)="mode === 'month' ? onSelectMonth(cell) : onSelectYear(cell)" />
     }
   </div>
 </ng-template>

@@ -18,91 +18,10 @@ export class NoDataShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `<div class="mb-2">
-    <p>{{'no.data.size' | ddrTranslate}}: </p>
-    <ddr-button-multiple
-        [buttons]="buttonsSize()"
-        [showSelectedButton]="true"
-        [(value)]="size" />
-</div>
-
-<div class="mb-2">
-    <ddr-no-data 
-        icon="bi bi-database-fill-x"
-        [text]="'no.data.text' | ddrTranslate"
-        [size]="size()" />
-</div>`,
-        tsCode: `import {
-  Component,
-  Signal,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrButtonMultipleComponent } from 'ddr-ng/components/button-multiple';
-import { DdrNoDataComponent } from 'ddr-ng/components/no-data';
-import { DdrButtonSelectable } from 'ddr-ng/models';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-import { DdrSize } from 'ddr-ng/types';
-
-@Component({
-  selector: 'no-data-showcase-1',
-  templateUrl: './no-data-showcase-1.component.html',
-  imports: [
-    DdrNoDataComponent,
-    DdrButtonMultipleComponent,
-    DdrTranslatePipe
-  ]
-})
-export class NoDataShowcase1Component {
-  public size: WritableSignal<DdrSize> = signal<DdrSize>('large');
-  public buttonsSize: Signal<DdrButtonSelectable[]> = signal<DdrButtonSelectable[]>([
-    {
-      text: 'small',
-      value: 'small',
-    },
-    {
-      text: 'medium',
-      value: 'medium',
-    },
-    {
-      text: 'large',
-      value: 'large',
-    },
-  ]);
-}
-`
+        source: 'no-data-showcase/showcases/no-data-showcase-1/no-data-showcase-1.component',
       }
     ],
-    inputs: [
-      {
-        item: {
-          name: 'icon',
-          description: 'no.data.input.icon',
-          type: 'string',
-          required: true,
-          default: 'undefined'
-        }
-      },
-      {
-        item: {
-          name: 'text',
-          description: 'no.data.input.text',
-          type: 'string',
-          required: true,
-          default: 'undefined'
-        }
-      },
-      {
-        item: {
-          name: 'size',
-          description: 'no.data.input.size',
-          type: 'DdrSize',
-          required: false,
-          default: "'large'",
-          values: "'small' | 'medium'| 'large'"
-        }
-      }
-    ],
+    api: {},
     styles: [
       {
         item: {

@@ -157,7 +157,7 @@
                                 size="medium"
                                 [text]="'copy.code' | ddrTranslate"
                                 ddrClipboard 
-                                [clipboard]="itemsExamples()[index].htmlCode"
+                                [clipboard]="itemsExamples()[index].htmlCode ?? ''"
                                 (action)="copyCode()" />
                             </div>
                           </div>
@@ -193,7 +193,7 @@
                                 size="medium"
                                 [text]="'copy.code' | ddrTranslate"
                                 ddrClipboard 
-                                [clipboard]="itemsExamples()[index].tsCode!"
+                                [clipboard]="itemsExamples()[index].tsCode ?? ''"
                                 (action)="copyCode()" />
                             </div>
                           </div>
@@ -233,6 +233,26 @@
             </ddr-accordion>
           </ng-template>
         </ddr-tab-item> 
+      }
+      @if (itemsAccessibility().length) {
+        <ddr-tab-item [titleTab]="'accessibility.showcase' | ddrTranslate">
+          <ng-template #tabContent>
+            <ddr-accordion [titleAccordion]="'accessibility.showcase' | ddrTranslate" [open]="true">
+              <div content-accordion>
+                <ddr-table [cols]="colsAccessibility" [items]="itemsAccessibility()" [showPagination]="false" [showFooter]="false"
+                  [allowChangePageSize]="false" [canSelectItems]="false">
+                  <ng-template #templateCell let-item="item" let-col="col">
+                    @if(col.property == 'feature'){
+                      <code>{{ item[col.property] }}</code>
+                    }@else{
+                      {{ item | ddrNestedProperty: col.property | ddrTranslate }}
+                    }
+                  </ng-template>
+                </ddr-table>
+              </div>
+            </ddr-accordion>
+          </ng-template>
+        </ddr-tab-item>
       }
       @if (showTranslations()) {
         <ddr-tab-item [titleTab]="'translations.showcase' | ddrTranslate">

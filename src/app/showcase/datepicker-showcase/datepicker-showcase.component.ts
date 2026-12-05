@@ -9,6 +9,26 @@ import { DatepickerShowcase5Component } from './showcases/datepicker-showcase-5/
 import { DatepickerShowcase6Component } from './showcases/datepicker-showcase-6/datepicker-showcase-6.component';
 import { DatepickerShowcase7Component } from './showcases/datepicker-showcase-7/datepicker-showcase-7.component';
 import { DatepickerShowcase8Component } from './showcases/datepicker-showcase-8/datepicker-showcase-8.component';
+import { DatepickerShowcase9Component } from './showcases/datepicker-showcase-9/datepicker-showcase-9.component';
+import { DatepickerShowcase10Component } from './showcases/datepicker-showcase-10/datepicker-showcase-10.component';
+import { DatepickerShowcase11Component } from './showcases/datepicker-showcase-11/datepicker-showcase-11.component';
+import { DatepickerShowcase12Component } from './showcases/datepicker-showcase-12/datepicker-showcase-12.component';
+import { DatepickerShowcase13Component } from './showcases/datepicker-showcase-13/datepicker-showcase-13.component';
+import { DatepickerShowcase14Component } from './showcases/datepicker-showcase-14/datepicker-showcase-14.component';
+import { DatepickerShowcase15Component } from './showcases/datepicker-showcase-15/datepicker-showcase-15.component';
+import { DatepickerShowcase16Component } from './showcases/datepicker-showcase-16/datepicker-showcase-16.component';
+import { DatepickerShowcase17Component } from './showcases/datepicker-showcase-17/datepicker-showcase-17.component';
+import { DatepickerShowcase18Component } from './showcases/datepicker-showcase-18/datepicker-showcase-18.component';
+import { DatepickerShowcase19Component } from './showcases/datepicker-showcase-19/datepicker-showcase-19.component';
+import { DatepickerShowcase20Component } from './showcases/datepicker-showcase-20/datepicker-showcase-20.component';
+import { DatepickerShowcase21Component } from './showcases/datepicker-showcase-21/datepicker-showcase-21.component';
+import { DatepickerShowcase22Component } from './showcases/datepicker-showcase-22/datepicker-showcase-22.component';
+import { DatepickerShowcase23Component } from './showcases/datepicker-showcase-23/datepicker-showcase-23.component';
+import { DatepickerShowcase24Component } from './showcases/datepicker-showcase-24/datepicker-showcase-24.component';
+import { DatepickerShowcase25Component } from './showcases/datepicker-showcase-25/datepicker-showcase-25.component';
+import { DatepickerShowcase26Component } from './showcases/datepicker-showcase-26/datepicker-showcase-26.component';
+import { DatepickerShowcase27Component } from './showcases/datepicker-showcase-27/datepicker-showcase-27.component';
+import { DatepickerShowcase28Component } from './showcases/datepicker-showcase-28/datepicker-showcase-28.component';
 import { Documentation } from '../base-showcase/bean/documentation';
 
 @Component({
@@ -24,466 +44,186 @@ import { Documentation } from '../base-showcase/bean/documentation';
     DatepickerShowcase6Component,
     DatepickerShowcase7Component,
     DatepickerShowcase8Component,
+    DatepickerShowcase9Component,
+    DatepickerShowcase10Component,
+    DatepickerShowcase11Component,
+    DatepickerShowcase12Component,
+    DatepickerShowcase13Component,
+    DatepickerShowcase14Component,
+    DatepickerShowcase15Component,
+    DatepickerShowcase16Component,
+    DatepickerShowcase17Component,
+    DatepickerShowcase18Component,
+    DatepickerShowcase19Component,
+    DatepickerShowcase20Component,
+    DatepickerShowcase21Component,
+    DatepickerShowcase22Component,
+    DatepickerShowcase23Component,
+    DatepickerShowcase24Component,
+    DatepickerShowcase25Component,
+    DatepickerShowcase26Component,
+    DatepickerShowcase27Component,
+    DatepickerShowcase28Component,
     DdrTranslatePipe
   ]
 })
 export class DatepickerShowcaseComponent {
 
   public documentation: Documentation = {
+    accessibility: [
+      {
+        item: {
+          feature: "ariaLabel",
+          description: 'datepicker.accessibility.1'
+        }
+      },
+      {
+        item: {
+          feature: "Escape",
+          description: 'datepicker.accessibility.2'
+        }
+      },
+      {
+        item: {
+          feature: "labelPreviousMonth / labelNextMonth / labelPreviousYear / labelNextYear / labelPreviousYears / labelNextYears",
+          description: 'datepicker.accessibility.3'
+        }
+      },
+      {
+        item: {
+          feature: "labelSelectMonth / labelSelectYear",
+          description: 'datepicker.accessibility.4'
+        }
+      },
+      {
+        item: {
+          feature: "aria-live=\"polite\"",
+          description: 'datepicker.accessibility.5'
+        }
+      },
+      {
+        item: {
+          feature: "aria-label (d\u00eda)",
+          description: 'datepicker.accessibility.6'
+        }
+      },
+      {
+        item: {
+          feature: "aria-pressed",
+          description: 'datepicker.accessibility.7'
+        }
+      },
+      {
+        item: {
+          feature: "aria-current=\"date\"",
+          description: 'datepicker.accessibility.8'
+        }
+      },
+      {
+        item: {
+          feature: "aria-hidden=\"true\"",
+          description: 'datepicker.accessibility.9'
+        }
+      },
+    ],
     examples: [
       {
-        htmlCode: `<ddr-datepicker
-    [label]="'datepicker.label' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    name="datepicker-1"
-    [(value)]="value" />
-
-<div class="mt-2">
-    <span>{{'datepicker.value' | ddrTranslate}}: {{value() | date: 'dd/MM/yyyy'}}</span>
-</div>`,
-        tsCode: `import { DatePipe } from '@angular/common';
-import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-1',
-  templateUrl: './datepicker-showcase-1.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe,
-    DatePipe
-  ]
-})
-export class DatepickerShowcase1Component {
-
-  public value: WritableSignal<Date | null> = signal<Date | null>(null);
-
-}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-1/datepicker-showcase-1.component',
       },
       {
-        htmlCode: `<ddr-datepicker
-    [label]="'datepicker.label' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    name="datepicker-2"
-    [(value)]="value"
-    (selectDate)="onSelectDate($event)" />
-
-<div class="mt-2">
-    <span>{{'datepicker.value' | ddrTranslate}}: {{value() | date: 'dd/MM/yyyy'}}</span>
-</div>`,
-        tsCode: `import { DatePipe } from '@angular/common';
-import {
-  Component,
-  inject,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrToastService } from 'ddr-ng/toast';
-import {
-  DdrTranslatePipe,
-  DdrTranslateService
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-2',
-  templateUrl: './datepicker-showcase-2.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe,
-    DatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class DatepickerShowcase2Component {
-
-  private readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  private readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-  private readonly datePipe: DatePipe = new DatePipe('en-US');
-
-  public value: WritableSignal<Date | null> = signal<Date | null>(new Date());
-
-  onSelectDate(date: Date) {
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('datepicker.selected') + ': ' + this.datePipe.transform(date, 'dd/MM/yyyy'),
-    );
-  }
-
-}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-2/datepicker-showcase-2.component',
       },
       {
-        htmlCode: `<ddr-datepicker
-    [label]="'datepicker.label' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    name="datepicker-3"
-    [disabled]="true"
-    [(value)]="value" />`,
-        tsCode: `import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-3',
-  templateUrl: './datepicker-showcase-3.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe
-  ]
-})
-export class DatepickerShowcase3Component {
-
-  public value: WritableSignal<Date | null> = signal<Date | null>(new Date());
-
-}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-3/datepicker-showcase-3.component',
       },
       {
-        htmlCode: `<ddr-datepicker
-    [label]="'datepicker.label' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    name="datepicker-4"
-    [inline]="true" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-4',
-  templateUrl: './datepicker-showcase-4.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe
-  ]
-})
-export class DatepickerShowcase4Component {}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-4/datepicker-showcase-4.component',
       },
       {
-        htmlCode: `<ddr-datepicker
-    [label]="'small' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    size="small"
-    name="datepicker-small-5" />
-
-<ddr-datepicker
-    [label]="'medium' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    size="medium"
-    name="datepicker-medium-5" />
-
-<ddr-datepicker
-    [label]="'large' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    size="large"
-    name="datepicker-large-5" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-5',
-  templateUrl: './datepicker-showcase-5.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe
-  ]
-})
-export class DatepickerShowcase5Component {}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-5/datepicker-showcase-5.component',
       },
       {
-        htmlCode: `<ddr-datepicker
-    [label]="'datepicker.label' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    name="datepicker-6"
-    [(ngModel)]="value" />
-
-<div class="mt-2">
-    <span>{{'datepicker.value' | ddrTranslate}}: {{value() | date: 'dd/MM/yyyy'}}</span>
-</div>`,
-        tsCode: `import { DatePipe } from '@angular/common';
-import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-6',
-  templateUrl: './datepicker-showcase-6.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe,
-    DatePipe,
-    FormsModule
-  ]
-})
-export class DatepickerShowcase6Component {
-
-  public value: WritableSignal<Date | null> = signal<Date | null>(null);
-
-}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-6/datepicker-showcase-6.component',
       },
       {
-        htmlCode: `<form [formGroup]="datepickerForm">
-    <ddr-datepicker
-        [label]="'datepicker.label' | ddrTranslate"
-        [placeholder]="'datepicker.placeholder' | ddrTranslate"
-        name="datepicker-7"
-        formControlName="date" />
-
-    <div class="mt-2">
-        <span>{{'datepicker.value' | ddrTranslate}}: {{datepickerForm.value.date | date: 'dd/MM/yyyy'}}</span>
-    </div>
-</form>`,
-        tsCode: `import { DatePipe } from '@angular/common';
-import { Component } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule
-} from '@angular/forms';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-7',
-  templateUrl: './datepicker-showcase-7.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe,
-    DatePipe,
-    ReactiveFormsModule
-  ]
-})
-export class DatepickerShowcase7Component {
-
-  public datepickerForm = new FormGroup({
-    date: new FormControl<Date | null>(null)
-  })
-
-}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-7/datepicker-showcase-7.component',
       },
       {
-        htmlCode: `<ddr-datepicker
-    [label]="'datepicker.label' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    [formField]="datepickerForm.date" />
-
-<div class="mt-2">
-    <span>{{'datepicker.value' | ddrTranslate}}: {{datepickerForm.date().value() | date: 'dd/MM/yyyy'}}</span>
-</div>`,
-        tsCode: `import { DatePipe } from '@angular/common';
-import {
-  Component,
-  signal
-} from '@angular/core';
-import {
-  form,
-  FormField
-} from '@angular/forms/signals';
-import { DdrDatepickerComponent } from 'ddr-ng/components/datepicker';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'datepicker-showcase-8',
-  templateUrl: './datepicker-showcase-8.component.html',
-  imports: [
-    DdrDatepickerComponent,
-    DdrTranslatePipe,
-    DatePipe,
-    FormField
-  ]
-})
-export class DatepickerShowcase8Component {
-
-  private datepickerModel = signal<{ date: Date | null }>({
-    date: null,
-  });
-  public datepickerForm = form(this.datepickerModel);
-
-}
-`
+        source: 'datepicker-showcase/showcases/datepicker-showcase-8/datepicker-showcase-8.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-9/datepicker-showcase-9.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-10/datepicker-showcase-10.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-11/datepicker-showcase-11.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-12/datepicker-showcase-12.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-13/datepicker-showcase-13.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-14/datepicker-showcase-14.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-15/datepicker-showcase-15.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-16/datepicker-showcase-16.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-17/datepicker-showcase-17.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-18/datepicker-showcase-18.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-19/datepicker-showcase-19.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-20/datepicker-showcase-20.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-21/datepicker-showcase-21.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-22/datepicker-showcase-22.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-23/datepicker-showcase-23.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-24/datepicker-showcase-24.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-25/datepicker-showcase-25.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-26/datepicker-showcase-26.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-27/datepicker-showcase-27.component',
+      },
+      {
+        source: 'datepicker-showcase/showcases/datepicker-showcase-28/datepicker-showcase-28.component',
       }
     ],
-    inputs: [
-      {
-        item: {
-          name: 'label',
-          description: 'datepicker.input.label',
-          type: 'string | undefined',
-          required: false,
-          default: 'undefined'
+    api: {
+      inputs: [
+        {
+          name: 'minYear',
+          default: 'new Date().getFullYear() - 100'
+        },
+        {
+          name: 'maxYear',
+          default: 'new Date().getFullYear() + 10'
         }
-      },
-      {
-        item: {
-          name: 'name',
-          description: 'datepicker.input.name',
-          type: 'string',
-          required: false,
-          default: "''"
-        }
-      },
-      {
-        item: {
-          name: 'placeholder',
-          description: 'datepicker.input.placeholder',
-          type: 'string',
-          required: false,
-          default: "''"
-        }
-      },
-      {
-        item: {
-          name: 'icon',
-          description: 'datepicker.input.icon',
-          type: 'string',
-          required: false,
-          default: "'bi bi-calendar'"
-        }
-      },
-      {
-        item: {
-          name: 'required',
-          description: 'datepicker.input.required',
-          type: 'boolean',
-          required: false,
-          default: 'false'
-        }
-      },
-      {
-        item: {
-          name: 'disabled',
-          description: 'datepicker.input.disabled',
-          type: 'boolean',
-          required: false,
-          default: 'false'
-        }
-      },
-      {
-        item: {
-          name: 'inline',
-          description: 'datepicker.input.inline',
-          type: 'boolean',
-          required: false,
-          default: 'false'
-        }
-      },
-      {
-        item: {
-          name: 'labelBold',
-          description: 'datepicker.input.labelbold',
-          type: 'boolean',
-          required: false,
-          default: 'false'
-        }
-      },
-      {
-        item: {
-          name: 'transparent',
-          description: 'datepicker.input.transparent',
-          type: 'boolean',
-          required: false,
-          default: 'false'
-        }
-      },
-      {
-        item: {
-          name: 'size',
-          description: 'datepicker.input.size',
-          type: 'DdrSize',
-          required: false,
-          default: "'medium'",
-          values: "'small' | 'medium' | 'large'"
-        }
-      },
-      {
-        item: {
-          name: 'tooltipText',
-          description: 'datepicker.input.tooltiptext',
-          type: 'string | undefined',
-          required: false,
-          default: 'undefined'
-        }
-      },
-      {
-        item: {
-          name: 'tooltipOrientation',
-          description: 'datepicker.input.tooltiporientation',
-          type: 'DdrOrientationTooltip',
-          required: false,
-          default: "'bottom'",
-          values: "'top' | 'bottom' | 'left' | 'right'"
-        }
-      },
-      {
-        item: {
-          name: 'ariaLabel',
-          description: 'datepicker.input.aria.label',
-          type: 'string | undefined',
-          required: false,
-          default: 'undefined'
-        }
-      },
-      {
-        item: {
-          name: 'labelPreviousMonth',
-          description: 'datepicker.input.labelpreviousmonth',
-          type: 'string',
-          required: false,
-          default: "'datepicker.previous.month'"
-        }
-      },
-      {
-        item: {
-          name: 'labelNextMonth',
-          description: 'datepicker.input.labelnextmonth',
-          type: 'string',
-          required: false,
-          default: "'datepicker.next.month'"
-        }
-      }
-    ],
-    inputsOutputs: [
-      {
-        item: {
-          name: 'value',
-          description: 'datepicker.input.value',
-          type: 'Date | null',
-          required: false,
-          default: 'null'
-        }
-      }
-    ],
-    outputs: [
-      {
-        item: {
-          name: 'selectDate',
-          description: 'datepicker.output.selectdate',
-          type: 'Date'
-        }
-      }
-    ],
+      ]
+    },
     translations: [
       {
         item: {
@@ -495,6 +235,68 @@ export class DatepickerShowcase8Component {
         item: {
           name: 'datepicker.next.month',
           description: 'datepicker.translation.next.month'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.select.month',
+          description: 'datepicker.translation.select.month'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.select.year',
+          description: 'datepicker.translation.select.year'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.previous.year',
+          description: 'datepicker.translation.previous.year'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.next.year',
+          description: 'datepicker.translation.next.year'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.previous.years',
+          description: 'datepicker.translation.previous.years'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.next.years',
+          description: 'datepicker.translation.next.years'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.today',
+          description: 'datepicker.translation.today'
+        }
+      },
+      {
+        item: {
+          name: 'datepicker.clear',
+          description: 'datepicker.translation.clear'
+        }
+      }
+    ],
+    templates: [
+      {
+        item: {
+          name: 'templateValid',
+          description: 'datepicker.template.templatevalid'
+        }
+      },
+      {
+        item: {
+          name: 'templateErrors',
+          description: 'datepicker.template.templateerrors'
         }
       }
     ],
@@ -513,6 +315,18 @@ export class DatepickerShowcase8Component {
       },
       {
         item: {
+          class: 'ddr-datepicker--editable',
+          description: 'datepicker.style.editable'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker--inline-calendar',
+          description: 'datepicker.style.inline.calendar'
+        }
+      },
+      {
+        item: {
           class: 'ddr-datepicker__input',
           description: 'datepicker.style.input'
         }
@@ -521,6 +335,36 @@ export class DatepickerShowcase8Component {
         item: {
           class: 'ddr-datepicker__calendar',
           description: 'datepicker.style.calendar'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__calendar--inline',
+          description: 'datepicker.style.calendar.inline'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__calendar--touch',
+          description: 'datepicker.style.calendar.touch'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__calendar--top',
+          description: 'datepicker.style.calendar.top'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__modal',
+          description: 'datepicker.style.modal'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__month',
+          description: 'datepicker.style.month'
         }
       },
       {
@@ -537,8 +381,32 @@ export class DatepickerShowcase8Component {
       },
       {
         item: {
+          class: 'ddr-datepicker__nav-space',
+          description: 'datepicker.style.nav.space'
+        }
+      },
+      {
+        item: {
           class: 'ddr-datepicker__title',
           description: 'datepicker.style.title'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__title-button',
+          description: 'datepicker.style.title.button'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__title-month',
+          description: 'datepicker.style.title.month'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__title-year',
+          description: 'datepicker.style.title.year'
         }
       },
       {
@@ -573,8 +441,92 @@ export class DatepickerShowcase8Component {
       },
       {
         item: {
+          class: 'ddr-datepicker__day--disabled',
+          description: 'datepicker.style.day.disabled'
+        }
+      },
+      {
+        item: {
           class: 'ddr-datepicker__day--empty',
           description: 'datepicker.style.day.empty'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__day--other-month',
+          description: 'datepicker.style.day.other.month'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__picker',
+          description: 'datepicker.style.picker'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__picker--months',
+          description: 'datepicker.style.picker.months'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__picker--years',
+          description: 'datepicker.style.picker.years'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__picker-grid',
+          description: 'datepicker.style.picker.grid'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__cell',
+          description: 'datepicker.style.cell'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__cell--selected',
+          description: 'datepicker.style.cell.selected'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__cell--current',
+          description: 'datepicker.style.cell.current'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__cell--disabled',
+          description: 'datepicker.style.cell.disabled'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__footer',
+          description: 'datepicker.style.footer'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__footer-button',
+          description: 'datepicker.style.footer.button'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__today',
+          description: 'datepicker.style.today'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-datepicker__clear',
+          description: 'datepicker.style.clear'
         }
       }
     ]

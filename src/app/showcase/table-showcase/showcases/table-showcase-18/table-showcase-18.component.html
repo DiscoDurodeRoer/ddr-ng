@@ -1,0 +1,16 @@
+<ddr-toggle 
+    class="d-block mb-3"
+    [label]="'table.empty.table' | ddrTranslate" 
+    [inline]="true"
+    [(value)]="empty" />
+
+<ddr-table 
+    [cols]="cols()" 
+    [items]="empty() ? [] : items()"
+    [canSelectItems]="false"
+    [allowChangePageSize]="true"
+    [optionsPageSizePagination]="[5, 10, 20]"
+    labelNoResults="table.custom.no.results"
+    labelOfPagination="table.custom.of"
+    labelRegistersPagination="table.custom.registers"
+    labelPageSizePagination="table.custom.page.size" />

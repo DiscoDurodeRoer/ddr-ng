@@ -186,6 +186,48 @@ describe('DdrTableComponent', () => {
         expect(component.rows()).toBe(50);
     });
 
+    it('should paginate on the server with totalItems', () => {
+        // items es la página que devuelve el servidor: no se recorta
+        fixture.componentRef.setInput('items', component.items().slice(0, 10));
+        fixture.componentRef.setInput('totalItems', 95);
+        fixture.componentRef.setInput('page', 3);
+        fixture.detectChanges();
+
+        const paginator: DdrPaginatorComponent = fixture.debugElement.query(By.directive(DdrPaginatorComponent)).componentInstance;
+        expect(paginator.totalItems(), 'El paginador recibe totalItems').toBe(95);
+        expect(paginator.totalPages(), 'Debe haber 10 páginas').toBe(10);
+        expect(fixture.nativeElement.querySelector('.ddr-paginator__buttons'), 'Debe mostrarse la paginación').not.toBeNull();
+
+        const rows = fixture.debugElement.queryAll(By.css('tr.ddr-table__table--body-row'));
+        expect(rows.length, 'En la página 3 se muestran los items recibidos').toBe(10);
+    });
+
+    it('should show the first page with startPageZero', () => {
+        fixture.componentRef.setInput('startPageZero', true);
+        fixture.componentRef.setInput('page', 0);
+        fixture.detectChanges();
+
+        const rows = fixture.debugElement.queryAll(By.css('tr.ddr-table__table--body-row'));
+        expect(rows.length, 'Se muestra una página').toBe(10);
+        expect(rows[0].nativeElement.textContent.trim(), 'La página 0 muestra el primer item').toBe('1');
+        expect(component.pageItems(), 'Internamente es la página 1').toBe(1);
+    });
+
+    it('should emit changePage with previous and next', () => {
+        const pages: number[] = [];
+        component.changePage.subscribe(page => pages.push(page));
+        fixture.detectChanges();
+
+        const paginator: DdrPaginatorComponent = fixture.debugElement.query(By.directive(DdrPaginatorComponent)).componentInstance;
+        paginator.nextPage();
+        fixture.detectChanges();
+        paginator.previousPage();
+        fixture.detectChanges();
+
+        expect(pages, 'Debe emitirse changePage al navegar').toEqual([2, 1]);
+        expect(component.pageTable(), 'Vuelve a la página 1').toBe(1);
+    });
+
     it('should select multiple items', () => {
         fixture.componentRef.setInput('multiple', true);
         fixture.detectChanges();

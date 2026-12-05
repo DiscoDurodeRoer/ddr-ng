@@ -18,6 +18,12 @@ export type DdrOrientation =
 
 export type DdrOrientationDropdown = 'top' | 'bottom';
 
+export type DdrDatepickerView = 'day' | 'month' | 'year';
+
+export type DdrDatepickerMonthPosition = 'first' | 'center' | 'last';
+
+export type DdrAriaCurrent = 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false';
+
 export type DdrOrientationToast = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 export type DdrOrientationDetail = 'top' | 'bottom' | 'left' | 'right';

@@ -1,0 +1,284 @@
+<div class="row mb-5">
+    <div class="col-12">
+
+        <ddr-card [showHeader]="false">
+            <div card-content>
+
+                <!-- Introducción -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.title' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.p1' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.p2' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <!-- Requisitos -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.requirements' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <ul class="fs-5">
+                            <li>{{'mcp.page.requirements.node' | ddrTranslate}}</li>
+                            <li>{{'mcp.page.requirements.client' | ddrTranslate}}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Claude Code -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.claude.code' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.claude.code.p1' | ddrTranslate}}</span>
+                        <pre class="language-bash"><code class="language-bash">claude mcp add ddr-ng -- npx -y ddr-ng-mcp</code></pre>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 text-end">
+                        <ddr-button
+                            [text]="'get.started.copy' | ddrTranslate"
+                            icon="bi bi-copy"
+                            size="medium"
+                            ddrClipboard
+                            [clipboard]="commandClaudeCode"
+                            (action)="copyText()" />
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.claude.code.p2' | ddrTranslate}}</span>
+                        <pre class="language-bash"><code class="language-bash">claude mcp add --scope project ddr-ng -- npx -y ddr-ng-mcp</code></pre>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 text-end">
+                        <ddr-button
+                            [text]="'get.started.copy' | ddrTranslate"
+                            icon="bi bi-copy"
+                            size="medium"
+                            ddrClipboard
+                            [clipboard]="commandClaudeCodeProject"
+                            (action)="copyText()" />
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.claude.code.p3' | ddrTranslate}}</span>
+<pre class="language-typescript"><code class="language-typescript" ngNonBindable>&#123;
+  "mcpServers": &#123;
+    "ddr-ng": &#123;
+      "command": "npx",
+      "args": ["-y", "ddr-ng-mcp"],
+      "env": &#123;
+        "DDR_NG_MCP_LANG": "es"
+      &#125;
+    &#125;
+  &#125;
+&#125;</code></pre>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.claude.code.p4' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <!-- Claude Desktop -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.claude.desktop' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.claude.desktop.p1' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <ul class="fs-5">
+                            <li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+                            <li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+                        </ul>
+<pre class="language-typescript"><code class="language-typescript" ngNonBindable>&#123;
+  "mcpServers": &#123;
+    "ddr-ng": &#123;
+      "command": "npx",
+      "args": ["-y", "ddr-ng-mcp"],
+      "env": &#123;
+        "DDR_NG_MCP_LANG": "es"
+      &#125;
+    &#125;
+  &#125;
+&#125;</code></pre>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.claude.desktop.p2' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <!-- Otros clientes -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.other.clients' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.other.clients.p1' | ddrTranslate}}</span>
+                        <pre class="language-bash"><code class="language-bash">npx -y ddr-ng-mcp</code></pre>
+                    </div>
+                </div>
+
+                <!-- Desde el código fuente -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.source' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.source.p1' | ddrTranslate}}</span>
+<pre class="language-bash"><code class="language-bash">git clone https://github.com/DiscoDurodeRoer/ddr-ng.git
+cd ddr-ng/projects/ddr-ng-mcp
+npm install
+npm run build</code></pre>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.source.p2' | ddrTranslate}}</span>
+                        <pre class="language-bash"><code class="language-bash">claude mcp add ddr-ng -- node /path/to/ddr-ng/projects/ddr-ng-mcp/dist/server/index.js</code></pre>
+                    </div>
+                </div>
+
+                <!-- Variables de entorno -->
+                <div class="row mt-4 mb-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.env' | ddrTranslate}}</span>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <ddr-table
+                            [cols]="colsEnv"
+                            [items]="itemsEnv"
+                            [showPagination]="false"
+                            [showFooter]="false"
+                            [allowChangePageSize]="false"
+                            [canSelectItems]="false" >
+
+                            <ng-template #templateCell let-item="item" let-col="col">
+                                {{ item[col.property] | ddrTranslate }}
+                            </ng-template>
+                        </ddr-table>
+                    </div>
+                </div>
+
+                <!-- Herramientas -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.tools' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.tools.p1' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3 mb-4">
+                    <div class="col-12">
+                        <ddr-table
+                            [cols]="colsTools"
+                            [items]="itemsTools"
+                            [showPagination]="false"
+                            [showFooter]="false"
+                            [allowChangePageSize]="false"
+                            [canSelectItems]="false" >
+
+                            <ng-template #templateCell let-item="item" let-col="col">
+                                {{ item[col.property] | ddrTranslate }}
+                            </ng-template>
+                        </ddr-table>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.tools.p2' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <!-- Cómo usarlo -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <span class="h2">{{'mcp.page.usage' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.usage.p1' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <ul class="fs-5">
+                            <li><i>{{'mcp.page.usage.example.1' | ddrTranslate}}</i></li>
+                            <li><i>{{'mcp.page.usage.example.2' | ddrTranslate}}</i></li>
+                            <li><i>{{'mcp.page.usage.example.3' | ddrTranslate}}</i></li>
+                            <li><i>{{'mcp.page.usage.example.4' | ddrTranslate}}</i></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.usage.p2' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <span class="fs-5">{{'mcp.page.usage.p3' | ddrTranslate}}</span>
+                    </div>
+                </div>
+
+            </div>
+        </ddr-card>
+
+    </div>
+</div>

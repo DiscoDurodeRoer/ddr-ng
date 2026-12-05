@@ -24,239 +24,31 @@ export class SpinnerBlockComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: ` <ddr-button 
-    [text]="'spinner.block.data.load' | ddrTranslate" 
-    (action)="onLoadData()" />
-
-<ddr-card [showHeader]="false">
-    <div card-content 
-        ddrSpinnerBlock 
-        [spinnerShow]="!loadData()">
-        @if(loadData()){
-            <span>{{'spinner.block.data.loaded' | ddrTranslate}}</span>
-        }
-    </div>
-</ddr-card>`,
-        tsCode: `import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-import { DdrSpinnerBlockDirective } from 'ddr-ng/spinner';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'spinner-block-showcase-1',
-  templateUrl: './spinner-block-showcase-1.component.html',
-  imports: [
-    DdrSpinnerBlockDirective,
-    DdrCardComponent,
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ]
-})
-export class SpinnerBlockShowcase1Component {
-
-  public loadData: WritableSignal<boolean> = signal<boolean>(true);
-
-  onLoadData() {
-    this.loadData.set(false);
-    setTimeout(() => {
-      this.loadData.set(true);
-    }, 5000);
-  }
-}
-`
+        source: 'spinner-block-showcase/showcases/spinner-block-showcase-1/spinner-block-showcase-1.component',
       },
       {
-        htmlCode: `<ddr-button 
-    [text]="'spinner.block.data.load' | ddrTranslate" 
-    (action)="onLoadData()" />
-
-<ddr-card [showHeader]="false">
-    <div card-content 
-        ddrSpinnerBlock 
-        [spinnerShow]="!loadData()" 
-        spinnerPathImg="/img/spinner/spinner.gif">
-    @if(loadData()){
-        <span>{{'spinner.block.data.loaded' | ddrTranslate}}</span>
-    }
-    </div>
-</ddr-card>`,
-        tsCode: `import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-import { DdrSpinnerBlockDirective } from 'ddr-ng/spinner';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'spinner-block-showcase-2',
-  templateUrl: './spinner-block-showcase-2.component.html',
-  imports: [
-    DdrSpinnerBlockDirective,
-    DdrCardComponent,
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ]
-})
-export class SpinnerBlockShowcase2Component {
-
-  public loadData: WritableSignal<boolean> = signal<boolean>(true);
-
-  onLoadData() {
-    this.loadData.set(false);
-    setTimeout(() => {
-      this.loadData.set(true);
-    }, 5000);
-  }
-
-}
-`
+        source: 'spinner-block-showcase/showcases/spinner-block-showcase-2/spinner-block-showcase-2.component',
       },
       {
-        htmlCode: `<ddr-button 
-    [text]="'spinner.block.data.load' | ddrTranslate" 
-    (action)="onLoadDataBlock1()" />
-<ddr-button 
-    [text]="'spinner.block.data.load' | ddrTranslate" 
-    (action)="onLoadDataBlock2()" />
-
-<ddr-card [showHeader]="false">
-    <div card-content 
-        ddrSpinnerBlock 
-        [spinnerShow]="!loadDataBlock1()">
-            @if(loadDataBlock1()){
-                <span>{{'spinner.block.data.loaded' | ddrTranslate}}</span>
-            }
-    </div>
-</ddr-card>
-
-<ddr-card [showHeader]="false">
-    <div card-content 
-        ddrSpinnerBlock 
-        [spinnerShow]="!loadDataBlock2()">
-            @if(loadDataBlock2()){
-                <span>{{'spinner.block.data.loaded' | ddrTranslate}}</span>
-            }
-    </div>
-</ddr-card>`,
-        tsCode: `import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-import { DdrSpinnerBlockDirective } from 'ddr-ng/spinner';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'spinner-block-showcase-3',
-  templateUrl: './spinner-block-showcase-3.component.html',
-  imports: [
-    DdrSpinnerBlockDirective,
-    DdrCardComponent,
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ]
-})
-export class SpinnerBlockShowcase3Component {
-
-  public loadDataBlock1: WritableSignal<boolean> = signal<boolean>(true);
-  public loadDataBlock2: WritableSignal<boolean> = signal<boolean>(true);
-
-  onLoadDataBlock1() {
-    this.loadDataBlock1.set(false);
-    setTimeout(() => {
-      this.loadDataBlock1.set(true);
-    }, 5000);
-  }
-
-  onLoadDataBlock2() {
-    this.loadDataBlock2.set(false);
-    setTimeout(() => {
-      this.loadDataBlock2.set(true);
-    }, 5000);
-  }
-}
-`
+        source: 'spinner-block-showcase/showcases/spinner-block-showcase-3/spinner-block-showcase-3.component',
       },
       {
-        htmlCode: `<ddr-button 
-    [text]="'spinner.block.data.load' | ddrTranslate" 
-    (action)="onLoadData()" />
-
-<ddr-card [showHeader]="false">
-    <div card-content 
-        ddrSpinnerBlock 
-        [spinnerShow]="!loadData()" 
-        style="height: 500px;">
-            @if(loadData()){
-                <span>{{'spinner.block.data.loaded' | ddrTranslate}}</span>
-            }
-    </div>
-</ddr-card>`,
-        tsCode: `import {
-  Component,
-  signal,
-  WritableSignal
-} from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-import { DdrSpinnerBlockDirective } from 'ddr-ng/spinner';
-import { DdrTranslatePipe } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'spinner-block-showcase-4',
-  templateUrl: './spinner-block-showcase-4.component.html',
-  imports: [
-    DdrSpinnerBlockDirective,
-    DdrCardComponent,
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ]
-})
-export class SpinnerBlockShowcase4Component {
-
-  public loadData: WritableSignal<boolean> = signal<boolean>(true);
-
-  onLoadData() {
-    this.loadData.set(false);
-    setTimeout(() => {
-      this.loadData.set(true);
-    }, 5000);
-  }
-
-}
-`
+        source: 'spinner-block-showcase/showcases/spinner-block-showcase-4/spinner-block-showcase-4.component',
       }
     ],
-    inputs: [
-      {
-        item: {
+    api: {
+      selector: 'ddrSpinnerBlock',
+      inputs: [
+        {
           name: 'spinnerShow',
-          description: 'spinner.block.spinnershow',
-          type: 'boolean',
-          default: 'false',
-          required: false
-        }
-      },
-      {
-        item: {
+          description: 'spinner.block.spinnershow'
+        },
+        {
           name: 'spinnerPathImg',
-          description: 'spinner.block.spinnerpathimg',
-          type: 'string',
-          default: "''",
-          required: false
+          description: 'spinner.block.spinnerpathimg'
         }
-      }
-    ],
+      ]
+    },
     styles: [
       {
         item: {

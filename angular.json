@@ -27,6 +27,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/showcases/**/*.{html,ts,scss}",
+                "input": "src/app/showcase",
+                "output": "showcase-src"
               }
             ],
             "styles": [
@@ -102,17 +107,27 @@
       "prefix": "ddr",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/ddr-ng-lib/ng-package.json"
+            "tsConfig": "projects/ddr-ng-lib/tsconfig.lib.json",
+            "outputPath": "dist/ddr-ng",
+            "assets": [
+              {
+                "glob": "./resources/**/*",
+                "input": "projects/ddr-ng-lib"
+              }
+            ],
+            "allowedNonPeerDependencies": [
+              "bootstrap",
+              "jquery",
+              "bootstrap-icons"
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/ddr-ng-lib/tsconfig.lib.prod.json"
             },
-            "development": {
-              "tsConfig": "projects/ddr-ng-lib/tsconfig.lib.json"
-            }
+            "development": {}
           },
           "defaultConfiguration": "production"
         },

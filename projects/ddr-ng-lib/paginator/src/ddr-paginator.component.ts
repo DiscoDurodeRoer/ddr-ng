@@ -63,9 +63,9 @@ export class DdrPaginatorComponent {
 
   readonly lastPage = computed(() => this.totalPages());
 
-  readonly isFirstPage: Signal<boolean> = computed(() => this.page() === this.firstPage());
+  readonly isFirstPage: Signal<boolean> = computed(() => this.currentPage() === this.firstPage());
 
-  readonly isLastPage: Signal<boolean> = computed(() => this.page() === this.lastPage());
+  readonly isLastPage: Signal<boolean> = computed(() => this.currentPage() === this.lastPage());
 
   readonly valuePage: Signal<string> = computed<string>(() => String(this.page()));
 
@@ -233,7 +233,7 @@ export class DdrPaginatorComponent {
   }
 
   goToPage() {
-    this.page.set(this.valueInputPage());
+    this.page.set(this.valueInputPage() + this.pageOffset());
     this.changePage.emit(this.page());
   }
 

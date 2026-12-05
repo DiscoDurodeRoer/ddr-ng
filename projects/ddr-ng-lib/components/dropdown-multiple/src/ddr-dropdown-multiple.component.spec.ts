@@ -315,4 +315,86 @@ describe('DdrDropdownMultipleComponent', () => {
     expect(component.textInput()).toBe('');
     fixture.detectChanges();
   });
+
+  describe('inputs y selección', () => {
+    const inner = () => fixture.debugElement.query(By.directive(DdrDropdownComponent)).componentInstance as DdrDropdownComponent<any>;
+    const set = (inputs: Record<string, unknown>) => {
+      for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
+      fixture.detectChanges();
+    };
+
+    it('should pass its inputs to the inner dropdown', () => {
+      set({
+        showFilter: false, label: 'Lenguajes', name: 'langs', inline: true, orientation: 'top',
+        disabled: true, placeholder: 'Elige', required: true, modalOptions: true, transparent: true,
+        tooltipText: 'Ayuda', ariaLabel: 'Lenguajes favoritos',
+      });
+
+      expect(inner().showFilter(), 'showFilter').toBe(false);
+      expect(inner().label(), 'label').toBe('Lenguajes');
+      expect(inner().name(), 'name').toBe('langs');
+      expect(inner().inline(), 'inline').toBe(true);
+      expect(inner().orientation(), 'orientation').toBe('top');
+      expect(inner().disabled(), 'disabled').toBe(true);
+      expect(inner().placeholder(), 'placeholder').toBe('Elige');
+      expect(inner().required(), 'required').toBe(true);
+      expect(inner().modalOptions(), 'modalOptions').toBe(true);
+      expect(inner().transparent(), 'transparent').toBe(true);
+      expect(inner().tooltipText(), 'tooltipText').toBe('Ayuda');
+      expect(inner().ariaLabel(), 'ariaLabel').toBe('Lenguajes favoritos');
+    });
+
+    it('should keep the options open and allow deselecting', () => {
+      expect(inner().closeOnSelect(), 'No debe cerrarse al seleccionar').toBe(false);
+      expect(inner().allowDeselect(), 'Debe permitir deseleccionar').toBe(true);
+      expect(inner().showFilter(), 'Filtro visible por defecto').toBe(true);
+      expect(inner().orientation(), 'Orientación bottom por defecto').toBe('bottom');
+    });
+
+    it('should mark the selected options using compareFn', () => {
+      component.value.set([{ value: 'Value4' }]);
+      fixture.detectChanges();
+
+      expect(component.optionsDropdown().map(o => o.selected), 'Solo la cuarta opción está seleccionada')
+        .toEqual([false, false, false, true]);
+      expect(component.optionsSelected().map(o => o.label), 'Opciones seleccionadas').toEqual(['Label4']);
+    });
+
+    it('should add and remove values and emit selectItems with the selected options', () => {
+      const emitted: string[][] = [];
+      component.selectItems.subscribe(items => emitted.push(items.map(i => i.label)));
+
+      component.onSelectItem({ label: 'Label1', value: { value: 'Value1' }, selected: true });
+      fixture.detectChanges();
+      component.onSelectItem({ label: 'Label3', value: { value: 'Value3' }, selected: true });
+      fixture.detectChanges();
+
+      expect(component.value(), 'Deben añadirse los valores').toEqual([{ value: 'Value1' }, { value: 'Value3' }]);
+      expect(component.textInput(), 'El texto muestra las etiquetas seleccionadas').toBe('Label1, Label3');
+
+      component.onSelectItem({ label: 'Label1', value: { value: 'Value1' }, selected: false });
+      fixture.detectChanges();
+
+      expect(component.value(), 'Debe quitarse el valor deseleccionado').toEqual([{ value: 'Value3' }]);
+      expect(emitted, 'selectItems emite las opciones seleccionadas en cada cambio')
+        .toEqual([['Label1'], ['Label1', 'Label3'], ['Label3']]);
+      expect(inner().dirtyInput(), 'El dropdown debe quedar marcado como modificado').toBe(true);
+    });
+
+    it('should show the labels untranslated when translate is false', () => {
+      set({ translate: false });
+      component.value.set([{ value: 'Value2' }]);
+      fixture.detectChanges();
+
+      expect(component.textInput(), 'Debe mostrarse la etiqueta tal cual').toBe('Label2');
+      expect(inner().translate(), 'translate debe pasar al dropdown').toBe(false);
+    });
+
+    it('should show an empty text without values', () => {
+      component.value.set([]);
+      fixture.detectChanges();
+
+      expect(component.textInput(), 'Sin valores el texto está vacío').toBe('');
+    });
+  });
 });

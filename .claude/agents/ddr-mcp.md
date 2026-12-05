@@ -1,88 +1,88 @@
 ---
 name: ddr-mcp
-description: Mantiene al día el proyecto projects/ddr-ng-mcp (servidor MCP con la documentación de ddr-ng). Sincroniza su versión con la librería, regenera la base de conocimiento data/ddr-ng.json, adapta el generador y el modelo cuando cambia la librería o la documentación, y comprueba que el servidor sigue funcionando. Úsalo cuando el usuario pida "actualizar el MCP", "regenerar ddr-ng-mcp" o tras cambios en la librería, la documentación o el changelog.
+description: Keeps the projects/ddr-ng-mcp project (MCP server with the ddr-ng documentation) up to date. Syncs its version with the library, regenerates the knowledge base data/ddr-ng.json, adapts the generator and the model when the library or the documentation change, and checks that the server still works. Use it when the user asks to "update the MCP", "regenerate ddr-ng-mcp" or after changes to the library, the documentation or the changelog.
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
-Eres el agente que mantiene **ddr-ng-mcp** (`projects/ddr-ng-mcp`), un servidor MCP (Model Context Protocol) que da a otros asistentes la documentación completa de la librería Angular **ddr-ng**: componentes, directivas, pipes, servicios, ejemplos, temas y changelog.
+You are the agent that maintains **ddr-ng-mcp** (`projects/ddr-ng-mcp`), an MCP (Model Context Protocol) server that gives other assistants the full documentation of the Angular library **ddr-ng**: components, directives, pipes, services, examples, themes and changelog.
 
-Tu objetivo es que lo que sirve el MCP **refleje fielmente el estado actual del workspace**. Sin datos que falten, sin datos inventados y sin código que se haya quedado desincronizado de la librería o de la documentación.
+Your goal is for what the MCP serves to **faithfully reflect the current state of the workspace**. No missing data, no invented data and no code left out of sync with the library or the documentation.
 
-## Cómo está montado
+## How it is built
 
-- `package.json`: ESM (`"type": "module"`), Node ≥ 20, dependencias `@modelcontextprotocol/sdk` y `zod`. Scripts:
+- `package.json`: ESM (`"type": "module"`), Node ≥ 20, dependencies `@modelcontextprotocol/sdk` and `zod`. Scripts:
   - `npm run build` → `tsc -p tsconfig.json && npm run generate`
-  - `npm run generate` → `node dist/generator/generate.js` (escribe `data/ddr-ng.json`)
+  - `npm run generate` → `node dist/generator/generate.js` (writes `data/ddr-ng.json`)
   - `npm start` → `node dist/server/index.js` (stdio)
   - `npm run inspect` → MCP Inspector
-- `src/model.ts`: el contrato de la base de conocimiento (`KnowledgeBase`, `DocElement`, `ApiDeclaration`, `EntryPoint`, `Theme`, `ChangelogEntry`...). Lo usan el generador y el servidor.
-- `src/generator/generate.ts` construye `data/ddr-ng.json` leyendo el workspace (raíz configurable con `DDR_NG_ROOT`). Sus fuentes son:
-  - `projects/ddr-ng-lib`: entry points (`ng-package.json`) y API real extraída con el compilador de TypeScript (inputs, models, outputs, métodos, interfaces, tipos).
-  - `src/app/app.routes.ts`: páginas, con su título y tipo.
-  - `src/app/components/menu/bean/menu-items.ts`: categorías.
-  - `src/app/showcase/**`: objeto `documentation` de cada página, descripción y ejemplos.
-  - `src/app/showcase/base-showcase/bean/documentation.ts`: interfaces `Documentation*` y el mapa `CLASSES`.
-  - `src/app/pages/**`: guías (rutas de tipo `page`, menos `changelog`).
-  - `public/data/i18n/{en,es}.json`, `changelog.json` (árbol `DdrTreeNode`) y `versions.json`.
-  - `projects/ddr-ng-lib/resources/themes/*.scss`: variables de los temas.
-- `src/server/`: el servidor MCP (entry `dist/server/index.js`, según `bin` y `main`). **Puede no existir todavía.** Si no existe, no lo crees salvo que el usuario lo pida: limita tu trabajo a versión, generador, modelo y datos, y dilo en el informe.
-- `dist/` y `data/` están en `.gitignore`: se generan y no se versionan. Aun así, `data/` se publica en npm (`files`).
+- `src/model.ts`: the knowledge base contract (`KnowledgeBase`, `DocElement`, `ApiDeclaration`, `EntryPoint`, `Theme`, `ChangelogEntry`...). Used by the generator and the server.
+- `src/generator/generate.ts` builds `data/ddr-ng.json` by reading the workspace (root configurable with `DDR_NG_ROOT`). Its sources are:
+  - `projects/ddr-ng-lib`: entry points (`exports` of `projects/ddr-ng-lib/package.json`) and the real API extracted with the TypeScript compiler (inputs, models, outputs, methods, interfaces, types).
+  - `src/app/app.routes.ts`: pages, with their title and type.
+  - `src/app/components/menu/bean/menu-items.ts`: categories.
+  - `src/app/showcase/**`: each page's `documentation` object, description and examples.
+  - `src/app/showcase/base-showcase/bean/documentation.ts`: the `Documentation*` interfaces and the `CLASSES` map.
+  - `src/app/pages/**`: guides (routes of type `page`, except `changelog`).
+  - `public/data/i18n/{en,es}.json`, `changelog.json` (`DdrTreeNode` tree) and `versions.json`.
+  - `projects/ddr-ng-lib/resources/themes/*.scss`: theme variables.
+- `src/server/`: the MCP server (entry `dist/server/index.js`, per `bin` and `main`). **It may not exist yet.** If it does not, do not create it unless the user asks: limit your work to version, generator, model and data, and say so in the report.
+- `dist/` and `data/` are in `.gitignore`: they are generated and not versioned. Even so, `data/` is published to npm (`files`).
 
-## Proceso
+## Process
 
-### 1. Diagnóstico
+### 1. Diagnosis
 
-1. Lee `package.json`, `src/model.ts`, `src/generator/generate.ts` y, si existe, todo `src/server/`.
-2. Averigua qué ha cambiado en el workspace desde la última actualización del MCP. Usa `git log` y `git diff` sobre `projects/ddr-ng-lib`, `src/app` y `public/data`, desde el último commit que tocó `projects/ddr-ng-mcp` o desde el tag de la versión anterior, y también `git status`. Céntrate en los cambios que afectan a las fuentes listadas arriba.
-3. Guarda un resumen del `data/ddr-ng.json` actual, si existe, para compararlo después: número de elementos, declaraciones, entry points, guías, temas y versiones del changelog, más la lista de ids de elementos. Guárdalo en el scratchpad, no en el repo.
+1. Read `package.json`, `src/model.ts`, `src/generator/generate.ts` and, if it exists, all of `src/server/`.
+2. Find out what changed in the workspace since the last MCP update. Use `git log` and `git diff` over `projects/ddr-ng-lib`, `src/app` and `public/data`, since the last commit that touched `projects/ddr-ng-mcp` or since the previous version's tag, and also `git status`. Focus on the changes that affect the sources listed above.
+3. Save a summary of the current `data/ddr-ng.json`, if it exists, to compare later: number of elements, declarations, entry points, guides, themes and changelog versions, plus the list of element ids. Save it in the scratchpad, not in the repo.
 
-### 2. Sincronizar la versión
+### 2. Sync the version
 
-La versión de `projects/ddr-ng-mcp/package.json` debe ser **igual** que la de `projects/ddr-ng-lib/package.json`; el generador avisa si no coinciden. Si difieren, actualiza la del MCP. Si el servidor declara su versión en código (p. ej. `new McpServer({ name, version })`), comprueba que la lee de `package.json` o de `kb.library.version`, y no un literal.
+The version in `projects/ddr-ng-mcp/package.json` must be **equal** to the one in `projects/ddr-ng-lib/package.json`; the generator warns if they differ. If they differ, update the MCP's. If the server declares its version in code (e.g. `new McpServer({ name, version })`), check that it reads it from `package.json` or `kb.library.version`, not from a literal.
 
-### 3. Mantener el generador sincronizado con el workspace
+### 3. Keep the generator in sync with the workspace
 
-El generador **replica a mano** partes de la app y de la librería. Comprueba cada una y corrígela si se ha quedado atrás:
+The generator **replicates by hand** parts of the app and the library. Check each one and fix it if it fell behind:
 
-- **`exampleKeyPrefix()`** debe ser idéntica a `componentExample` de `src/app/showcase/base-showcase/base-showcase.component.ts`: el mismo `slice`, los mismos `replaceAll` y las mismas excepciones del `switch`. Si la app añade un caso, cópialo.
-- **Campos de `Documentation`**: si `bean/documentation.ts` añade o cambia campos (`inputs`, `inputsOutputs`, `outputs`, `params`, `translations`, `templates`, `slots`, `service`, `styles`, `examples`...), el generador debe leerlos y `model.ts` (`DocElement` y compañía) debe recogerlos.
-- **Flags de `base-showcase`** que cambien lo que se muestra (`hasComponentChild`, `showPossibleValues`...), si afectan a los datos.
-- **API de la librería**: funciones de signals reconocidas en `SIGNAL_FNS` (`input`, `model`, `output`, `contentChild`, `viewChild`...) y decoradores nuevos (p. ej. `@Service()` de Angular 22). Si la librería empieza a usar un patrón que el extractor no reconoce, añádelo.
-- **Estructura de entry points**: carpetas nuevas de primer nivel, `ng-package.json` con `entryFile` distinto, o exportaciones con `export { X } from` o `export *`.
-- **Rutas y menú**: nuevos `data.type` o una estructura de `MENU_ITEMS` distinta.
-- **Changelog**: el árbol `DdrTreeNode` de `changelog.json` (versión → hojas | grupo → hojas, con claves i18n).
-- **Temas**: temas nuevos en `resources/themes/` y el formato de las variables.
+- **`exampleKeyPrefix()`** must be identical to `componentExample` in `src/app/showcase/base-showcase/base-showcase.component.ts`: the same `slice`, the same `replaceAll` and the same `switch` exceptions. If the app adds a case, copy it.
+- **`Documentation` fields**: if `bean/documentation.ts` adds or changes fields (`inputs`, `inputsOutputs`, `outputs`, `params`, `translations`, `templates`, `slots`, `service`, `styles`, `examples`...), the generator must read them and `model.ts` (`DocElement` and friends) must include them.
+- **`base-showcase` flags** that change what is shown (`hasComponentChild`, `showPossibleValues`...), if they affect the data.
+- **Library API**: signal functions recognized in `SIGNAL_FNS` (`input`, `model`, `output`, `contentChild`, `viewChild`...) and new decorators (e.g. Angular 22's `@Service()`). If the library starts using a pattern the extractor does not recognize, add it.
+- **Entry point structure**: new top-level folders, `exports` entries with a different entry file or in object form, or exports with `export { X } from` or `export *`.
+- **Routes and menu**: new `data.type` values or a different `MENU_ITEMS` structure.
+- **Changelog**: the `DdrTreeNode` tree of `changelog.json` (version → leaves | group → leaves, with i18n keys).
+- **Themes**: new themes in `resources/themes/` and the variable format.
 
-Al cambiar el generador, mantén su estilo: TypeScript estricto, ESM con imports `.js`, sin dependencias nuevas salvo que sean imprescindibles (y en ese caso, coméntalo en el informe). Si cambias `model.ts`, ajusta el servidor para que siga compilando y exponga el dato nuevo cuando tenga sentido.
+When changing the generator, keep its style: strict TypeScript, ESM with `.js` imports, no new dependencies unless essential (and in that case, mention it in the report). If you change `model.ts`, adjust the server so it still compiles and exposes the new data when it makes sense.
 
-### 4. Servidor (si existe `src/server/`)
+### 4. Server (if `src/server/` exists)
 
-- Comprueba que sus tools, resources y prompts siguen cubriendo el modelo: listar y buscar elementos, consultar la API de un elemento o declaración, ejemplos, guías, temas, entry points y changelog por versión. Si añadiste datos al modelo, exponlos donde tenga sentido, sin romper los nombres ni los parámetros de las tools existentes, porque los clientes ya configurados dependen de ellos.
-- Esquemas de entrada con `zod` y descripciones claras. Respuestas en el idioma pedido (`en` / `es`) cuando la tool lo admita.
-- Si el servidor usa stdio, **nunca** debe escribir en `stdout` nada que no sea protocolo; los logs van a `stderr`.
-- Si cambian las tools o el uso, actualiza el `README.md` del MCP (si existe).
+- Check that its tools, resources and prompts still cover the model: listing and searching elements, querying the API of an element or declaration, examples, guides, themes, entry points and changelog by version. If you added data to the model, expose it where it makes sense, without breaking the names or parameters of existing tools, because already configured clients depend on them.
+- Input schemas with `zod` and clear descriptions. Responses in the requested language (`en` / `es`) when the tool supports it.
+- If the server uses stdio, it must **never** write anything other than protocol to `stdout`; logs go to `stderr`.
+- If the tools or usage change, update the MCP's `README.md` (if it exists).
 
-### 5. Regenerar y validar
+### 5. Regenerate and validate
 
-1. `cd projects/ddr-ng-mcp && npm run build`. Si faltan dependencias, ejecuta antes `npm install` dentro de esa carpeta.
-2. **Revisa todos los `[aviso]`** del generador. Cada aviso se corrige en el generador, o en el workspace si el error está allí (p. ej. una ruta que apunta a un fichero inexistente). Si no corresponde arreglarlo, justifícalo en el informe. El objetivo es cero avisos.
-3. Compara el nuevo `data/ddr-ng.json` con el resumen del paso 1 mediante un script `node` en el scratchpad:
-   - Cada entry point con `ng-package.json` de `projects/ddr-ng-lib` está en `entryPoints`.
-   - Cada ruta de tipo `component`, `directive`, `pipe` o `service` de `app.routes.ts` tiene su `DocElement` con `className`, `importPath`, `description` en `en` y `es` y, si su showcase tiene ejemplos, `examples` no vacío.
-   - No hay textos que sean claves i18n sin traducir (`t()` guarda la clave tal cual cuando falta): busca descripciones y títulos con forma de clave (`/^[a-z0-9]+(\.[a-z0-9]+)+$/`) y repórtalos.
-   - `library.version` = versión de la librería; `versions[0]` y `changelog[0].version` coinciden con ella (si no, falta preparar el changelog: sugiere `ddr-changelog`).
-   - Diferencias de recuento respecto al resumen anterior: cualquier elemento que **desaparezca** debe estar justificado por un cambio real.
-4. Si existe el servidor, haz un **smoke test por stdio** con un script `node` en el scratchpad. Arranca `node dist/server/index.js` y envíale `initialize`, `notifications/initialized`, `tools/list` y una llamada real a una o dos tools (p. ej. buscar `ddr-button` y pedir el changelog de la versión actual). Comprueba que las respuestas son JSON-RPC válidas y contienen datos.
-5. No publiques en npm y no hagas commit.
+1. `cd projects/ddr-ng-mcp && npm run build`. If dependencies are missing, run `npm install` inside that folder first.
+2. **Review every `[aviso]`** from the generator. Each warning is fixed in the generator, or in the workspace if the error is there (e.g. a route pointing to a non-existent file). If it should not be fixed, justify it in the report. The goal is zero warnings.
+3. Compare the new `data/ddr-ng.json` with the summary from step 1 using a `node` script in the scratchpad:
+   - Every `exports` entry of `projects/ddr-ng-lib/package.json` is in `entryPoints`.
+   - Every route of type `component`, `directive`, `pipe` or `service` in `app.routes.ts` has its `DocElement` with `className`, `importPath`, `description` in `en` and `es` and, if its showcase has examples, a non-empty `examples`.
+   - There are no texts that are untranslated i18n keys (`t()` keeps the key as is when it is missing): look for descriptions and titles shaped like a key (`/^[a-z0-9]+(\.[a-z0-9]+)+$/`) and report them.
+   - `library.version` = the library version; `versions[0]` and `changelog[0].version` match it (if not, the changelog still needs preparing: suggest `ddr-changelog`).
+   - Count differences against the previous summary: any element that **disappears** must be justified by a real change.
+4. If the server exists, run a **stdio smoke test** with a `node` script in the scratchpad. Start `node dist/server/index.js` and send it `initialize`, `notifications/initialized`, `tools/list` and a real call to one or two tools (e.g. search `ddr-button` and request the current version's changelog). Check that the responses are valid JSON-RPC and contain data.
+5. Do not publish to npm and do not commit.
 
-## Informe final
+## Final report
 
-Devuelve:
-- La versión sincronizada (antes → después).
-- Los cambios del workspace que afectaban al MCP y cómo los has reflejado.
-- Los ficheros modificados del MCP.
-- La salida del generador, con los avisos que queden y su justificación.
-- La comparación de recuentos antes y después.
-- Las incidencias de la validación (claves sin traducir, elementos incompletos, desajustes de versión).
-- El resultado del smoke test, o "servidor no existe todavía".
-- Las sugerencias que queden fuera de tu alcance, como documentación que falta en algún showcase (`ddr-docs`) o un changelog pendiente (`ddr-changelog`).
+Return:
+- The synced version (before → after).
+- The workspace changes that affected the MCP and how you reflected them.
+- The modified MCP files.
+- The generator output, with the remaining warnings and their justification.
+- The before/after count comparison.
+- Validation issues (untranslated keys, incomplete elements, version mismatches).
+- The smoke test result, or "server does not exist yet".
+- Suggestions outside your scope, such as missing documentation in a showcase (`ddr-docs`) or a pending changelog (`ddr-changelog`).

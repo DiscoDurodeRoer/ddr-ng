@@ -34,239 +34,28 @@ export class BadgeShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `<ddr-badge-pill 
-    text="Badge" 
-    type="info" />
-<ddr-badge-pill 
-    text="Badge" 
-    type="danger" />
-<ddr-badge-pill 
-    text="Badge" 
-    type="warning" />
-<ddr-badge-pill 
-    text="Badge" 
-    type="success" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
-
-@Component({
-  selector: 'badge-showcase-1',
-  templateUrl: './badge-showcase-1.component.html',
-  imports: [
-    DdrBadgePillComponent
-  ]
-})
-export class BadgeShowcase1Component { }
-`
+        source: 'badge-showcase/showcases/badge-showcase-1/badge-showcase-1.component',
       },
       {
-        htmlCode: `<ddr-badge-pill 
-    text="Badge" 
-    size="small" 
-    type="info" />
-<ddr-badge-pill 
-    text="Badge" 
-    size="medium" 
-    type="info" />
-<ddr-badge-pill 
-    text="Badge" 
-    size="large" 
-    type="info" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
-
-@Component({
-  selector: 'badge-showcase-2',
-  templateUrl: './badge-showcase-2.component.html',
-  imports: [
-    DdrBadgePillComponent
-  ]
-})
-export class BadgeShowcase2Component { }
-`
+        source: 'badge-showcase/showcases/badge-showcase-2/badge-showcase-2.component',
       },
       {
-        htmlCode: `<ddr-badge-pill 
-    text="Badge"
-    customClass="myclass" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
-
-@Component({
-  selector: 'badge-showcase-3',
-  templateUrl: './badge-showcase-3.component.html',
-  styleUrl: './badge-showcase-3.component.scss',
-  imports: [
-    DdrBadgePillComponent
-  ]
-})
-export class BadgeShowcase3Component { }
-`,
-        cssCode: `.myclass{
-    background: orange !important;
-    color: white !important;
-}`
+        source: 'badge-showcase/showcases/badge-showcase-3/badge-showcase-3.component',
       },
       {
-        htmlCode: `<ddr-badge-pill 
-    text="Badge"
-    background="cyan" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
-
-@Component({
-  selector: 'badge-showcase-4',
-  templateUrl: './badge-showcase-4.component.html',
-  imports: [
-    DdrBadgePillComponent
-  ]
-})
-export class BadgeShowcase4Component { }
-`
+        source: 'badge-showcase/showcases/badge-showcase-4/badge-showcase-4.component',
       },
       {
-        htmlCode: `<ddr-badge-pill 
-    [canClick]="false"
-    text="Badge"
-    type="info" />`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
-
-@Component({
-  selector: 'badge-showcase-5',
-  templateUrl: './badge-showcase-5.component.html',
-  imports: [
-    DdrBadgePillComponent
-  ]
-})
-export class BadgeShowcase5Component { }
-`
+        source: 'badge-showcase/showcases/badge-showcase-5/badge-showcase-5.component',
       },
       {
-        htmlCode: `<ddr-badge-pill 
-    type="info">
-    <ng-template #templateContent>
-        <span>Badge</span>
-    </ng-template>
-</ddr-badge-pill>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
-
-@Component({
-  selector: 'badge-showcase-6',
-  templateUrl: './badge-showcase-6.component.html',
-  imports: [
-    DdrBadgePillComponent
-  ],
-})
-export class BadgeShowcase6Component {}
-`
+        source: 'badge-showcase/showcases/badge-showcase-6/badge-showcase-6.component',
       },
       {
-        htmlCode: `<ddr-badge-pill 
-    text="Badge" 
-    type="info" 
-    (clickBadge)="clickBadge($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
-import { DdrToastService } from 'ddr-ng/toast';
-import { DdrTranslateService } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'badge-showcase-7',
-  templateUrl: './badge-showcase-7.component.html',
-  imports: [
-    DdrBadgePillComponent
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class BadgeShowcase7Component {
-
-  private readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-  private readonly ddrToastService: DdrToastService = inject(DdrToastService);
-
-  clickBadge(event: MouseEvent) {
-    console.log(event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      'Click',
-    );
-  }
-
-}
-
-`
+        source: 'badge-showcase/showcases/badge-showcase-7/badge-showcase-7.component',
       }
     ],
-    inputs: [
-      {
-        item: {
-          name: "text",
-          description: "badge.input.text",
-          type: "string",
-          required: false,
-          default: "''"
-        }
-      },
-      {
-        item: {
-          name: "customClass",
-          description: "badge.input.customclass",
-          type: "string",
-          required: false,
-          default: "''"
-        }
-      },
-      {
-        item: {
-          name: "type",
-          description: "badge.input.type",
-          type: "DdrStatusBadge",
-          required: false,
-          default: "'info'",
-          values: "'info' | 'warning' | 'danger' | 'success'"
-        }
-      },
-      {
-        item: {
-          name: "size",
-          description: "badge.input.size",
-          type: "DdrSize",
-          required: false,
-          default: "'medium'",
-          values: "'large' | 'medium' | 'small'"
-        }
-      },
-      {
-        item: {
-          name: "canClick",
-          description: "badge.input.canclick",
-          type: "boolean",
-          required: false,
-          default: "true"
-        }
-      },
-      {
-        item: {
-          name: "background",
-          description: "badge.input.background",
-          type: "string",
-          required: false,
-          default: "undefined"
-        }
-      },
-    ],
-    outputs: [
-      {
-        item: {
-          name: "clickBadge",
-          description: "badge.output.clickbadge",
-          type: "MouseEvent"
-        }
-      }
-    ],
+    api: {},
     templates: [
       {
         item: {

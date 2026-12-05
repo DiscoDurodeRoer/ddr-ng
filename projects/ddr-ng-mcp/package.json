@@ -1,6 +1,6 @@
 {
   "name": "ddr-ng-mcp",
-  "version": "22.0.3",
+  "version": "22.1.0",
   "description": "MCP server with the full documentation of the ddr-ng Angular library (components, directives, pipes, services, examples, themes and changelog)",
   "type": "module",
   "bin": {
@@ -15,6 +15,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && npm run generate",
     "generate": "node dist/generator/generate.js",
+    "generate-api": "tsc -p tsconfig.json && node dist/generator/generate.js --api-only",
     "test": "node scripts/smoke-test.mjs",
     "check-docs": "node dist/generator/check-docs.js",
     "start": "node dist/server/index.js",

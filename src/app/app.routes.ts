@@ -34,6 +34,14 @@ export const routes: Routes = [
         }
     },
     {
+        path: 'mcp',
+        loadComponent: () => import('./pages/mcp/mcp.component').then(c => c.McpComponent),
+        data: {
+            title: 'MCP',
+            type: 'page'
+        }
+    },
+    {
         path: 'ddr-button',
         loadComponent: () => import('./showcase/button-showcase/button-showcase.component').then(c => c.ButtonShowcaseComponent),
         data: {

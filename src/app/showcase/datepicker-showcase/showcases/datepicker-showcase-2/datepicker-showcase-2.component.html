@@ -1,10 +1,14 @@
-<ddr-datepicker
-    [label]="'datepicker.label' | ddrTranslate"
-    [placeholder]="'datepicker.placeholder' | ddrTranslate"
-    name="datepicker-2"
-    [(value)]="value"
-    (selectDate)="onSelectDate($event)" />
+<div class="row">
+    <div class="col-12 col-md-4">
+        <ddr-datepicker
+            [label]="'datepicker.label' | ddrTranslate"
+            [placeholder]="'datepicker.placeholder' | ddrTranslate"
+            name="datepicker-2"
+            [(value)]="value"
+            (selectDate)="onSelectDate($event)" />
 
-<div class="mt-2">
-    <span>{{'datepicker.value' | ddrTranslate}}: {{value() | date: 'dd/MM/yyyy'}}</span>
+        <div class="mt-2">
+            <span>{{'datepicker.value' | ddrTranslate}}: {{value() | date: 'dd/MM/yyyy'}}</span>
+        </div>
+    </div>
 </div>

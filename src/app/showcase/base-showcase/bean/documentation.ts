@@ -61,10 +61,25 @@ export interface DocumentationStyle {
   description: string
 }
 
+/**
+ * Característica de accesibilidad del elemento: atributo ARIA, rol, tecla, input... (`feature`)
+ * y qué hace (`description`, clave de traducción).
+ */
+export interface DocumentationAccessibility {
+  feature: string
+  description: string
+}
+
 export interface DocumentationExample {
-  htmlCode: string
+  /**
+   * Ruta (relativa a src/app/showcase y sin extensión) del componente del ejemplo.
+   * Si se indica, el código HTML, TS y SCSS se lee de sus ficheros .html, .ts y .scss.
+   * Los campos htmlCode, tsCode y cssCode, si se rellenan, tienen prioridad.
+   */
+  source?: string
+  htmlCode?: string
   cssCode?: string
-  tsCode: string
+  tsCode?: string
   name?: string;
   classes?: DocumentationClass[]
 }
@@ -78,7 +93,31 @@ export interface DocumentationProvider {
   values?: string
 }
 
+/**
+ * Inputs y outputs generados del código de la librería (public/data/api.json, generado por
+ * projects/ddr-ng-mcp/src/generator/api.ts con npm run generate-api).
+ *
+ * - Los `input()` van a la tabla de inputs y los `model()` a la de inputs/outputs.
+ * - Las entradas de `inputs`/`inputsOutputs`/`outputs` sobrescriben campos de la fila generada con el
+ *   mismo `name` (y `component`, si se indica), o se añaden si no existe; `hidden: true` la quita.
+ */
+export interface DocumentationApi {
+  /**
+   * Selector(es) del elemento en api.json. Por defecto, el `component` del showcase.
+   * Con varios (componente y subcomponentes), cada fila indica su componente en la columna `component`.
+   */
+  selector?: string | string[]
+  inputs?: DocumentationApiOverride<DocumentationInput>[]
+  inputsOutputs?: DocumentationApiOverride<DocumentationInput>[]
+  outputs?: DocumentationApiOverride<DocumentationOutput>[]
+}
+
+export type DocumentationApiOverride<T> = Partial<T> & { name: string, hidden?: boolean }
+
 export interface Documentation {
+
+  /** Si se indica, las tablas de inputs y outputs se generan del código (ignora `inputs` y `outputs`). */
+  api?: DocumentationApi
 
   htmlCode?: string
   cssCode?: string
@@ -95,6 +134,8 @@ export interface Documentation {
   slots?: DdrTableItem<DocumentationSlot>[]
   service?: DocumentationService
   styles?: DdrTableItem<DocumentationStyle>[]
+  /** Si tiene filas, se muestra la pestaña de accesibilidad. */
+  accessibility?: DdrTableItem<DocumentationAccessibility>[]
 }
 
 export const CLASSES: Record<string, DocumentationClass> = {
@@ -141,11 +182,14 @@ export interface DdrTreeNode<T> {
   },
   'DdrButton': {
     htmlCode: `
+import { DdrIconPositionButton } from "ddr-ng/types";
+
 export interface DdrButton {
-    text?: string
-    icon?: string
-    tooltipText?: string
+    text?: string;
+    icon?: string;
+    tooltipText?: string;
     disabled?: boolean
+    iconPosition?: DdrIconPositionButton
 }`
   },
   'DdrButtonSelectable': {
@@ -200,26 +244,9 @@ export interface DdrAuth {
   password: string;
 }`
   },
-  'DdrLoopNumberParams': {
-    htmlCode: `
-export interface DdrLoopNumberParams {
-    start?: number;
-    includeLast?: boolean;
-    step?: number;
-    reverse?: boolean;
-}`,
-  },
   'TreeData': {
     htmlCode: `export interface TreeData {
     value: string
 }`,
-  },
-  'DdrStepsSubmitButton': {
-    htmlCode: `export interface DdrStepsSubmitButton {
-    text?: string;
-    icon?: string;
-    tooltipText?: string
-    disabled?: boolean
-}`
   }
 }

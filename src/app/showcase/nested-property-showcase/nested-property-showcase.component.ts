@@ -30,161 +30,25 @@ export class NestedPropertyShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `<div>{{object | ddrNestedProperty: 'value'}}</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrNestedPropertyPipe } from 'ddr-ng/pipes/nested-property';
-
-@Component({
-  selector: 'nested-property-showcase-1',
-  templateUrl: './nested-property-showcase-1.component.html',
-  imports: [
-    DdrNestedPropertyPipe
-  ]
-})
-export class NestedPropertyShowcase1Component {
-
-  public object: any = {
-    value: 'example1',
-  };
-  
-}
-`
+        source: 'nested-property-showcase/showcases/nested-property-showcase-1/nested-property-showcase-1.component',
       },
       {
-        htmlCode: `<div>{{object | ddrNestedProperty: 'value'}}</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrNestedPropertyPipe } from 'ddr-ng/pipes/nested-property';
-
-@Component({
-  selector: 'nested-property-showcase-2',
-  templateUrl: './nested-property-showcase-2.component.html',
-  imports: [
-    DdrNestedPropertyPipe
-  ]
-})
-export class NestedPropertyShowcase2Component {
-
-  public object: any = {};
-
-}
-`
+        source: 'nested-property-showcase/showcases/nested-property-showcase-2/nested-property-showcase-2.component',
       },
       {
-        htmlCode: `<div>{{object | ddrNestedProperty: 'value.valueNested'}}</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrNestedPropertyPipe } from 'ddr-ng/pipes/nested-property';
-
-@Component({
-  selector: 'nested-property-showcase-3',
-  templateUrl: './nested-property-showcase-3.component.html',
-  imports: [
-    DdrNestedPropertyPipe
-  ]
-})
-export class NestedPropertyShowcase3Component {
-
-  public object: any = {
-    value: {
-      valueNested: 'example3',
-    },
-  };
-
-}
-`
+        source: 'nested-property-showcase/showcases/nested-property-showcase-3/nested-property-showcase-3.component',
       },
       {
-        htmlCode: `<div>{{object | ddrNestedProperty: '1'}}</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrNestedPropertyPipe } from 'ddr-ng/pipes/nested-property';
-
-@Component({
-  selector: 'nested-property-showcase-4',
-  templateUrl: './nested-property-showcase-4.component.html',
-  imports: [
-    DdrNestedPropertyPipe
-  ]
-})
-export class NestedPropertyShowcase4Component {
-
-  public object: any = ['example1', 'example4'];
-
-}
-`
+        source: 'nested-property-showcase/showcases/nested-property-showcase-4/nested-property-showcase-4.component',
       },
       {
-        htmlCode: `<div>{{object | ddrNestedProperty: '1.valueNested'}}</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrNestedPropertyPipe } from 'ddr-ng/pipes/nested-property';
-
-@Component({
-  selector: 'nested-property-showcase-5',
-  templateUrl: './nested-property-showcase-5.component.html',
-  imports: [
-    DdrNestedPropertyPipe
-  ]
-})
-export class NestedPropertyShowcase5Component {
-
-  public object: any = [
-    {
-      valueNested: 'example1',
-    },
-    {
-      valueNested: 'example5',
-    },
-  ];
-  
-}
-`
+        source: 'nested-property-showcase/showcases/nested-property-showcase-5/nested-property-showcase-5.component',
       },
       {
-        htmlCode: `<div>{{object | ddrNestedProperty: 'value.2'}}</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrNestedPropertyPipe } from 'ddr-ng/pipes/nested-property';
-
-@Component({
-  selector: 'nested-property-showcase-6',
-  templateUrl: './nested-property-showcase-6.component.html',
-  imports: [
-    DdrNestedPropertyPipe
-  ]
-})
-export class NestedPropertyShowcase6Component {
-
-  public object: any = {
-    value: ['example1', 'example2', 'example6'],
-  };
-
-}
-`
+        source: 'nested-property-showcase/showcases/nested-property-showcase-6/nested-property-showcase-6.component',
       },
       {
-        htmlCode: `<div>{{object | ddrNestedProperty: 'value.1.valueNested'}}</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrNestedPropertyPipe } from 'ddr-ng/pipes/nested-property';
-
-@Component({
-  selector: 'nested-property-showcase-7',
-  templateUrl: './nested-property-showcase-7.component.html',
-  imports: [
-    DdrNestedPropertyPipe
-  ]
-})
-export class NestedPropertyShowcase7Component {
-
-  public object: any = {
-    value: [
-      {
-        valueNested: 'example1',
-      },
-      {
-        valueNested: 'example7',
-      },
-    ],
-  };
-
-}
-`
+        source: 'nested-property-showcase/showcases/nested-property-showcase-7/nested-property-showcase-7.component',
       }
     ],
     params: [

@@ -1,0 +1,13 @@
+<ddr-table 
+    [cols]="cols()" 
+    [items]="items()"
+    [totalItems]="totalItems"
+    [page]="page()"
+    [pageSize]="pageSize()"
+    [canSelectItems]="false"
+    (changePage)="onChangePage($event)"
+    (changePageSize)="onChangePageSize($event)" />
+
+<div class="mt-2">
+    <span>{{'table.server.request' | ddrTranslate}}: {{'table.server.page' | ddrTranslate}} {{page()}}, {{'table.server.page.size' | ddrTranslate}} {{pageSize()}}</span>
+</div>

@@ -19,84 +19,26 @@ import { Documentation } from '../base-showcase/bean/documentation';
 export class SpinnerShowcaseComponent {
 
   public documentation: Documentation = {
-    examples: [
+    accessibility: [
       {
-        htmlCode: `<ddr-button 
-    [text]="'spinner.show' | ddrTranslate"
-    (action)="showSpinner()" />`,
-        tsCode: `import {
-  Component,
-  inject
-} from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrSpinnerService } from 'ddr-ng/spinner'
-import { DdrTranslatePipe } from 'ddr-ng/translate'
-
-@Component({
-  selector: 'spinner-showcase-1',
-  templateUrl: './spinner-showcase-1.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrSpinnerService
-  ]
-})
-export class SpinnerShowcase1Component {
-
-  private readonly ddrSpinnerService: DdrSpinnerService = inject(DdrSpinnerService);
-
-  showSpinner() {
-    this.ddrSpinnerService.showSpinner();
-
-    setTimeout(() => {
-      this.ddrSpinnerService.hideSpinner();
-    }, 5000);
-  }
-}
-`
+        item: {
+          feature: "role=\"status\"",
+          description: 'spinner.accessibility.1'
+        }
       },
       {
-        htmlCode: `<ddr-button 
-    [text]="'spinner.show' | ddrTranslate"
-    (action)="showSpinner()"  />`,
-        tsCode: `import {
-  Component,
-  inject
-} from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrSpinnerService } from 'ddr-ng/spinner'
-import { DdrTranslatePipe } from 'ddr-ng/translate'
-
-@Component({
-  selector: 'spinner-showcase-2',
-  templateUrl: './spinner-showcase-2.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrSpinnerService
-  ]
-})
-export class SpinnerShowcase2Component {
-
-  private readonly ddrSpinnerService: DdrSpinnerService = inject(DdrSpinnerService);
-
-  constructor() {
-    this.ddrSpinnerService.changeSpinnerPath('/img/spinner/spinner.gif');
-  }
-
-  showSpinner() {
-    this.ddrSpinnerService.showSpinner();
-
-    setTimeout(() => {
-      this.ddrSpinnerService.hideSpinner();
-    }, 5000);
-  }
-}
-`
+        item: {
+          feature: "alt=\"spinner\"",
+          description: 'spinner.accessibility.2'
+        }
+      },
+    ],
+    examples: [
+      {
+        source: 'spinner-showcase/showcases/spinner-showcase-1/spinner-showcase-1.component',
+      },
+      {
+        source: 'spinner-showcase/showcases/spinner-showcase-2/spinner-showcase-2.component',
       },
     ],
     service: {

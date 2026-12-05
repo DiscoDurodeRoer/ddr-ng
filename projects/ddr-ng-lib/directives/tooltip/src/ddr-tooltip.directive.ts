@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, inject, OnInit, Renderer2, TemplateRef, ViewContainerRef, input, InputSignal } from '@angular/core';
+import { Directive, ElementRef, EmbeddedViewRef, HostListener, inject, OnDestroy, OnInit, Renderer2, TemplateRef, ViewContainerRef, input, InputSignal } from '@angular/core';
 
 import { DdrConstantsService } from 'ddr-ng/constants';
 import { DdrOrientationTooltip } from 'ddr-ng/types';
@@ -6,7 +6,7 @@ import { DdrOrientationTooltip } from 'ddr-ng/types';
 @Directive({
   selector: '[ddrTooltip]'
 })
-export class DdrTooltipDirective implements OnInit {
+export class DdrTooltipDirective implements OnInit, OnDestroy {
 
   private el: ElementRef = inject(ElementRef);
   private renderer: Renderer2 = inject(Renderer2);
@@ -20,7 +20,8 @@ export class DdrTooltipDirective implements OnInit {
   readonly tooltipUnderline: InputSignal<boolean> = input<boolean>(false);
   readonly tooltipOrientation: InputSignal<DdrOrientationTooltip> = input<DdrOrientationTooltip>(this.constants.ORIENTATION.TOP);
 
-  private tooltipElement!: HTMLElement;
+  private tooltipElement?: HTMLElement;
+  private tooltipView?: EmbeddedViewRef<any>;
 
   ngOnInit(): void {
     if (this.tooltipUnderline()) {
@@ -43,43 +44,59 @@ export class DdrTooltipDirective implements OnInit {
     const tooltipText = this.tooltipText();
     const tooltipTemplate = this.tooltipTemplate();
     if (tooltipText || tooltipTemplate) {
+      this.hideTooltip();
+      let tooltipElement: HTMLElement;
       if (tooltipTemplate) {
-        const embeddedViewRef = this.containerRef.createEmbeddedView(tooltipTemplate, this.tooltipTemplateData());
-        embeddedViewRef.detectChanges();
-        this.tooltipElement = embeddedViewRef.rootNodes[0];
+        this.tooltipView = this.containerRef.createEmbeddedView(tooltipTemplate, this.tooltipTemplateData());
+        this.tooltipView.detectChanges();
+        const rootElement = this.tooltipView.rootNodes.find((node: Node) => node instanceof HTMLElement);
+        if (rootElement) {
+          tooltipElement = rootElement;
+        } else {
+          // El template solo tiene texto: se envuelve en un span
+          tooltipElement = document.createElement('span');
+          this.tooltipView.rootNodes.forEach((node: Node) => tooltipElement.appendChild(node));
+        }
       } else {
-        this.tooltipElement = document.createElement('span');
-        this.tooltipElement.innerText = tooltipText || '';
+        tooltipElement = document.createElement('span');
+        tooltipElement.innerText = tooltipText || '';
       }
-      this.tooltipElement.className = 'ddr-tooltip user-select-none';
+      // Se añaden las clases sin borrar las que ya tenga el template
+      tooltipElement.classList.add('ddr-tooltip', 'user-select-none');
       const tooltipWidth = this.tooltipWidth();
       if (tooltipWidth) {
-        this.tooltipElement.style.width = tooltipWidth;
+        tooltipElement.style.width = tooltipWidth;
       }
       switch (this.tooltipOrientation()) {
         case this.constants.ORIENTATION.TOP:
-          this.tooltipElement.className += ' ddr-tooltip--top';
+          tooltipElement.classList.add('ddr-tooltip--top');
           break;
         case this.constants.ORIENTATION.BOTTOM:
-          this.tooltipElement.className += ' ddr-tooltip--bottom';
+          tooltipElement.classList.add('ddr-tooltip--bottom');
           break;
         case this.constants.ORIENTATION.LEFT:
-          this.tooltipElement.className += ' ddr-tooltip--left';
+          tooltipElement.classList.add('ddr-tooltip--left');
           break;
         case this.constants.ORIENTATION.RIGHT:
-          this.tooltipElement.className += ' ddr-tooltip--right';
+          tooltipElement.classList.add('ddr-tooltip--right');
           break;
       }
       this.renderer.setStyle(this.el.nativeElement, 'position', 'relative');
-      this.el.nativeElement.appendChild(this.tooltipElement);
+      this.el.nativeElement.appendChild(tooltipElement);
+      this.tooltipElement = tooltipElement;
     }
 
   }
 
   hideTooltip() {
-    if (this.tooltipElement) {
-      this.el.nativeElement.removeChild(this.tooltipElement);
-    }
+    this.tooltipElement?.remove();
+    this.tooltipElement = undefined;
+    this.tooltipView?.destroy();
+    this.tooltipView = undefined;
+  }
+
+  ngOnDestroy(): void {
+    this.hideTooltip();
   }
 
 

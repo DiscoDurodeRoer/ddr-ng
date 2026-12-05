@@ -28,122 +28,22 @@ export class LoopNumberShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `@for (i of 10 | ddrLoopNumber; track i) {
-    <div>
-        <span>{{i}}</span>
-    </div>
-}`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrLoopNumberPipe } from 'ddr-ng/pipes/ddr-loop-number'
-
-@Component({
-  selector: 'loop-number-showcase-1',
-  templateUrl: './loop-number-showcase-1.component.html',
-  imports: [
-    DdrLoopNumberPipe
-  ]
-})
-export class LoopNumberShowcase1Component {}
-`
+        source: 'loop-number-showcase/showcases/loop-number-showcase-1/loop-number-showcase-1.component',
       },
       {
-        htmlCode: `@for (i of 5 | ddrLoopNumber : -5 ; track i) {
-    <div>
-        <span>{{i}}</span>
-    </div>
-}`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrLoopNumberPipe } from 'ddr-ng/pipes/ddr-loop-number';
-
-@Component({
-  selector: 'loop-number-showcase-2',
-  templateUrl: './loop-number-showcase-2.component.html',
-  imports: [
-    DdrLoopNumberPipe
-  ]
-})
-export class LoopNumberShowcase2Component { }
-`
+        source: 'loop-number-showcase/showcases/loop-number-showcase-2/loop-number-showcase-2.component',
       },
       {
-        htmlCode: `<table class="table table-bordered">
-    @for (i of 10 | ddrLoopNumber; track i) {
-    <tr>
-        @for (j of 10 | ddrLoopNumber; track j) {
-        <td> {{i}} {{j}}</td>
-        }
-    </tr>
-    }
-</table>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrLoopNumberPipe } from 'ddr-ng/pipes/ddr-loop-number';
-
-@Component({
-  selector: 'loop-number-showcase-3',
-  templateUrl: './loop-number-showcase-3.component.html',
-  imports: [
-    DdrLoopNumberPipe
-  ]
-})
-export class LoopNumberShowcase3Component { }
-`
+        source: 'loop-number-showcase/showcases/loop-number-showcase-3/loop-number-showcase-3.component',
       },
       {
-        htmlCode: `@for (i of 10 | ddrLoopNumber: 0 : 1 : true ; track i) {
-    <div>
-        <span>{{i}}</span>
-    </div>
-}`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrLoopNumberPipe } from 'ddr-ng/pipes/ddr-loop-number';
-
-@Component({
-  selector: 'loop-number-showcase-4',
-  templateUrl: './loop-number-showcase-4.component.html',
-  imports: [
-    DdrLoopNumberPipe
-  ]
-})
-export class LoopNumberShowcase4Component { }
-`
+        source: 'loop-number-showcase/showcases/loop-number-showcase-4/loop-number-showcase-4.component',
       },
       {
-        htmlCode: `@for (i of 10 | ddrLoopNumber: 0 : 2 ; track i) {
-    <div>
-        <span>{{i}}</span>
-    </div>
-}`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrLoopNumberPipe } from 'ddr-ng/pipes/ddr-loop-number';
-
-@Component({
-  selector: 'loop-number-showcase-5',
-  templateUrl: './loop-number-showcase-5.component.html',
-  imports: [
-    DdrLoopNumberPipe
-  ]
-})
-export class LoopNumberShowcase5Component { }
-`
+        source: 'loop-number-showcase/showcases/loop-number-showcase-5/loop-number-showcase-5.component',
       },
       {
-        htmlCode: `@for (i of 10 | ddrLoopNumber: 0 : 1 : false : true ; track i) {
-    <div>
-        <span>{{i}}</span>
-    </div>
-}`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrLoopNumberPipe } from 'ddr-ng/pipes/ddr-loop-number';
-
-@Component({
-  selector: 'loop-number-showcase-6',
-  templateUrl: './loop-number-showcase-6.component.html',
-  imports: [
-    DdrLoopNumberPipe
-  ]
-})
-export class LoopNumberShowcase6Component { }
-`
+        source: 'loop-number-showcase/showcases/loop-number-showcase-6/loop-number-showcase-6.component',
       }
     ],
     params: [

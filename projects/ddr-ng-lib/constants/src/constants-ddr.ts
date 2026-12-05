@@ -77,6 +77,18 @@ export const ORIENTATION_DROPDOWN = {
     BOTTOM: 'bottom'
 } as const;
 
+export const DATEPICKER_VIEW = {
+    DAY: 'day',
+    MONTH: 'month',
+    YEAR: 'year'
+} as const;
+
+export const DATEPICKER_MONTH_POSITION = {
+    FIRST: 'first',
+    CENTER: 'center',
+    LAST: 'last'
+} as const;
+
 export const INPUT_ERRORS = {
     NEUTRAL: null,
     ERROR: "error",

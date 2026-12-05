@@ -3,8 +3,36 @@ import { environment } from '../../environments/environment';
 import { DdrTreeNode } from 'ddr-ng/components/tree';
 import { DdrAction, DdrSelectItem } from 'ddr-ng/models';
 
+export interface DataApiItem {
+  name: string
+  description?: string
+  type: string
+  required?: boolean
+  default?: string
+  values?: string
+  model?: boolean
+}
+
+export interface DataApiElement {
+  name: string
+  kind: 'component' | 'directive'
+  inputs: DataApiItem[]
+  outputs: DataApiItem[]
+}
+
 @Service()
 export class DataService {
+
+  private api?: Promise<Record<string, DataApiElement>>;
+
+  /** API (inputs/outputs) de los elementos de la librería, generada por el extractor del MCP (npm run generate-api). */
+  getApi(): Promise<Record<string, DataApiElement>> {
+    this.api ??= fetch(`${environment.urlData}/api.json`, {
+      cache: 'no-store'
+    }).then(async (value: Response) => value.ok ? await value.json() : {})
+      .catch(() => ({}));
+    return this.api;
+  }
 
   async getChangelog() {
     const changelog = await fetch(`${environment.urlData}/changelog.json`, {

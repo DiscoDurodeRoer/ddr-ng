@@ -30,233 +30,28 @@ export class CardShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `<ddr-card>
-    <span class="h4" card-title>Lorem ipsum dolor</span>
-    <span card-content>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam
-        earum corporis mollitia delectus necessitatibus perspiciatis,
-        temporibus sed nam veritatis nostrum quaerat deserunt placeat
-        eveniet libero eaque enim, porro neque quod!
-    </span>
-</ddr-card>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-
-@Component({
-  selector: 'card-showcase-1',
-  templateUrl: './card-showcase-1.component.html',
-  imports: [
-    DdrCardComponent
-  ],
-})
-export class CardShowcase1Component {}
-`
+        source: 'card-showcase/showcases/card-showcase-1/card-showcase-1.component',
       },
       {
-        htmlCode: `<ddr-card [showHeader]="false">
-    <span card-content>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam
-        earum corporis mollitia delectus necessitatibus perspiciatis,
-        temporibus sed nam veritatis nostrum quaerat deserunt placeat
-        eveniet libero eaque enim, porro neque quod!
-    </span>
-</ddr-card>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-
-@Component({
-  selector: 'card-showcase-2',
-  templateUrl: './card-showcase-2.component.html',
-  imports: [
-    DdrCardComponent
-  ]
-})
-export class CardShowcase2Component {}
-`
+        source: 'card-showcase/showcases/card-showcase-2/card-showcase-2.component',
       },
       {
-        htmlCode: `<ddr-card [showFooter]="true">
-    <span class="h4" card-title>Lorem ipsum dolor</span>
-    <span card-content>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam
-        earum corporis mollitia delectus necessitatibus perspiciatis,
-        temporibus sed nam veritatis nostrum quaerat deserunt placeat
-        eveniet libero eaque enim, porro neque quod!
-    </span>
-    <span card-footer>Lorem ipsum dolor</span>
-</ddr-card>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-
-@Component({
-  selector: 'card-showcase-3',
-  templateUrl: './card-showcase-3.component.html',
-  imports: [
-    DdrCardComponent
-  ]
-})
-export class CardShowcase3Component {}
-`
+        source: 'card-showcase/showcases/card-showcase-3/card-showcase-3.component',
       },
       {
-        htmlCode: `<ddr-card [rounded]="false">
-    <span class="h4" card-title>Lorem ipsum dolor</span>
-    <span card-content>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam
-        earum corporis mollitia delectus necessitatibus perspiciatis,
-        temporibus sed nam veritatis nostrum quaerat deserunt placeat
-        eveniet libero eaque enim, porro neque quod!
-    </span>
-</ddr-card>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-
-@Component({
-  selector: 'card-showcase-4',
-  templateUrl: './card-showcase-4.component.html',
-  imports: [
-    DdrCardComponent
-  ]
-})
-export class CardShowcase4Component {}
-`
+        source: 'card-showcase/showcases/card-showcase-4/card-showcase-4.component',
       },
       {
-        htmlCode: `<ddr-card [border]="false">
-    <span class="h4" card-title>Lorem ipsum dolor</span>
-    <span card-content>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam
-        earum corporis mollitia delectus necessitatibus perspiciatis,
-        temporibus sed nam veritatis nostrum quaerat deserunt placeat
-        eveniet libero eaque enim, porro neque quod!
-    </span>
-</ddr-card>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-
-@Component({
-  selector: 'card-showcase-5',
-  templateUrl: './card-showcase-5.component.html',
-  imports: [
-    DdrCardComponent
-  ]
-})
-export class CardShowcase5Component {}
-`
+        source: 'card-showcase/showcases/card-showcase-5/card-showcase-5.component',
       },
       {
-        htmlCode: `<ddr-card [shadow]="false">
-    <span class="h4" card-title>Lorem ipsum dolor</span>
-    <span card-content>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam
-        earum corporis mollitia delectus necessitatibus perspiciatis,
-        temporibus sed nam veritatis nostrum quaerat deserunt placeat
-        eveniet libero eaque enim, porro neque quod!
-    </span>
-</ddr-card>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-
-@Component({
-  selector: 'card-showcase-6',
-  templateUrl: './card-showcase-6.component.html',
-  imports: [
-    DdrCardComponent
-  ]
-})
-export class CardShowcase6Component {}
-`
+        source: 'card-showcase/showcases/card-showcase-6/card-showcase-6.component',
       },
       {
-        htmlCode: `<ddr-card [showHeader]="false" background="green" color="white">
-    <span class="h4" card-title>Lorem ipsum dolor</span>
-    <span card-content>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam
-        earum corporis mollitia delectus necessitatibus perspiciatis,
-        temporibus sed nam veritatis nostrum quaerat deserunt placeat
-        eveniet libero eaque enim, porro neque quod!
-    </span>
-</ddr-card>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrCardComponent } from 'ddr-ng/components/card';
-
-@Component({
-  selector: 'card-showcase-7',
-  templateUrl: './card-showcase-7.component.html',
-  imports: [
-    DdrCardComponent
-  ]
-})
-export class CardShowcase7Component {}
-`
+        source: 'card-showcase/showcases/card-showcase-7/card-showcase-7.component',
       }
     ],
-    inputs: [
-
-      {
-        item: {
-          name: 'showHeader',
-          description: 'card.input.showheader',
-          type: 'boolean',
-          required: false,
-          default: 'true'
-        }
-      },
-      {
-        item: {
-          name: 'showFooter',
-          description: 'card.input.showfooter',
-          type: 'boolean',
-          required: false,
-          default: 'false'
-        }
-      },
-      {
-        item: {
-          name: 'rounded',
-          description: 'card.input.rounded',
-          type: 'boolean',
-          required: false,
-          default: 'true'
-        }
-      },
-      {
-        item: {
-          name: 'border',
-          description: 'card.input.border',
-          type: 'boolean',
-          required: false,
-          default: 'true'
-        }
-      },
-      {
-        item: {
-          name: 'shadow',
-          description: 'card.input.shadow',
-          type: 'boolean',
-          required: false,
-          default: 'true',
-        }
-      },
-      {
-        item: {
-          name: 'background',
-          description: 'card.input.background',
-          type: 'string',
-          required: false,
-          default: 'undefined'
-        }
-      },
-      {
-        item: {
-          name: 'color',
-          description: 'card.input.color',
-          type: 'string',
-          required: false,
-          default: 'undefined'
-        }
-      },
-    ],
+    api: {},
     slots: [
       {
         item: {

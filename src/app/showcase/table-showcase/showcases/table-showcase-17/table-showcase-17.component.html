@@ -1,0 +1,17 @@
+<div class="d-flex gap-4 mb-3">
+    <ddr-toggle 
+        [label]="'table.show.summary' | ddrTranslate" 
+        [inline]="true"
+        [(value)]="showSummary" />
+    <ddr-toggle 
+        [label]="'table.show.footer' | ddrTranslate" 
+        [inline]="true"
+        [(value)]="showFooter" />
+</div>
+
+<ddr-table 
+    [cols]="cols()" 
+    [items]="items()"
+    [canSelectItems]="false"
+    [showSummary]="showSummary()"
+    [showFooter]="showFooter()" />

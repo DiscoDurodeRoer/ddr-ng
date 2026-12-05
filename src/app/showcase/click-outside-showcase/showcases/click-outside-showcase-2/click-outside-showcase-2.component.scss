@@ -1,0 +1,11 @@
+.menu {
+    position: relative;
+    display: inline-block;
+}
+
+.menu__options {
+    position: absolute;
+    z-index: 10;
+    min-width: 200px;
+    margin-top: 4px;
+}

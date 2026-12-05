@@ -1,71 +1,71 @@
 # ddr-ng-mcp
 
-Servidor [MCP](https://modelcontextprotocol.io) (Model Context Protocol) con toda la documentación de la librería Angular [ddr-ng](https://www.ddr-ng.com). Permite que Claude (Claude Code, Claude Desktop o cualquier cliente MCP) consulte la API real de cada componente, directiva, pipe y servicio, sus ejemplos, las guías, los temas y el changelog, en lugar de inventarse inputs u outputs.
+[MCP](https://modelcontextprotocol.io) (Model Context Protocol) server with the full documentation of the Angular library [ddr-ng](https://www.ddr-ng.com). It lets Claude (Claude Code, Claude Desktop or any MCP client) look up the real API of every component, directive, pipe and service, their examples, the guides, the themes and the changelog, instead of making up inputs or outputs.
 
-La versión de `ddr-ng-mcp` coincide con la de `ddr-ng`.
+The version of `ddr-ng-mcp` matches the version of `ddr-ng`.
 
-## Qué incluye
+## What it includes
 
-La información se extrae al compilar (`npm run build`) del propio workspace y se guarda en `data/ddr-ng.json`:
+The information is extracted from the workspace itself at build time (`npm run build`) and saved in `data/ddr-ng.json`:
 
-| Fuente | Información |
+| Source | Information |
 | --- | --- |
-| `projects/ddr-ng-lib` (código) | Entry points, selectores, nombres de pipes, `input()`/`model()`/`output()` con tipo, valor por defecto y obligatoriedad, métodos públicos de servicios y pipes, interfaces, tipos, constantes y funciones (`provideDdr`...) |
-| `src/app/showcase` | Descripciones, tablas de inputs/outputs/parámetros, templates, slots, claves de traducción, clases CSS y todos los ejemplos (HTML + TS + SCSS) |
-| `src/app/pages` | Guías: get started, temas y traducciones |
-| `public/data` | Textos en inglés y español, changelog y versiones |
-| `resources/themes/*.scss` | Variables SCSS de cada tema |
+| `projects/ddr-ng-lib` (code) | Entry points, selectors, pipe names, `input()`/`model()`/`output()` with type, default value and whether they are required, public methods of services and pipes, interfaces, types, constants and functions (`provideDdr`...) |
+| `src/app/showcase` | Descriptions, tables of inputs/outputs/parameters, templates, slots, translation keys, CSS classes and every example (HTML + TS + SCSS) |
+| `src/app/pages` | Guides: get started, themes and translations |
+| `public/data` | English and Spanish texts, changelog and versions |
+| `resources/themes/*.scss` | SCSS variables of each theme |
 
 ## Tools
 
-| Tool | Para qué sirve |
+| Tool | What it is for |
 | --- | --- |
-| `ddr_overview` | Visión general: versión, instalación, reglas de uso, índice de elementos y entry points |
-| `ddr_list_elements` | Lista los elementos, filtrando por tipo (`component`, `directive`, `pipe`, `service`) o categoría |
-| `ddr_get_element` | Documentación completa de un elemento: import, selector, inputs, models, outputs, templates, slots, traducciones, clases CSS, tipos relacionados, API sin documentar y diferencias entre docs y código |
-| `ddr_get_examples` | Código de los ejemplos de un elemento (por número o filtrando por título) |
-| `ddr_search` | Búsqueda por texto en elementos, tipos, guías, changelog y variables de tema |
-| `ddr_get_api` | Declaración TypeScript exacta (`DdrSelectItem`, `DdrTheme`, `provideDdr`...) o todas las de un entry point (`ddr-ng/types`) |
-| `ddr_get_guide` | Guías `get-started`, `themes` y `translate` |
-| `ddr_get_theme` | Variables SCSS de los temas |
-| `ddr_get_changelog` | Cambios por versión |
+| `ddr_overview` | Overview: version, installation, usage rules, index of elements and entry points |
+| `ddr_list_elements` | Lists the elements, filtering by type (`component`, `directive`, `pipe`, `service`) or category |
+| `ddr_get_element` | Full documentation of an element: import, selector, inputs, models, outputs, templates, slots, translations, CSS classes, related types, undocumented API and differences between docs and code |
+| `ddr_get_examples` | Code of an element's examples (by number or filtering by title) |
+| `ddr_search` | Text search in elements, types, guides, changelog and theme variables |
+| `ddr_get_api` | Exact TypeScript declaration (`DdrSelectItem`, `DdrTheme`, `provideDdr`...) or all those of an entry point (`ddr-ng/types`) |
+| `ddr_get_guide` | `get-started`, `themes` and `translate` guides |
+| `ddr_get_theme` | SCSS variables of the themes |
+| `ddr_get_changelog` | Changes per version |
 
-Los elementos se pueden pedir por id (`ddr-button`), clase (`DdrButtonComponent`), selector, nombre del pipe (`ddrTranslate`) o título (`toast service`). Todas las tools aceptan `lang: 'en' | 'es'`.
+Elements can be requested by id (`ddr-button`), class (`DdrButtonComponent`), selector, pipe name (`ddrTranslate`) or title (`toast service`). Every tool accepts `lang: 'en' | 'es'`.
 
-También expone **resources** (`ddr-ng://overview`, `ddr-ng://elements/{id}`, `ddr-ng://guides/{id}`, `ddr-ng://changelog`) y el **prompt** `ddr_build_ui`.
+It also exposes **resources** (`ddr-ng://overview`, `ddr-ng://elements/{id}`, `ddr-ng://guides/{id}`, `ddr-ng://changelog`) and the **prompt** `ddr_build_ui`.
 
-## Compilar
+## Build
 
 ```bash
 cd projects/ddr-ng-mcp
 npm install
-npm run build        # compila TypeScript y genera data/ddr-ng.json
-npm test             # arranca el servidor por stdio y prueba todas las tools
-npm run check-docs   # lista diferencias entre la documentación y el código de la librería
-npm run inspect      # abre el MCP Inspector para probarlo a mano
+npm run build        # compiles TypeScript and generates data/ddr-ng.json
+npm test             # starts the server over stdio and tests every tool
+npm run check-docs   # lists differences between the documentation and the library code
+npm run inspect      # opens the MCP Inspector to try it by hand
 ```
 
-Desde la raíz del workspace: `npm run build-mcp`, `npm run test-mcp` y `npm run check-docs`.
+From the workspace root: `npm run build-mcp`, `npm run test-mcp`, `npm run check-docs` and `npm run pack-mcp` (build + tests + `npm pack`, leaves `dist/ddr-ng-mcp-<version>.tgz` in the root to try the package before publishing).
 
-Hay que volver a ejecutar `npm run build` cada vez que cambie la librería o su documentación.
+`npm run build` must be run again every time the library or its documentation changes.
 
-## Usarlo con Claude
+## Using it with Claude
 
-### Claude Code en este repositorio
+### Claude Code in this repository
 
-El fichero `.mcp.json` de la raíz ya registra el servidor. Tras compilarlo, abre Claude Code en la raíz del repositorio y acepta el servidor `ddr-ng` (o compruébalo con `/mcp`).
+The `.mcp.json` file at the root already registers the server. After building it, open Claude Code at the repository root and accept the `ddr-ng` server (or check it with `/mcp`).
 
-### Claude Code en otro proyecto
+### Claude Code in another project
 
 ```bash
-claude mcp add ddr-ng -- node /ruta/a/ddr-ng/projects/ddr-ng-mcp/dist/server/index.js
-# o, una vez publicado en npm:
+claude mcp add ddr-ng -- node /path/to/ddr-ng/projects/ddr-ng-mcp/dist/server/index.js
+# or, once published on npm:
 claude mcp add ddr-ng -- npx -y ddr-ng-mcp
 ```
 
 ### Claude Desktop
 
-En `claude_desktop_config.json`:
+In `claude_desktop_config.json`:
 
 ```json
 {
@@ -79,15 +79,15 @@ En `claude_desktop_config.json`:
 }
 ```
 
-### Variables de entorno
+### Environment variables
 
-| Variable | Descripción |
+| Variable | Description |
 | --- | --- |
-| `DDR_NG_MCP_LANG` | Idioma por defecto de las descripciones: `en` (por defecto) o `es` |
-| `DDR_NG_MCP_DATA` | Ruta alternativa al fichero `ddr-ng.json` |
-| `DDR_NG_ROOT` | (Solo el generador) raíz del workspace de ddr-ng |
+| `DDR_NG_MCP_LANG` | Default language of the descriptions: `en` (default) or `es` |
+| `DDR_NG_MCP_DATA` | Alternative path to the `ddr-ng.json` file |
+| `DDR_NG_ROOT` | (Generator only) root of the ddr-ng workspace |
 
-## Publicar
+## Publishing
 
 ```bash
 cd projects/ddr-ng-mcp
@@ -95,20 +95,23 @@ npm run build && npm test
 npm publish
 ```
 
-El paquete solo incluye `dist/server`, `data` y este README. Al subir de versión la librería, actualiza también `version` en `projects/ddr-ng-mcp/package.json` (el generador avisa si no coinciden).
+The package only includes `dist/server`, `data` and this README. The version is not edited by hand: `npm version` in the workspace root syncs it with the library's (`scripts/sync-version.mjs`), and the generator warns if they differ. In this repository, the `/release-mcp` Claude Code skill runs the whole process with its checks.
 
-## Estructura
+## Structure
 
 ```
 projects/ddr-ng-mcp/
   src/
-    model.ts               -> tipos de la base de conocimiento
-    generator/generate.ts  -> extrae la información del workspace a data/ddr-ng.json
-    generator/check-docs.ts-> informe de diferencias docs ↔ código
-    server/index.ts        -> servidor MCP (stdio): tools, resources y prompt
-    server/knowledge.ts    -> carga y búsqueda de elementos
-    server/render.ts       -> salida en Markdown
-    server/search.ts       -> búsqueda por texto
-  scripts/smoke-test.mjs   -> test de extremo a extremo con el cliente MCP
-  data/ddr-ng.json         -> generado (no se versiona)
+    model.ts               -> knowledge base types
+    generator/generate.ts  -> extracts the workspace information into data/ddr-ng.json (and public/data/api.json)
+    generator/api.ts       -> the only extractor of the library API (TypeScript type checker);
+                              it also generates public/data/api.json for the app (`npm run generate-api`, --api-only)
+    generator/common.ts    -> shared utilities (paths, translations, literal evaluation)
+    generator/check-docs.ts-> docs ↔ code differences report
+    server/index.ts        -> MCP server (stdio): tools, resources and prompt
+    server/knowledge.ts    -> loading and lookup of elements
+    server/render.ts       -> Markdown output
+    server/search.ts       -> text search
+  scripts/smoke-test.mjs   -> end-to-end test with the MCP client
+  data/ddr-ng.json         -> generated (not versioned)
 ```

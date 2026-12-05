@@ -85,4 +85,71 @@ describe('DdrRadioComponent', () => {
 
     });
 
+    it('should deselect the previous option when the value changes from outside', () => {
+        component.value.set('java');
+        fixture.detectChanges();
+        component.value.set('angular');
+        fixture.detectChanges();
+
+        const active = fixture.nativeElement.querySelectorAll('.ddr-radio__container--input--active');
+        expect(active.length, 'Solo debe haber una opción seleccionada').toBe(1);
+        expect(component.options().filter(o => o.selected).map(o => o.value), 'Debe quedar seleccionada la nueva').toEqual(['angular']);
+
+        component.value.set(null);
+        fixture.detectChanges();
+        expect(component.options().some(o => o.selected), 'Con null no queda ninguna seleccionada').toBe(false);
+    });
+
+    it('should select falsy values', () => {
+        fixture.componentRef.setInput('options', [
+            { label: 'Vacío', value: '' },
+            { label: 'Java', value: 'java' },
+        ]);
+        component.value.set('');
+        fixture.detectChanges();
+        expect(component.options()[0].selected, 'El valor vacío debe seleccionarse').toBe(true);
+    });
+
+    it('should apply the inline layout and show the label', () => {
+        fixture.componentRef.setInput('label', 'Lenguaje');
+        fixture.detectChanges();
+
+        const root = fixture.nativeElement.querySelector('.ddr-radio') as HTMLElement;
+        expect(root.classList.contains('flex-column'), 'En columna por defecto').toBe(true);
+        expect(fixture.nativeElement.querySelector('.ddr-radio__label')?.textContent, 'Debe mostrarse el label').toContain('Lenguaje');
+
+        fixture.componentRef.setInput('inline', true);
+        fixture.detectChanges();
+
+        expect(root.classList.contains('flex-row'), 'En fila con inline').toBe(true);
+        expect(fixture.nativeElement.querySelector('.ddr-radio__label--inline'), 'Label en línea').not.toBeNull();
+    });
+});
+
+describe('DdrRadioComponent con objetos (compareFn)', () => {
+    interface Lang { id: number; name: string }
+    let fixture: ComponentFixture<DdrRadioComponent<Lang>>;
+    let component: DdrRadioComponent<Lang>;
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({ imports: [DdrRadioComponent] }).compileComponents();
+
+        fixture = TestBed.createComponent(DdrRadioComponent<Lang>);
+        component = fixture.componentInstance;
+        fixture.componentRef.setInput('options', [
+            { label: 'Java', value: { id: 1, name: 'Java' } },
+            { label: 'Angular', value: { id: 2, name: 'Angular' } },
+        ]);
+        fixture.componentRef.setInput('compareFn', (a: Lang, b: Lang) => a?.id === b?.id);
+    });
+
+    it('should select the option whose value matches with compareFn', () => {
+        // Otra referencia con el mismo id
+        component.value.set({ id: 2, name: 'Angular' });
+        fixture.detectChanges();
+
+        const active = fixture.nativeElement.querySelectorAll('.ddr-radio__container--input--active');
+        expect(active.length, 'Debe seleccionarse una opción').toBe(1);
+        expect(component.options()[1].selected, 'Debe seleccionarse la opción con el mismo id').toBe(true);
+    });
 });

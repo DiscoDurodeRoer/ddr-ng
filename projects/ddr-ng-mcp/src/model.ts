@@ -59,6 +59,8 @@ export interface ApiMember {
   type?: string;
   required?: boolean;
   default?: string;
+  /** Valores posibles (inputs/models cuyo tipo es una unión de literales). */
+  values?: string;
   /** Firma completa para métodos. */
   signature?: string;
   jsDoc?: string;

@@ -2,6 +2,11 @@
   position: relative;
   min-width: 100px;
 
+  // Ancho mínimo del calendario y de cada mes: por encima, ocupan todo el ancho disponible
+  --ddr-datepicker-min-width: 280px;
+  // Tamaño máximo de cada día: en calendarios anchos los círculos no crecen más y se centran en su columna
+  --ddr-datepicker-day-max-size: 44px;
+
   &--selectionable {
     ddr-input-group {
       input {
@@ -10,10 +15,23 @@
     }
   }
 
+  // editable: el input admite texto
+  &--editable {
+    ddr-input-group {
+      input {
+        cursor: text;
+      }
+    }
+  }
+
   &__calendar {
     position: absolute;
-    top: calc(100% - 10px);
+    // El input-group tiene margin-bottom de 15px: el calendario queda 8px por debajo del input
+    top: calc(100% - 15px);
     left: 0;
+    right: 0;
+    min-width: var(--ddr-datepicker-min-width);
+    margin-top: 8px;
     z-index: 999;
     display: flex;
     flex-wrap: wrap;
@@ -22,28 +40,29 @@
     border-radius: 8px;
     user-select: none;
 
+    &--top {
+      top: auto;
+      bottom: 100%;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
     &--inline,
     &--touch {
       position: static;
-    }
-
-    &--inline {
-      display: inline-flex;
+      margin: 0;
     }
 
     &--touch {
       border: none !important;
       font-size: 1.1rem;
-
-      .ddr-datepicker__month {
-        flex: 1 1 280px;
-        width: auto;
-      }
+      --ddr-datepicker-day-max-size: 52px;
     }
   }
 
   &__month {
-    width: 280px;
+    flex: 1 1 calc(var(--ddr-datepicker-min-width) - 20px);
+    min-width: calc(var(--ddr-datepicker-min-width) - 20px);
   }
 
   &__header {
@@ -51,23 +70,44 @@
     margin-bottom: 8px;
   }
 
-  &__selectors {
+  &__title {
     flex: 1;
     gap: 4px;
     min-width: 0;
+    text-align: center;
+  }
 
-    ddr-dropdown {
-      flex: 1;
-      min-width: 0;
-    }
+  // ddr-button del mes y del año de la cabecera
+  &__title-button .btn-ddr {
+    height: auto;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    padding: 2px 6px;
+    font-size: inherit;
+    font-weight: inherit;
+  }
 
-    .ddr-dropdown {
-      min-width: 0;
-    }
+  // Vistas de meses y años: cuadrícula de 3 columnas
+  &__picker-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
 
-    .ddr-input {
-      margin-bottom: 0;
-    }
+  // ddr-button de cada mes o año de las vistas de meses y años
+  &__cell .btn-ddr {
+    height: auto;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    padding: 12px 0;
+    font-size: inherit;
+  }
+
+  &__cell--disabled .btn-ddr {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 
   &__nav,
@@ -107,6 +147,9 @@
   }
 
   &__day {
+    width: 100%;
+    max-width: var(--ddr-datepicker-day-max-size);
+    justify-self: center;
     aspect-ratio: 1;
     border-radius: 50%;
     padding: 0;
@@ -115,10 +158,32 @@
       cursor: default;
     }
 
+    // Días del mes anterior o siguiente (showOtherMonths)
+    &--other-month {
+      opacity: 0.45;
+    }
+
+    &--other-month:is(span) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
     &--disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
+  }
+
+  // Pie con las acciones Hoy y Limpiar
+  // El gap del calendario (16px) separa ya el pie de los meses: se reduce a 8px por encima del borde
+  &__footer {
+    flex: 1 1 100%;
+    gap: 8px;
+    margin-top: -8px;
+    padding-top: 8px;
+    border-top: 1px solid;
   }
 
   // touchUI: el calendario va dentro de un ddr-modal

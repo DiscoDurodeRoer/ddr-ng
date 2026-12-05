@@ -1,4 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { 
+  Component, 
+  inject 
+} from '@angular/core';
 import { DdrButtonComponent } from 'ddr-ng/components/button';
 import { DdrToastService } from 'ddr-ng/toast';
 import { 

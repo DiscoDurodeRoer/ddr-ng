@@ -35,6 +35,8 @@ import { DdrTooltipDirective } from 'ddr-ng/directives/tooltip';
 import { DdrAutocompleteType, DdrInputError, DdrOrientationTooltip, DdrSize } from 'ddr-ng/types';
 import { DdrSetFocusDirective } from './directives/ddr-set-focus.directive';
 
+let nextId = 0;
+
 @Component({
   selector: 'ddr-input',
   templateUrl: './ddr-input.component.html',
@@ -69,6 +71,11 @@ export class DdrInputComponent implements FormValueControl<string> {
   readonly dirty: InputSignal<boolean> = input<boolean>(false);
   readonly hidden: InputSignal<boolean> | InputSignalWithTransform<boolean, unknown> = input<boolean>(false);
   readonly ariaLabel: InputSignal<string | undefined> = input<string | undefined>(undefined);
+
+  /** id generado para asociar el label con el campo cuando no hay name */
+  private readonly generatedId: string = `ddr-input-${nextId++}`;
+  /** id del campo: el name si lo hay (por compatibilidad) o uno generado único */
+  readonly inputId = computed(() => this.name() || this.generatedId);
 
   public value: ModelSignal<string> = model<string>('');
 

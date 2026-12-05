@@ -38,667 +38,78 @@ import { Documentation } from '../base-showcase/bean/documentation';
 export class ButtonShowcaseComponent {
 
   public documentation: Documentation = {
+    accessibility: [
+      {
+        item: {
+          feature: "ariaLabel",
+          description: 'button.accessibility.1'
+        }
+      },
+      {
+        item: {
+          feature: "ariaPressed",
+          description: 'button.accessibility.2'
+        }
+      },
+      {
+        item: {
+          feature: "ariaCurrent",
+          description: 'button.accessibility.3'
+        }
+      },
+      {
+        item: {
+          feature: "aria-hidden=\"true\"",
+          description: 'button.accessibility.4'
+        }
+      },
+    ],
     examples: [
       {
-        htmlCode: `<ddr-button
-    [text]="'button.text' | ddrTranslate"
-    [border]="false"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-1',
-  templateUrl: './button-showcase-1.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase1Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-1/button-showcase-1.component',
       },
       {
-        htmlCode: `<ddr-button
-    icon="bi bi-person"
-    [text]="'button.text' | ddrTranslate"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-2',
-  templateUrl: './button-showcase-2.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase2Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-2/button-showcase-2.component',
       },
       {
-        htmlCode: `<ddr-button
-    class="me-1"
-    mode="save"
-    [text]="'button.text' | ddrTranslate"
-    (action)="clickButton($event)" />
-    
-<ddr-button
-    mode="danger"
-    [text]="'button.text' | ddrTranslate"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-3',
-  templateUrl: './button-showcase-3.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase3Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-3/button-showcase-3.component',
       },
       {
-        htmlCode: `<ddr-button
-    [text]="'button.text' | ddrTranslate"
-    [disabled]="true"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import {
-  DdrTranslatePipe,
-  DdrTranslateService
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-4',
-  templateUrl: './button-showcase-4.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase4Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-4/button-showcase-4.component',
       },
       {
-        htmlCode: `<ddr-button
-    [floatButton]="true"
-    position="bottom-right"
-    icon="bi bi-person"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { DdrTranslateService } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-5',
-  templateUrl: './button-showcase-5.component.html',
-  imports: [
-    DdrButtonComponent
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase5Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-
-}
-`
+        source: 'button-showcase/showcases/button-showcase-5/button-showcase-5.component',
       },
       {
-        htmlCode: `<form (submit)="submitForm($event)">
-    <ddr-button
-        type="submit"
-        [text]="'button.text' | ddrTranslate" />
-</form>`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-6',
-  templateUrl: './button-showcase-6.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase6Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  submitForm(event: Event) {
-    event.preventDefault();
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.form.submit'),
-    );
-  }
-
-}
-`
+        source: 'button-showcase/showcases/button-showcase-6/button-showcase-6.component',
       },
       {
-        htmlCode: `<ddr-button
-     [block]="true"
-     [text]="'button.text' | ddrTranslate"
-     (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-7',
-  templateUrl: './button-showcase-7.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase7Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-7/button-showcase-7.component',
       },
       {
-        htmlCode: `<div class="mt-3">
-    <p>{{'small' | ddrTranslate}}</p>
-    <ddr-button
-        class="me-1"
-        size="small"
-        [text]="'button.text' | ddrTranslate"
-        (action)="clickButton($event)" />
-</div>
-
-<div class="mt-3">
-    <p>{{'medium' | ddrTranslate}}</p>
-    <ddr-button
-        class="me-1"
-        size="medium"
-        [text]="'button.text' | ddrTranslate"
-        (action)="clickButton($event)" />
-</div>
-
-<div class="mt-3">
-    <p>{{'large' | ddrTranslate}}</p>
-    <ddr-button
-        class="me-1"
-        size="large"
-        [text]="'button.text' | ddrTranslate"
-        (action)="clickButton($event)" />
-</div>
-`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-8',
-  templateUrl: './button-showcase-8.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase8Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-8/button-showcase-8.component',
       },
       {
-        htmlCode: `<ddr-button
-    [text]="'button.text' | ddrTranslate"
-    [tooltipText]="'button.tooltip' | ddrTranslate"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-9',
-  templateUrl: './button-showcase-9.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase9Component {
-  
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-9/button-showcase-9.component',
       },
       {
-        htmlCode: `<ddr-button
-    [transparent]="true"
-    [text]="'button.text' | ddrTranslate"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-10',
-  templateUrl: './button-showcase-10.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase10Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-10/button-showcase-10.component',
       },
       {
-        htmlCode: `<ddr-button
-    icon="bi bi-person"
-    [text]="'button.text' | ddrTranslate"
-    iconPosition="right"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import { 
-  DdrTranslatePipe, 
-  DdrTranslateService 
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-11',
-  templateUrl: './button-showcase-11.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase11Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-11/button-showcase-11.component',
       },
       {
-        htmlCode: `<ddr-button
-    img="img/button/star.png"
-    [text]="'button.text' | ddrTranslate"
-    (action)="clickButton($event)" />`,
-        tsCode: `import { Component, inject } from '@angular/core';
-import { DdrButtonComponent } from 'ddr-ng/components/button';
-import { DdrToastService } from 'ddr-ng/toast';
-import {
-  DdrTranslatePipe,
-  DdrTranslateService
-} from 'ddr-ng/translate';
-
-@Component({
-  selector: 'button-showcase-12',
-  templateUrl: './button-showcase-12.component.html',
-  imports: [
-    DdrButtonComponent,
-    DdrTranslatePipe
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class ButtonShowcase12Component {
-
-  public readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  public readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  clickButton($event: MouseEvent) {
-    console.log($event);
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('button.click'),
-    );
-  }
-}
-`
+        source: 'button-showcase/showcases/button-showcase-12/button-showcase-12.component',
       },
     ],
-    inputs: [
-      {
-        item: {
-          name: 'text',
-          description: 'button.input.text',
-          required: false,
-          default: "undefined",
-          type: 'string'
-        },
-      },
-      {
-        item: {
-          name: 'type',
-          description: 'button.input.type',
-          required: false,
-          default: "'button'",
-          type: 'DdrTypeButton',
-          values: "'button' | 'submit'"
-        },
-      },
-      {
-        item: {
-          name: 'icon',
-          description: 'button.input.icon',
-          required: false,
-          default: "undefined",
-          type: 'string'
-        },
-      },
-      {
-        item: {
-          name: 'block',
-          description: 'button.input.block',
-          required: false,
-          default: "false",
-          type: 'boolean'
-        },
-      },
-      {
-        item: {
-          name: 'disabled',
-          description: 'button.input.disabled',
-          required: false,
-          default: "false",
-          type: 'boolean'
-        },
-      },
-      {
-        item: {
-          name: 'mode',
-          description: 'button.input.mode',
-          required: false,
-          default: "'default'",
-          type: 'DdrModeButton',
-          values: "'default' | 'save' | 'danger'"
-        },
-      },
-      {
-        item: {
-          name: 'size',
-          description: 'button.input.size',
-          required: false,
-          default: "'small'",
-          type: 'DdrSize',
-          values: "'small' | 'medium' | 'large'"
-        },
-      },
-      {
-        item: {
-          name: 'floatButton',
-          description: 'button.input.floatbutton',
-          required: false,
-          default: "false",
-          type: 'boolean'
-        },
-      },
-      {
-        item: {
+    api: {
+      inputs: [
+        {
           name: 'position',
-          description: 'button.input.position',
-          required: false,
-          default: "'bottom-right'",
-          type: 'DdrOrientation',
           values: "'top-left' | 'top-right' | 'top-center' | 'bottom-left' | 'bottom-right' | 'bottom-center'"
-        },
-      },
-      {
-        item: {
-          name: 'iconPosition',
-          description: 'button.input.iconposition',
-          required: false,
-          default: "'left'",
-          type: 'DdrIconPositionButton',
-          values: "'left' | 'right'"
-        },
-      },
-      {
-        item: {
-          name: 'img',
-          description: 'button.input.img',
-          required: false,
-          default: "undefined",
-          type: 'string'
-        },
-      },
-      {
-        item: {
-          name: 'tooltipText',
-          description: 'button.input.tooltiptext',
-          required: false,
-          default: "undefined",
-          type: 'string'
-        },
-      },
-      {
-        item: {
-          name: 'tooltipOrientation',
-          description: 'button.input.tooltipOrientation',
-          required: false,
-          default: "'top'",
-          type: 'DdrOrientationTooltip',
-          values: "'top' | 'right' | 'bottom' | 'left'"
-        },
-      },
-      {
-        item: {
-          name: 'transparent',
-          description: 'button.input.transparent',
-          required: false,
-          default: "false",
-          type: 'boolean'
-        },
-      },
-      {
-        item: {
-          name: 'border',
-          description: 'button.input.border',
-          required: false,
-          default: "false",
-          type: 'boolean'
-        },
-      },
-      {
-        item: {
-          name: 'ariaLabel',
-          description: 'button.input.aria.label',
-          required: false,
-          default: "undefined",
-          type: 'string | undefined'
-        },
-      }
-    ],
-    outputs: [
-      {
-        item: {
-          name: 'action',
-          description: 'button.output.action',
-          type: 'MouseEvent'
         }
-      }
-    ],
+      ]
+    },
     styles: [
       {
         item: {

@@ -86,4 +86,61 @@ describe('DdrCheckboxComponent', () => {
       ).not.toHaveBeenCalledWith();
     }
   });
+
+  it('should apply the inline layout and show the label', () => {
+    fixture.componentRef.setInput('label', 'Lenguajes');
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement.querySelector('.ddr-checkbox') as HTMLElement;
+    expect(root.classList.contains('flex-column'), 'En columna por defecto').toBe(true);
+    expect(fixture.nativeElement.querySelector('.ddr-checkbox__label')?.textContent, 'Debe mostrarse el label').toContain('Lenguajes');
+
+    fixture.componentRef.setInput('inline', true);
+    fixture.detectChanges();
+
+    expect(root.classList.contains('flex-wrap'), 'En línea con inline').toBe(true);
+    expect(root.classList.contains('flex-column'), 'Sin columna con inline').toBe(false);
+    expect(fixture.nativeElement.querySelector('.ddr-checkbox__label--inline'), 'Label en línea').not.toBeNull();
+  });
+});
+
+describe('DdrCheckboxComponent con objetos (compareFn)', () => {
+  interface Lang { id: number; name: string }
+  let fixture: ComponentFixture<DdrCheckboxComponent<Lang>>;
+  let component: DdrCheckboxComponent<Lang>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DdrCheckboxComponent],
+      providers: [provideHttpClient(withXhr())],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(DdrCheckboxComponent<Lang>);
+    component = fixture.componentInstance;
+    fixture.componentRef.setInput('options', [
+      { label: 'Java', value: { id: 1, name: 'Java' } },
+      { label: 'Angular', value: { id: 2, name: 'Angular' } },
+    ]);
+    fixture.componentRef.setInput('compareFn', (a: Lang, b: Lang) => a?.id === b?.id);
+  });
+
+  it('should mark the options whose value matches with compareFn', () => {
+    // Objetos distintos (otra referencia) con el mismo id
+    component.value.set([{ id: 2, name: 'Angular' }]);
+    fixture.detectChanges();
+
+    const active = fixture.nativeElement.querySelectorAll('.ddr-checkbox__container--input--active');
+    expect(active.length, 'Debe marcarse la opción con el mismo id').toBe(1);
+  });
+
+  it('should remove a value using compareFn when it is unchecked', () => {
+    component.value.set([{ id: 1, name: 'Java' }]);
+    fixture.detectChanges();
+
+    const first = fixture.debugElement.query(By.css('.ddr-checkbox__container:nth-child(1) .ddr-checkbox__container--input'));
+    first.triggerEventHandler('click', new MouseEvent('click'));
+    fixture.detectChanges();
+
+    expect(component.value(), 'Debe quitarse el valor aunque sea otra referencia').toEqual([]);
+  });
 });

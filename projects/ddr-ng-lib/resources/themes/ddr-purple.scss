@@ -482,9 +482,29 @@ $color-warning: #f0ad4e;
         color: $panel-color;
       }
 
+      &__footer {
+        border-top-color: #c8c8c8;
+      }
+
       &__nav:not(:disabled):hover,
-      &__day:not(.ddr-datepicker__day--empty):not(:disabled):hover {
+      &__title-button .btn-ddr:hover,
+      &__cell:not(.ddr-datepicker__cell--disabled) .btn-ddr:hover,
+      &__day:is(button):not(:disabled):hover {
         background-color: $selected;
+      }
+
+      // ddr-button de la cabecera y de las vistas de meses y años: sin el fondo ni el color de ddr-button
+      &__title-button,
+      &__cell {
+        .btn-ddr,
+        .btn-ddr--disabled {
+          background: transparent;
+          color: inherit;
+        }
+
+        .btn-ddr--text {
+          color: inherit;
+        }
       }
 
       &__day {
@@ -496,6 +516,21 @@ $color-warning: #f0ad4e;
         &--selected:hover {
           background-color: $primary !important;
           color: $text-color-secondary;
+        }
+      }
+
+      &__cell {
+        &--current .btn-ddr {
+          border-color: $primary;
+        }
+
+        &--selected .btn-ddr,
+        &--selected .btn-ddr:hover {
+          background-color: $primary !important;
+
+          .btn-ddr--text {
+            color: $text-color-secondary;
+          }
         }
       }
     }

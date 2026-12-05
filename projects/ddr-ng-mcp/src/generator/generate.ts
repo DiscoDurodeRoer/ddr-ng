@@ -9,184 +9,55 @@
  *  - public/data                -> traducciones en/es, changelog y versiones
  *  - resources/themes/*.scss    -> variables de los temas
  *
- * Uso: node dist/generator/generate.js  (opcional: DDR_NG_ROOT=<raíz del workspace>)
+ * Salidas:
+ *  - data/ddr-ng.json          -> base de conocimiento del MCP
+ *  - public/data/api.json      -> inputs y outputs por selector para la app de documentación (ver api.ts)
+ *
+ * Uso: node dist/generator/generate.js [--api-only]  (opcional: DDR_NG_ROOT=<raíz del workspace>)
+ *   --api-only  genera sólo public/data/api.json
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import type {
   ApiDeclaration,
-  ApiMember,
   ChangelogEntry,
   DocElement,
   DocExample,
   DocRow,
-  EntryPoint,
   Guide,
   I18nText,
   KnowledgeBase,
   Theme,
   ThemeVariable,
 } from '../model.js';
+import { buildApi, buildAppApi, type AppApiElement, type AppApiItem } from './api.js';
+import {
+  APP_DIR,
+  LIB_DIR,
+  MCP_DIR,
+  PUBLIC_DATA_DIR,
+  asString,
+  dedent,
+  decodeEntities,
+  evalNode,
+  exampleKeyPrefix,
+  findInitializer,
+  kebab,
+  parseTs,
+  readJson,
+  readText,
+  rel,
+  stripSuffix,
+  t,
+  walk,
+  warn,
+  warnings,
+} from './common.js';
 
-const MCP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ROOT = path.resolve(process.env['DDR_NG_ROOT'] ?? path.join(MCP_DIR, '../..'));
-const LIB_DIR = path.join(ROOT, 'projects/ddr-ng-lib');
-const APP_DIR = path.join(ROOT, 'src/app');
-const PUBLIC_DATA_DIR = path.join(ROOT, 'public/data');
 const OUT_FILE = path.join(MCP_DIR, 'data/ddr-ng.json');
+const APP_API_FILE = path.join(PUBLIC_DATA_DIR, 'api.json');
 const SITE_URL = 'https://www.ddr-ng.com';
-const LIB_NAME = 'ddr-ng';
-
-const warnings: string[] = [];
-const warn = (msg: string) => warnings.push(msg);
-
-// ---------------------------------------------------------------------------
-// Utilidades
-// ---------------------------------------------------------------------------
-
-const readText = (file: string) => fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
-const readJson = <T>(file: string): T => JSON.parse(readText(file)) as T;
-const toPosix = (p: string) => p.split(path.sep).join('/');
-const rel = (file: string) => toPosix(path.relative(ROOT, file));
-
-function parseTs(file: string): ts.SourceFile {
-  return ts.createSourceFile(file, readText(file), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-}
-
-function walk(node: ts.Node, visit: (n: ts.Node) => void) {
-  visit(node);
-  node.forEachChild((child) => walk(child, visit));
-}
-
-const kebab = (s: string) =>
-  s
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
-    .toLowerCase();
-const stripSuffix = (s: string) => s.replace(/-(component|directive|pipe|service)$/, '');
-
-function decodeEntities(s: string): string {
-  return s
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&');
-}
-
-/** Quita la indentación común de un bloque de código. */
-function dedent(code: string): string {
-  const lines = code.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '').split('\n');
-  const indents = lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)![0].length);
-  const min = indents.length ? Math.min(...indents) : 0;
-  return lines.map((l) => l.slice(min)).join('\n');
-}
-
-// ---------------------------------------------------------------------------
-// Traducciones
-// ---------------------------------------------------------------------------
-
-function flatten(obj: Record<string, unknown>, prefix = '', out: Record<string, string> = {}) {
-  for (const [k, v] of Object.entries(obj)) {
-    const key = prefix ? `${prefix}.${k}` : k;
-    if (v && typeof v === 'object') flatten(v as Record<string, unknown>, key, out);
-    else out[key] = String(v);
-  }
-  return out;
-}
-
-const i18n = {
-  en: flatten(readJson(path.join(PUBLIC_DATA_DIR, 'i18n/en.json'))),
-  es: flatten(readJson(path.join(PUBLIC_DATA_DIR, 'i18n/es.json'))),
-};
-
-function t(key: string | undefined): I18nText {
-  if (!key) return { en: '', es: '' };
-  return { en: i18n.en[key] ?? key, es: i18n.es[key] ?? key };
-}
-
-// ---------------------------------------------------------------------------
-// Evaluación de literales TypeScript (objetos `documentation`, rutas, menú...)
-// ---------------------------------------------------------------------------
-
-interface Ref {
-  __ref: string;
-}
-interface ClassRef {
-  __class: string;
-}
-interface Expr {
-  __expr: string;
-}
-
-function propName(name: ts.PropertyName): string {
-  if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name) || ts.isPrivateIdentifier(name)) {
-    return name.text;
-  }
-  return name.getText();
-}
-
-function evalNode(node: ts.Node): any {
-  if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isNonNullExpression(node)) {
-    return evalNode(node.expression);
-  }
-  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-  if (ts.isTemplateExpression(node)) {
-    return node.head.text + node.templateSpans.map((s) => '${' + s.expression.getText() + '}' + s.literal.text).join('');
-  }
-  if (ts.isNumericLiteral(node)) return Number(node.text);
-  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(node.operand)) {
-    return -Number(node.operand.text);
-  }
-  if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
-  if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
-  if (node.kind === ts.SyntaxKind.NullKeyword) return null;
-  if (ts.isIdentifier(node)) return node.text === 'undefined' ? undefined : ({ __ref: node.text } satisfies Ref);
-  if (ts.isObjectLiteralExpression(node)) {
-    const out: Record<string, any> = {};
-    for (const p of node.properties) {
-      if (ts.isPropertyAssignment(p)) out[propName(p.name)] = evalNode(p.initializer);
-      else if (ts.isShorthandPropertyAssignment(p)) out[p.name.text] = { __ref: p.name.text } satisfies Ref;
-      else if (ts.isSpreadAssignment(p)) {
-        const v = evalNode(p.expression);
-        if (v && typeof v === 'object' && !('__ref' in v)) Object.assign(out, v);
-      }
-    }
-    return out;
-  }
-  if (ts.isArrayLiteralExpression(node)) {
-    return node.elements.flatMap((e) => {
-      if (ts.isSpreadElement(e)) {
-        const v = evalNode(e.expression);
-        return Array.isArray(v) ? v : [];
-      }
-      return [evalNode(e)];
-    });
-  }
-  if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'CLASSES') {
-    return { __class: String(evalNode(node.argumentExpression)) } satisfies ClassRef;
-  }
-  return { __expr: node.getText() } satisfies Expr;
-}
-
-function findInitializer(sf: ts.SourceFile, name: string): ts.Expression | undefined {
-  let found: ts.Expression | undefined;
-  walk(sf, (n) => {
-    if (found) return;
-    if ((ts.isVariableDeclaration(n) || ts.isPropertyDeclaration(n)) && n.initializer && n.name.getText() === name) {
-      found = n.initializer;
-    }
-  });
-  return found;
-}
-
-const asString = (v: unknown): string | undefined =>
-  v === undefined || v === null ? undefined : typeof v === 'object' ? ((v as Expr).__expr ?? (v as Ref).__ref) : String(v);
 
 // ---------------------------------------------------------------------------
 // HTML -> Markdown (guías y descripciones)
@@ -241,224 +112,6 @@ function markdownTable(headers: string[], rows: (string | undefined)[][]): strin
   ].join('\n');
 }
 
-// ---------------------------------------------------------------------------
-// API de la librería (código fuente)
-// ---------------------------------------------------------------------------
-
-const SIGNAL_FNS: Record<string, ApiMember['kind']> = {
-  input: 'input',
-  'input.required': 'input',
-  model: 'model',
-  'model.required': 'model',
-  output: 'output',
-  outputFromObservable: 'output',
-  contentChild: 'contentChild',
-  'contentChild.required': 'contentChild',
-  contentChildren: 'contentChildren',
-  viewChild: 'viewChild',
-  'viewChild.required': 'viewChild',
-  viewChildren: 'viewChildren',
-};
-
-const isExported = (n: ts.Node) =>
-  ts.canHaveModifiers(n) && (ts.getModifiers(n) ?? []).some((m) => m.kind === ts.SyntaxKind.ExportKeyword);
-const isNonPublic = (n: ts.Node) =>
-  (ts.canHaveModifiers(n) ? (ts.getModifiers(n) ?? []) : []).some(
-    (m) => m.kind === ts.SyntaxKind.PrivateKeyword || m.kind === ts.SyntaxKind.ProtectedKeyword,
-  ) ||
-  ((n as ts.ClassElement).name !== undefined && ts.isPrivateIdentifier((n as ts.ClassElement).name!));
-
-function jsDocOf(n: ts.Node): string | undefined {
-  const docs = (n as { jsDoc?: ts.JSDoc[] }).jsDoc;
-  if (!docs?.length) return undefined;
-  const text = docs
-    .map((d) => {
-      const comment = ts.getTextOfJSDocComment(d.comment) ?? '';
-      const tags = (d.tags ?? []).map((tag) => `@${tag.tagName.text} ${ts.getTextOfJSDocComment(tag.comment) ?? ''}`.trim());
-      return [comment, ...tags].filter(Boolean).join('\n');
-    })
-    .join('\n')
-    .trim();
-  return text || undefined;
-}
-
-/** Firma de una función/método sin el cuerpo. */
-function signatureOf(n: ts.FunctionLikeDeclarationBase): string {
-  const full = n.getText();
-  const body = n.body;
-  const text = body ? full.slice(0, body.getStart() - n.getStart()) : full;
-  return text
-    .replace(/^\s*(export\s+)?(public\s+)?/, '')
-    .replace(/\s+/g, ' ')
-    .replace(/\s*;?\s*$/, '')
-    .trim();
-}
-
-function extractMembers(cls: ts.ClassDeclaration, kind: ApiDeclaration['kind']): ApiMember[] {
-  const members: ApiMember[] = [];
-  for (const m of cls.members) {
-    if (isNonPublic(m)) continue;
-    if (ts.isPropertyDeclaration(m)) {
-      const name = m.name.getText();
-      const init = m.initializer;
-      if (init && ts.isCallExpression(init)) {
-        const callee = init.expression.getText();
-        const memberKind = SIGNAL_FNS[callee];
-        if (memberKind) {
-          const required = callee.endsWith('.required');
-          const typeArg = init.typeArguments?.[0]?.getText();
-          const declared = m.type?.getText();
-          const args = init.arguments;
-          const options = args.find((a) => ts.isObjectLiteralExpression(a)) as ts.ObjectLiteralExpression | undefined;
-          const alias = options ? asString(evalNode(options).alias) : undefined;
-          const member: ApiMember = { kind: memberKind, name, type: typeArg ?? declared };
-          if (alias) member.alias = alias;
-          if (memberKind === 'input' || memberKind === 'model') {
-            member.required = required;
-            const def = required ? undefined : args[0];
-            if (def && !ts.isObjectLiteralExpression(def)) member.default = def.getText().replace(/\s+/g, ' ');
-            else if (!required) member.default = 'undefined';
-          }
-          if (memberKind === 'contentChild' || memberKind === 'contentChildren' || memberKind === 'viewChild' || memberKind === 'viewChildren') {
-            member.default = args[0]?.getText();
-          }
-          const doc = jsDocOf(m);
-          if (doc) member.jsDoc = doc;
-          members.push(member);
-          continue;
-        }
-      }
-      if (kind === 'service' || kind === 'class') {
-        if (name === 'constants') continue;
-        const member: ApiMember = { kind: 'property', name, type: m.type?.getText() };
-        if (init) member.default = init.getText().replace(/\s+/g, ' ').slice(0, 200);
-        const doc = jsDocOf(m);
-        if (doc) member.jsDoc = doc;
-        members.push(member);
-      }
-    } else if (ts.isMethodDeclaration(m) || ts.isGetAccessorDeclaration(m) || ts.isSetAccessorDeclaration(m)) {
-      const name = m.name.getText();
-      // En componentes y directivas los métodos públicos suelen ser manejadores internos del template.
-      if (kind === 'component' || kind === 'directive') continue;
-      if (/^ng[A-Z]/.test(name)) continue;
-      const member: ApiMember = { kind: 'method', name, signature: signatureOf(m) };
-      const doc = jsDocOf(m);
-      if (doc) member.jsDoc = doc;
-      members.push(member);
-    }
-  }
-  return members;
-}
-
-function extractDeclarations(file: string, entryPoint: string): ApiDeclaration[] {
-  const sf = parseTs(file);
-  const out: ApiDeclaration[] = [];
-  const base = { entryPoint, file: rel(file) };
-
-  for (const st of sf.statements) {
-    if (!isExported(st)) continue;
-
-    if (ts.isClassDeclaration(st) && st.name) {
-      let kind: ApiDeclaration['kind'] = 'class';
-      let meta: Record<string, any> = {};
-      for (const d of ts.getDecorators(st) ?? []) {
-        if (!ts.isCallExpression(d.expression)) continue;
-        const decorator = d.expression.expression.getText();
-        const arg = d.expression.arguments[0];
-        meta = arg ? (evalNode(arg) as Record<string, any>) : {};
-        if (decorator === 'Component') kind = 'component';
-        else if (decorator === 'Directive') kind = 'directive';
-        else if (decorator === 'Pipe') kind = 'pipe';
-        else if (decorator === 'Injectable' || decorator === 'Service') kind = 'service';
-      }
-      const decl: ApiDeclaration = { ...base, name: st.name.text, kind };
-      if (meta.selector) decl.selector = asString(meta.selector);
-      if (kind === 'pipe' && meta.name) decl.pipeName = asString(meta.name);
-      if (meta.exportAs) decl.exportAs = asString(meta.exportAs);
-      const heritage = st.heritageClauses?.map((h) => h.getText()).join(' ');
-      decl.source = `export class ${st.name.text}${st.typeParameters ? '<' + st.typeParameters.map((p) => p.getText()).join(', ') + '>' : ''}${heritage ? ' ' + heritage : ''}`;
-      decl.members = extractMembers(st, kind);
-      const doc = jsDocOf(st);
-      if (doc) decl.jsDoc = doc;
-      out.push(decl);
-    } else if (ts.isInterfaceDeclaration(st) || ts.isTypeAliasDeclaration(st) || ts.isEnumDeclaration(st)) {
-      const kind = ts.isInterfaceDeclaration(st) ? 'interface' : ts.isTypeAliasDeclaration(st) ? 'type' : 'enum';
-      out.push({ ...base, name: st.name.text, kind, source: st.getText(), jsDoc: jsDocOf(st) });
-    } else if (ts.isFunctionDeclaration(st) && st.name) {
-      out.push({ ...base, name: st.name.text, kind: 'function', source: 'export function ' + signatureOf(st).replace(/^function\s+/, ''), jsDoc: jsDocOf(st) });
-    } else if (ts.isVariableStatement(st)) {
-      for (const d of st.declarationList.declarations) {
-        const text = d.getText();
-        out.push({
-          ...base,
-          name: d.name.getText(),
-          kind: 'const',
-          source: 'export const ' + (text.length > 6000 ? text.slice(0, 6000) + '\n// ...' : text),
-          jsDoc: jsDocOf(st),
-        });
-      }
-    }
-  }
-  return out;
-}
-
-/** Ficheros exportados (recursivamente) desde un public-api.ts. */
-function exportedFiles(file: string, seen = new Set<string>()): string[] {
-  if (seen.has(file) || !fs.existsSync(file)) return [];
-  seen.add(file);
-  const sf = parseTs(file);
-  const files: string[] = [];
-  for (const st of sf.statements) {
-    if (ts.isExportDeclaration(st) && st.moduleSpecifier && ts.isStringLiteral(st.moduleSpecifier)) {
-      const spec = st.moduleSpecifier.text;
-      if (!spec.startsWith('.')) continue;
-      const target = path.resolve(path.dirname(file), spec);
-      const candidates = [target + '.ts', path.join(target, 'index.ts'), target];
-      const found = candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
-      if (!found) {
-        warn(`No se encuentra el export '${spec}' de ${rel(file)}`);
-        continue;
-      }
-      files.push(found, ...exportedFiles(found, seen));
-    }
-  }
-  return files;
-}
-
-function findNgPackages(dir: string, out: string[] = []): string[] {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) findNgPackages(full, out);
-    else if (entry.name === 'ng-package.json') out.push(dir);
-  }
-  return out;
-}
-
-function buildApi(): { entryPoints: EntryPoint[]; declarations: ApiDeclaration[] } {
-  const entryPoints: EntryPoint[] = [];
-  const declarations: ApiDeclaration[] = [];
-
-  for (const folder of findNgPackages(LIB_DIR).sort()) {
-    const relFolder = toPosix(path.relative(LIB_DIR, folder));
-    if (!relFolder) continue; // el entry point principal se calcula aparte
-    const entryPath = `${LIB_NAME}/${relFolder}`;
-    const ngPackage = readJson<{ lib?: { entryFile?: string } }>(path.join(folder, 'ng-package.json'));
-    const entryFile = path.join(folder, ngPackage.lib?.entryFile ?? 'public-api.ts');
-    const decls = exportedFiles(entryFile).flatMap((f) => extractDeclarations(f, entryPath));
-    declarations.push(...decls);
-    entryPoints.push({ path: entryPath, folder: relFolder, exports: decls.map((d) => d.name) });
-  }
-
-  // Entry point principal `ddr-ng`: re-exporta parte de lo anterior.
-  const rootFiles = new Set(exportedFiles(path.join(LIB_DIR, 'public-api.ts')).map((f) => rel(f)));
-  entryPoints.unshift({
-    path: LIB_NAME,
-    folder: '.',
-    exports: declarations.filter((d) => rootFiles.has(d.file)).map((d) => d.name),
-  });
-  return { entryPoints, declarations };
-}
 
 // ---------------------------------------------------------------------------
 // Documentación (app)
@@ -514,30 +167,6 @@ function readMenuCategories(): Map<string, string> {
   return categories;
 }
 
-/** Réplica de `componentExample` de base-showcase.component.ts (prefijo de las claves `<x>.example.<n>`). */
-function exampleKeyPrefix(component: string): string {
-  const key = component
-    .slice(4)
-    .replaceAll('-component', '')
-    .replaceAll('-pipe', '')
-    .replaceAll('-directive', '')
-    .replaceAll('-service', '')
-    .replaceAll('-', '.');
-  switch (key) {
-    case 'progress.bar':
-      return 'progressbar';
-    case 'badge.pill':
-      return 'badge';
-    case 'login':
-      return 'login.component';
-    case 'click.outside':
-      return 'clickoutside';
-    case 'paginator':
-      return component.includes('pipe') ? 'paginator.pipe' : key;
-    default:
-      return key;
-  }
-}
 
 function readSharedClasses(): Record<string, string> {
   const file = path.join(APP_DIR, 'showcase/base-showcase/bean/documentation.ts');
@@ -564,7 +193,58 @@ function toRows(items: any[] | undefined): DocRow[] {
   });
 }
 
-function buildElements(routes: RouteInfo[], declarations: ApiDeclaration[], sharedClasses: Record<string, string>): DocElement[] {
+/**
+ * Filas de inputs, inputs/outputs (models) u outputs de un showcase con `documentation.api`: las
+ * generadas del código con las sobrescrituras del showcase (misma lógica que BaseShowcaseComponent.loadApi).
+ */
+function apiRows(
+  appApi: Record<string, AppApiElement>,
+  api: Record<string, any>,
+  defaultSelector: string,
+  section: 'inputs' | 'inputsOutputs' | 'outputs',
+): DocRow[] {
+  const raw = api['selector'];
+  const selectors: string[] = (Array.isArray(raw) ? raw : [raw ?? defaultSelector]).map((s: unknown) => asString(s)!);
+  const withComponent = selectors.length > 1;
+  const rows: (Record<string, any> & { name: string })[] = [];
+  for (const selector of selectors) {
+    const element = appApi[selector];
+    if (!element) {
+      warn(`${selector} no está en la API generada (documentation.api del showcase)`);
+      continue;
+    }
+    const items: AppApiItem[] =
+      section === 'outputs' ? element.outputs : element.inputs.filter((i) => Boolean(i.model) === (section === 'inputsOutputs'));
+    rows.push(...items.map((item) => ({ ...item, component: withComponent ? selector : undefined })));
+  }
+  for (const override of (api[section] ?? []) as Record<string, unknown>[]) {
+    const values = Object.fromEntries(Object.entries(override).map(([k, v]) => [k, typeof v === 'boolean' ? v : asString(v)]));
+    const name = values['name'] as string | undefined;
+    if (!name) continue;
+    const row = rows.find((r) => r.name === name && (values['component'] === undefined || r['component'] === values['component']));
+    if (row) Object.assign(row, values);
+    else rows.push({ ...values, name });
+  }
+  return rows
+    .filter((r) => !r['hidden'])
+    .map((r) => {
+      const row: DocRow = { name: r.name };
+      if (r['component'] !== undefined) row.component = r['component'];
+      row.description = t(r['description']);
+      if (r['type'] !== undefined) row.type = r['type'];
+      if (section !== 'outputs') row.required = Boolean(r['required']);
+      if (r['default'] !== undefined) row.default = r['default'];
+      if (r['values'] !== undefined) row.values = r['values'];
+      return row;
+    });
+}
+
+function buildElements(
+  routes: RouteInfo[],
+  declarations: ApiDeclaration[],
+  sharedClasses: Record<string, string>,
+  appApi: Record<string, AppApiElement>,
+): DocElement[] {
   const categories = readMenuCategories();
   const elements: DocElement[] = [];
   const classDecls = declarations.filter((d) => ['component', 'directive', 'pipe', 'service'].includes(d.kind));
@@ -610,9 +290,21 @@ function buildElements(routes: RouteInfo[], declarations: ApiDeclaration[], shar
         }
       }
       const example: DocExample = { title: t(asString(ex.name) ?? `${keyPrefix}.example.${i + 1}`), classes };
-      if (typeof ex.htmlCode === 'string') example.htmlCode = dedent(ex.htmlCode);
-      if (typeof ex.tsCode === 'string') example.tsCode = dedent(ex.tsCode);
-      if (typeof ex.cssCode === 'string') example.cssCode = dedent(ex.cssCode);
+      // `source`: el código se lee de los ficheros del ejemplo (como hace la app con ShowcaseSourceService);
+      // htmlCode/tsCode/cssCode explícitos tienen prioridad.
+      const source = asString(ex.source);
+      const fromFile = (ext: string) => {
+        if (!source) return undefined;
+        const file = path.join(APP_DIR, 'showcase', `${source}.${ext}`);
+        return fs.existsSync(file) ? readText(file) : undefined;
+      };
+      if (source && !fs.existsSync(path.join(APP_DIR, 'showcase', `${source}.ts`))) warn(`No existe el ejemplo ${source} (${route.path})`);
+      const htmlCode = typeof ex.htmlCode === 'string' ? ex.htmlCode : fromFile('html');
+      const tsCode = typeof ex.tsCode === 'string' ? ex.tsCode : fromFile('ts');
+      const cssCode = typeof ex.cssCode === 'string' ? ex.cssCode : fromFile('scss');
+      if (htmlCode !== undefined) example.htmlCode = dedent(htmlCode);
+      if (tsCode !== undefined) example.tsCode = dedent(tsCode);
+      if (cssCode !== undefined) example.cssCode = dedent(cssCode);
       return example;
     });
 
@@ -628,9 +320,9 @@ function buildElements(routes: RouteInfo[], declarations: ApiDeclaration[], shar
       pipeName: main?.pipeName,
       importPath: mainEntry,
       relatedDeclarations: mainEntry ? declarations.filter((d) => d.entryPoint === mainEntry).map((d) => d.name) : [],
-      inputs: toRows(doc.inputs),
-      inputsOutputs: toRows(doc.inputsOutputs),
-      outputs: toRows(doc.outputs),
+      inputs: doc.api ? apiRows(appApi, doc.api, componentAttr, 'inputs') : toRows(doc.inputs),
+      inputsOutputs: doc.api ? apiRows(appApi, doc.api, componentAttr, 'inputsOutputs') : toRows(doc.inputsOutputs),
+      outputs: doc.api ? apiRows(appApi, doc.api, componentAttr, 'outputs') : toRows(doc.outputs),
       params: toRows(doc.params),
       translations: toRows(doc.translations),
       templates: (doc.templates ?? []).map((w: any) => ({
@@ -737,12 +429,31 @@ function buildThemes(): Theme[] {
 // Main
 // ---------------------------------------------------------------------------
 
+/** Escribe public/data/api.json (inputs y outputs por selector) para la app de documentación. */
+function writeAppApi(appApi: Record<string, AppApiElement>, undocumented: string[]) {
+  fs.writeFileSync(APP_API_FILE, JSON.stringify(appApi, null, 2) + '\n');
+  console.log(`api -> ${rel(APP_API_FILE)} (${Object.keys(appApi).length} componentes y directivas)`);
+  if (undocumented.length) {
+    console.log(`  ${undocumented.length} inputs/outputs sin clave de traducción <prefijo>.input|output.<nombre> (se muestran sin descripción)`);
+  }
+}
+
 function main() {
-  const libPkg = readJson<Record<string, any>>(path.join(LIB_DIR, 'package.json'));
   const { entryPoints, declarations } = buildApi();
+  const undocumented: string[] = [];
+  const appApi = buildAppApi(declarations, undocumented);
+  writeAppApi(appApi, undocumented);
+
+  // --api-only: sólo public/data/api.json (lo usa `npm start` de la app, ver package.json raíz)
+  if (process.argv.includes('--api-only')) {
+    for (const w of warnings) console.warn(`  [aviso] ${w}`);
+    return;
+  }
+
+  const libPkg = readJson<Record<string, any>>(path.join(LIB_DIR, 'package.json'));
   const routes = readRoutes();
   const sharedClasses = readSharedClasses();
-  const elements = buildElements(routes, declarations, sharedClasses);
+  const elements = buildElements(routes, declarations, sharedClasses, appApi);
   const guides = buildGuides(routes);
   const versions = readJson<{ value: string }[]>(path.join(PUBLIC_DATA_DIR, 'versions.json')).map((v) => v.value);
 

@@ -1,0 +1,35 @@
+<div class="row">
+    <div class="col-12 col-md-4">
+        <ddr-datepicker
+            [label]="'datepicker.format.us' | ddrTranslate"
+            placeholder="MM/dd/yyyy"
+            name="datepicker-26-us"
+            locale="en-US"
+            dateFormat="MM/dd/yyyy"
+            [firstDayOfWeek]="0"
+            [editable]="true"
+            [(value)]="value" />
+    </div>
+    <div class="col-12 col-md-4">
+        <ddr-datepicker
+            [label]="'datepicker.format.iso' | ddrTranslate"
+            placeholder="yyyy-MM-dd"
+            name="datepicker-26-iso"
+            dateFormat="yyyy-MM-dd"
+            [editable]="true"
+            [(value)]="value" />
+    </div>
+    <div class="col-12 col-md-4">
+        <ddr-datepicker
+            [label]="'datepicker.format.name' | ddrTranslate"
+            placeholder="dd MMM yyyy"
+            name="datepicker-26-name"
+            dateFormat="dd MMM yyyy"
+            [editable]="true"
+            [(value)]="value" />
+    </div>
+</div>
+
+<div class="mt-2">
+    <span>{{'datepicker.value' | ddrTranslate}}: {{value() | date: 'dd/MM/yyyy'}}</span>
+</div>

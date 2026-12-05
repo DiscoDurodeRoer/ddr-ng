@@ -17,6 +17,7 @@ import { DdrCardComponent } from 'ddr-ng/components/card';
 import { DdrButtonComponent } from 'ddr-ng/components/button';
 import { DdrClipboardDirective } from 'ddr-ng/directives/clipboard';
 import { DdrToastService } from 'ddr-ng/toast';
+import { VERSION } from '../../version';
 declare var Prism: any;
 
 @Component({
@@ -34,6 +35,7 @@ declare var Prism: any;
   ],
 })
 export class GetStartedComponent implements AfterViewInit {
+  public readonly version: string = VERSION;
   private ddrToastService: DdrToastService = inject(DdrToastService);
   private ddrTranslateService: DdrTranslateService =
     inject(DdrTranslateService);

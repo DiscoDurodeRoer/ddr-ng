@@ -27,7 +27,12 @@ import {
   DocumentationStyle,
   DocumentationExample,
   DocumentationParam,
+  DocumentationApiOverride,
+  DocumentationAccessibility,
 } from './bean/documentation';
+import { DataApiItem, DataService } from '../../services/data.service';
+
+type ApiRow = Partial<DataApiItem> & { name: string, component?: string };
 import { NgTemplateOutlet } from '@angular/common';
 import { DdrAccordionComponent } from 'ddr-ng/components/accordion';
 import {
@@ -45,6 +50,7 @@ import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
 import { DdrButtonComponent } from 'ddr-ng/components/button';
 import { DdrClipboardDirective } from 'ddr-ng/directives/clipboard';
 import { DdrToastService } from 'ddr-ng/toast';
+import { ShowcaseSourceService } from '../../services/showcase-source.service';
 
 declare var Prism: any;
 
@@ -73,6 +79,8 @@ export class BaseShowcaseComponent implements OnInit, AfterViewInit {
 
   private toastService: DdrToastService = inject(DdrToastService);
   private translateService: DdrTranslateService = inject(DdrTranslateService);
+  private showcaseSourceService: ShowcaseSourceService = inject(ShowcaseSourceService);
+  private dataService: DataService = inject(DataService);
 
   readonly component = input.required<string>();
   readonly type = input.required<string>();
@@ -271,8 +279,20 @@ export class BaseShowcaseComponent implements OnInit, AfterViewInit {
   public itemsTemplates: WritableSignal<DdrTableItem<DocumentationTemplate>[]> = signal<DdrTableItem<DocumentationTemplate>[]>([]);
   public itemsSlots: WritableSignal<DdrTableItem<DocumentationSlot>[]> = signal<DdrTableItem<DocumentationSlot>[]>([]);
   public classes: WritableSignal<DocumentationClass[]> = signal<DocumentationClass[]>([]);
+  public colsAccessibility: DdrTableCol[] = [
+    {
+      label: 'accessibility.feature.showcase',
+      property: 'feature',
+    },
+    {
+      label: 'accessibility.description.showcase',
+      property: 'description',
+    },
+  ];
+
   public itemsServiceMethods: WritableSignal<DdrTableItem<DocumentationServiceMethod>[]> = signal<DdrTableItem<DocumentationServiceMethod>[]>([]);
   public itemsStyles: WritableSignal<DdrTableItem<DocumentationStyle>[]> = signal<DdrTableItem<DocumentationStyle>[]>([]);
+  public itemsAccessibility: WritableSignal<DdrTableItem<DocumentationAccessibility>[]> = signal<DdrTableItem<DocumentationAccessibility>[]>([]);
   public itemsExamples: WritableSignal<DocumentationExample[]> = signal<DocumentationExample[]>([]);
 
   ngOnInit(): void {
@@ -306,8 +326,101 @@ export class BaseShowcaseComponent implements OnInit, AfterViewInit {
       this.itemsSlots.set(this.documentation().slots || []);
       this.itemsServiceMethods.set(this.documentation().service?.methods || []);
       this.itemsStyles.set(this.documentation().styles || []);
+      this.itemsAccessibility.set(this.documentation().accessibility || []);
       this.itemsExamples.set(this.documentation().examples || []);
+      this.loadExamplesSources();
+      this.loadApi();
     }
+  }
+
+  /**
+   * Si la documentación tiene `api`, genera las tablas de inputs, inputs/outputs (models) y outputs
+   * a partir de api.json aplicando las sobrescrituras indicadas.
+   */
+  private async loadApi() {
+    const api = this.documentation().api;
+    if (!api) {
+      return;
+    }
+    const all = await this.dataService.getApi();
+    const selectors = ([] as string[]).concat(api.selector ?? this.component());
+    const withComponent = selectors.length > 1;
+    const inputs: ApiRow[] = [];
+    const models: ApiRow[] = [];
+    const outputs: ApiRow[] = [];
+    for (const selector of selectors) {
+      const element = all[selector];
+      if (!element) {
+        console.warn(`[base-showcase] ${selector} no está en api.json (npm run generate-api)`);
+        continue;
+      }
+      const component = withComponent ? selector : undefined;
+      for (const item of element.inputs) {
+        (item.model ? models : inputs).push({ ...item, component });
+      }
+      outputs.push(...element.outputs.map(item => ({ ...item, component })));
+    }
+    const toInput = (item: ApiRow): DdrTableItem<DocumentationInput> => ({
+      item: {
+        name: item.name,
+        component: item.component,
+        description: item.description ?? '',
+        type: item.type ?? '',
+        required: item.required ?? false,
+        default: item.default,
+        values: item.values,
+      }
+    });
+    this.itemsInputs.set(this.mergeApi(inputs, api.inputs).map(toInput));
+    this.itemsInputsOutputs.set(this.mergeApi(models, api.inputsOutputs).map(toInput));
+    this.itemsOutputs.set(this.mergeApi(outputs, api.outputs).map(item => ({
+      item: {
+        name: item.name,
+        component: item.component,
+        description: item.description ?? '',
+        type: item.type ?? '',
+      }
+    })));
+  }
+
+  /** Aplica las sobrescrituras de un showcase a las filas generadas (por `name` y, si se indica, `component`). */
+  private mergeApi(generated: ApiRow[], overrides: DocumentationApiOverride<ApiRow>[] = []): ApiRow[] {
+    const matches = (row: ApiRow, override: DocumentationApiOverride<ApiRow>) =>
+      row.name === override.name && (override.component === undefined || row.component === override.component);
+    const rows: (ApiRow & { hidden?: boolean })[] = generated.map(row => ({ ...row }));
+    for (const override of overrides) {
+      const row = rows.find(r => matches(r, override));
+      if (row) {
+        Object.assign(row, override);
+      } else {
+        rows.push({ ...override });
+      }
+    }
+    return rows.filter(row => !row.hidden);
+  }
+
+  /**
+   * Rellena el código de los ejemplos que indican `source` leyendo sus ficheros.
+   */
+  private async loadExamplesSources() {
+    const examples = this.itemsExamples();
+    if (!examples.some(example => example.source)) {
+      return;
+    }
+    const loaded = await Promise.all(examples.map(async (example) => {
+      if (!example.source) {
+        return example;
+      }
+      const source = await this.showcaseSourceService.load(example.source);
+      return {
+        ...example,
+        htmlCode: example.htmlCode ?? source.html,
+        tsCode: example.tsCode ?? source.ts,
+        cssCode: example.cssCode ?? source.scss,
+      };
+    }));
+    this.itemsExamples.set(loaded);
+    this.highlight(50);
   }
 
   ngAfterViewInit(): void {

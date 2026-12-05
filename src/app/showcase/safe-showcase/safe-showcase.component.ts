@@ -24,90 +24,16 @@ export class SafeShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `<div [innerHTML]="html | ddrSafe"></div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrSafePipe } from 'ddr-ng/pipes/safe';
-
-@Component({
-  selector: 'safe-showcase-1',
-  templateUrl: './safe-showcase-1.component.html',
-  imports: [
-    DdrSafePipe
-  ]
-})
-export class SafeShowcase1Component {
-
-  public html: string = '<p>Example <b>HTML</b> via <u>code</u></p>';
-
-}
-`
+        source: 'safe-showcase/showcases/safe-showcase-1/safe-showcase-1.component',
       },
       {
-        htmlCode: `<div [style]="css | ddrSafe:'style'">
-    Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem laborum repudiandae velit error ab magni
-    nobis ut tempora quibusdam ad enim quisquam vitae nulla quam, inventore consequuntur sapiente, eaque mollitia!
-</div>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrSafePipe } from 'ddr-ng/pipes/safe';
-
-@Component({
-  selector: 'safe-showcase-2',
-  templateUrl: './safe-showcase-2.component.html',
-  imports: [
-    DdrSafePipe
-  ]
-})
-export class SafeShowcase2Component {
-
-  public css: string = 'background: linear-gradient(to right, red, yellow)';
-
-}
-`
+        source: 'safe-showcase/showcases/safe-showcase-2/safe-showcase-2.component',
       },
       {
-        htmlCode: `<img [src]="url | ddrSafe:'url'">`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrSafePipe } from 'ddr-ng/pipes/safe';
-
-@Component({
-  selector: 'safe-showcase-3',
-  templateUrl: './safe-showcase-3.component.html',
-  imports: [
-    DdrSafePipe
-  ]
-})
-export class SafeShowcase3Component {
-
-  public url: string =
-    'https://fastly.picsum.photos/id/237/200/300.jpg?hmac=TmmQSbShHz9CdQm0NkEjx1Dyh_Y984R9LpNrpvH2D_U';
-
-}
-`
+        source: 'safe-showcase/showcases/safe-showcase-3/safe-showcase-3.component',
       },
       {
-        htmlCode: `<iframe 
-    width="560" 
-    height="315" 
-    [src]="resourceUrl | ddrSafe:'resourceUrl'" 
-    frameborder="0"
-    referrerpolicy="strict-origin-when-cross-origin">
-</iframe>`,
-        tsCode: `import { Component } from '@angular/core';
-import { DdrSafePipe } from 'ddr-ng/pipes/safe';
-
-@Component({
-  selector: 'safe-showcase-4',
-  templateUrl: './safe-showcase-4.component.html',
-  imports: [
-    DdrSafePipe
-  ]
-})
-export class SafeShowcase4Component {
-
-  public resourceUrl: string = 'https://www.youtube.com/embed/J0aXUDqGlnU';
-
-}
-`
+        source: 'safe-showcase/showcases/safe-showcase-4/safe-showcase-4.component',
       }
     ],
     params: [

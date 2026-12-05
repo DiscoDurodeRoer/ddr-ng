@@ -23,7 +23,9 @@
   [class.btn-ddr--transparent]="transparent()"
   [disabled]="disabled()"
   [type]="type()"
-  [attr.aria-label]="text() ? null : ariaLabel()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-pressed]="ariaPressed() ?? null"
+  [attr.aria-current]="ariaCurrent() ?? null"
   (click)="clickButton($event)">
   @if (icon() && iconPosition() == 'left') {
     <i

@@ -18,56 +18,18 @@ export class LoadIframeShowcaseComponent {
   public documentation: Documentation = {
     examples: [
       {
-        htmlCode: `import {
-  Component,
-  inject
-} from '@angular/core';
-import { DdrLoadIframeDirective } from 'ddr-ng/directives/load-iframe';
-import { DdrToastService } from 'ddr-ng/toast';
-import { DdrTranslateService } from 'ddr-ng/translate';
-
-@Component({
-  selector: 'load-iframe-showcase-1',
-  templateUrl: './load-iframe-showcase-1.component.html',
-  imports: [
-    DdrLoadIframeDirective
-  ],
-  providers: [
-    DdrToastService
-  ]
-})
-export class LoadIframeShowcase1Component {
-
-  private readonly ddrToastService: DdrToastService = inject(DdrToastService);
-  private readonly ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
-
-  load() {
-    this.ddrToastService.addSuccessMessage(
-      this.ddrTranslateService.getTranslate('success'),
-      this.ddrTranslateService.getTranslate('load.iframe.success'),
-    );
-  }
-
-}
-`,
-        tsCode: `<iframe 
-    src="https://discoduroderoer.es" 
-    ddrLoadIframe 
-    (loadIframe)="load()" 
-    width="100%" 
-    height="500px">
-</iframe>`
+        source: 'load-iframe-showcase/showcases/load-iframe-showcase-1/load-iframe-showcase-1.component',
       }
     ],
-    outputs: [
-      {
-        item: {
+    api: {
+      selector: 'ddrLoadIframe',
+      outputs: [
+        {
           name: 'loadIframe',
-          description: 'Evento al cargar el iframe',
-          type: 'void'
+          description: 'load.iframe.output.loadiframe'
         }
-      }
-    ]
+      ]
+    },
   }
 
 }

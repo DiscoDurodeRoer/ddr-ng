@@ -85,7 +85,10 @@ export class DdrTableComponent<T extends { [key: string]: any }> {
 
   private static nextId = 1;
   public id: string = ++DdrTableComponent.nextId + '';
-  public totalItemsTable: Signal<number> = computed(() => !this.totalItems() ? this.items().length : 0)
+  // Con totalItems la paginación es de servidor: items ya es la página actual y no se recorta
+  readonly serverPagination: Signal<boolean> = computed(() => this.totalItems() > 0);
+  public totalItemsTable: Signal<number> = computed(() => this.serverPagination() ? this.totalItems() : this.items().length)
+  readonly pageItems: Signal<number> = computed(() => this.serverPagination() ? 1 : this.pageTable());
   public pageTable: WritableSignal<number> = linkedSignal(() => {
     const page = this.page();
     return this.startPageZero() ? page + 1 : page;

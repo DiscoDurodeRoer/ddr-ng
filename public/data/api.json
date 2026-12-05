@@ -1,0 +1,3552 @@
+{
+  "ddr-accordion": {
+    "name": "DdrAccordionComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "titleAccordion",
+        "description": "accordion.input.titleAccordion",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "open",
+        "description": "accordion.input.open",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "shadow",
+        "description": "accordion.input.shadow",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "border",
+        "description": "accordion.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "slim",
+        "description": "accordion.input.slim",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "clickOpen",
+        "description": "accordion.output.clickopen",
+        "type": "boolean"
+      }
+    ]
+  },
+  "ddr-badge-pill": {
+    "name": "DdrBadgePillComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "text",
+        "description": "badge.input.text",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "customClass",
+        "description": "badge.input.customclass",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "background",
+        "description": "badge.input.background",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "type",
+        "description": "badge.input.type",
+        "required": false,
+        "type": "DdrStatusBadge",
+        "default": "'info'",
+        "values": "'info' | 'warning' | 'danger' | 'success'"
+      },
+      {
+        "name": "canClick",
+        "description": "badge.input.canclick",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "description": "badge.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "clickBadge",
+        "description": "badge.output.clickbadge",
+        "type": "MouseEvent"
+      }
+    ]
+  },
+  "ddr-button": {
+    "name": "DdrButtonComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "icon",
+        "description": "button.input.icon",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "img",
+        "description": "button.input.img",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "text",
+        "description": "button.input.text",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "block",
+        "description": "button.input.block",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "button.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "type",
+        "description": "button.input.type",
+        "required": false,
+        "type": "DdrTypeButton",
+        "default": "'button'",
+        "values": "'button' | 'submit'"
+      },
+      {
+        "name": "mode",
+        "description": "button.input.mode",
+        "required": false,
+        "type": "DdrModeButton",
+        "default": "'default'",
+        "values": "'default' | 'save' | 'danger'"
+      },
+      {
+        "name": "size",
+        "description": "button.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'small'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "position",
+        "description": "button.input.position",
+        "required": false,
+        "type": "DdrOrientation",
+        "default": "'bottom-right'",
+        "values": "'top-left' | 'top-right' | 'top-center' | 'bottom-left' | 'bottom-right' | 'bottom-center' | 'top' | 'right' | 'bottom' | 'left'"
+      },
+      {
+        "name": "border",
+        "description": "button.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "floatButton",
+        "description": "button.input.floatbutton",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "iconPosition",
+        "description": "button.input.iconposition",
+        "required": false,
+        "type": "DdrIconPositionButton",
+        "default": "'left'",
+        "values": "'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "button.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "button.input.tooltipOrientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'top'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "transparent",
+        "description": "button.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "button.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "ariaPressed",
+        "description": "button.input.aria.pressed",
+        "required": false,
+        "type": "boolean",
+        "default": "undefined"
+      },
+      {
+        "name": "ariaCurrent",
+        "description": "button.input.aria.current",
+        "required": false,
+        "type": "DdrAriaCurrent",
+        "default": "undefined",
+        "values": "'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "action",
+        "description": "button.output.action",
+        "type": "MouseEvent"
+      }
+    ]
+  },
+  "ddr-button-multiple": {
+    "name": "DdrButtonMultipleComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "buttons",
+        "description": "button.multiple.input.buttons",
+        "required": false,
+        "type": "DdrButtonSelectable[]",
+        "default": "[]"
+      },
+      {
+        "name": "showSelectedButton",
+        "description": "button.multiple.input.showselectedbutton",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "description": "button.multiple.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "transparent",
+        "description": "button.multiple.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "value",
+        "description": "button.multiple.input.value",
+        "required": false,
+        "type": "string",
+        "model": true,
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "action",
+        "description": "button.multiple.output.action",
+        "type": "DdrButtonSelectable"
+      }
+    ]
+  },
+  "ddr-button-split": {
+    "name": "DdrButtonSplitComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "actions",
+        "description": "button.split.input.actions",
+        "required": false,
+        "type": "DdrAction<T>[]",
+        "default": "[]"
+      },
+      {
+        "name": "showFirst",
+        "description": "button.split.input.showfirst",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showFirstInOptions",
+        "description": "button.split.input.showfirstinoptions",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showFirstOnlyIcon",
+        "description": "button.split.input.showfirstonlyicon",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showOnlyIcon",
+        "description": "button.split.input.showonlyicon",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "transparent",
+        "description": "button.split.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "border",
+        "description": "button.split.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "disabled",
+        "description": "button.split.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "position",
+        "description": "button.split.input.position",
+        "required": false,
+        "type": "DdrOrientationButtonSplit",
+        "default": "'bottom-right'",
+        "values": "'bottom-right' | 'bottom-left' | 'top-left' | 'top-right'"
+      },
+      {
+        "name": "size",
+        "description": "button.split.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'small'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "iconShowOptions",
+        "description": "button.split.input.iconshowoptions",
+        "required": false,
+        "type": "string",
+        "default": "'bi bi-caret-down-fill'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectAction",
+        "description": "button.split.output.selectaction",
+        "type": "DdrAction<T>"
+      },
+      {
+        "name": "openActions",
+        "description": "button.split.output.openactions",
+        "type": "boolean"
+      }
+    ]
+  },
+  "ddr-card": {
+    "name": "DdrCardComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "showHeader",
+        "description": "card.input.showheader",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showFooter",
+        "description": "card.input.showfooter",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "rounded",
+        "description": "card.input.rounded",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "border",
+        "description": "card.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "shadow",
+        "description": "card.input.shadow",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "background",
+        "description": "card.input.background",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "color",
+        "description": "card.input.color",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      }
+    ],
+    "outputs": []
+  },
+  "ddr-checkbox": {
+    "name": "DdrCheckboxComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "options",
+        "description": "checkbox.input.options",
+        "required": true,
+        "type": "DdrSelectItem<T>[]"
+      },
+      {
+        "name": "label",
+        "description": "checkbox.input.label",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "disabled",
+        "description": "checkbox.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "checkbox.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "compareFn",
+        "description": "checkbox.input.comparefn",
+        "required": false,
+        "type": "Function",
+        "default": "(a: T, b: T) => a === b"
+      },
+      {
+        "name": "value",
+        "description": "checkbox.input.value",
+        "required": false,
+        "type": "T[]",
+        "model": true,
+        "default": "[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "clickCheck",
+        "description": "checkbox.output.clickcheck",
+        "type": "T[]"
+      }
+    ]
+  },
+  "ddr-checkbox-binary": {
+    "name": "DdrCheckboxBinaryComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "disabled",
+        "description": "checkbox.binary.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "label",
+        "description": "checkbox.binary.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "checkbox.binary.input.value",
+        "required": false,
+        "type": "boolean",
+        "model": true,
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "clickCheck",
+        "description": "checkbox.binary.output.clickcheck",
+        "type": "boolean"
+      }
+    ]
+  },
+  "ddr-chip": {
+    "name": "DdrChipComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "separator",
+        "description": "chip.input.separator",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "maxValues",
+        "description": "chip.input.maxvalues",
+        "required": false,
+        "type": "number",
+        "default": "0"
+      },
+      {
+        "name": "readonly",
+        "description": "chip.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "label",
+        "description": "chip.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "name",
+        "description": "chip.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "canDelete",
+        "description": "chip.input.candelete",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "value",
+        "description": "chip.input.value",
+        "required": false,
+        "type": "string[]",
+        "model": true,
+        "default": "[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "insertValue",
+        "description": "chip.output.insertvalue",
+        "type": "string"
+      },
+      {
+        "name": "removeValue",
+        "description": "chip.output.removevalue",
+        "type": "string"
+      },
+      {
+        "name": "clickValue",
+        "description": "chip.output.clickvalue",
+        "type": "string"
+      },
+      {
+        "name": "getValues",
+        "description": "chip.output.getvalues",
+        "type": "string[]"
+      }
+    ]
+  },
+  "ddr-datepicker": {
+    "name": "DdrDatepickerComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "label",
+        "description": "datepicker.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "name",
+        "description": "datepicker.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "placeholder",
+        "description": "datepicker.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "icon",
+        "description": "datepicker.input.icon",
+        "required": false,
+        "type": "string",
+        "default": "'bi bi-calendar'"
+      },
+      {
+        "name": "required",
+        "description": "datepicker.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "datepicker.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "datepicker.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "labelBold",
+        "description": "datepicker.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "transparent",
+        "description": "datepicker.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "description": "datepicker.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "datepicker.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "datepicker.input.tooltiporientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "datepicker.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "validate",
+        "description": "datepicker.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "errors",
+        "description": "datepicker.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "minDate",
+        "description": "datepicker.input.mindate",
+        "required": false,
+        "type": "Date | null",
+        "default": "undefined"
+      },
+      {
+        "name": "maxDate",
+        "description": "datepicker.input.maxdate",
+        "required": false,
+        "type": "Date | null",
+        "default": "undefined"
+      },
+      {
+        "name": "numberOfMonths",
+        "description": "datepicker.input.numberofmonths",
+        "required": false,
+        "type": "number",
+        "default": "1"
+      },
+      {
+        "name": "currentMonthPosition",
+        "description": "datepicker.input.currentmonthposition",
+        "required": false,
+        "type": "DdrDatepickerMonthPosition",
+        "default": "'first'",
+        "values": "'first' | 'center' | 'last'"
+      },
+      {
+        "name": "minYear",
+        "description": "datepicker.input.minyear",
+        "required": false,
+        "type": "number",
+        "default": "new Date().getFullYear() - DEFAULT_YEARS_BEFORE"
+      },
+      {
+        "name": "maxYear",
+        "description": "datepicker.input.maxyear",
+        "required": false,
+        "type": "number",
+        "default": "new Date().getFullYear() + DEFAULT_YEARS_AFTER"
+      },
+      {
+        "name": "changeMonth",
+        "description": "datepicker.input.changemonth",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "changeYear",
+        "description": "datepicker.input.changeyear",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "inlineCalendar",
+        "description": "datepicker.input.inlinecalendar",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "touchUI",
+        "description": "datepicker.input.touchui",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "orientation",
+        "description": "datepicker.input.orientation",
+        "required": false,
+        "type": "DdrOrientationDropdown",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom'"
+      },
+      {
+        "name": "showToday",
+        "description": "datepicker.input.showtoday",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showClear",
+        "description": "datepicker.input.showclear",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showOtherMonths",
+        "description": "datepicker.input.showothermonths",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "selectOtherMonths",
+        "description": "datepicker.input.selectothermonths",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "view",
+        "description": "datepicker.input.view",
+        "required": false,
+        "type": "DdrDatepickerView",
+        "default": "'day'",
+        "values": "'day' | 'month' | 'year'"
+      },
+      {
+        "name": "editable",
+        "description": "datepicker.input.editable",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "locale",
+        "description": "datepicker.input.locale",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "dateFormat",
+        "description": "datepicker.input.dateformat",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "firstDayOfWeek",
+        "description": "datepicker.input.firstdayofweek",
+        "required": false,
+        "type": "number",
+        "default": "1"
+      },
+      {
+        "name": "labelPreviousMonth",
+        "description": "datepicker.input.labelpreviousmonth",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.previous.month'"
+      },
+      {
+        "name": "labelNextMonth",
+        "description": "datepicker.input.labelnextmonth",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.next.month'"
+      },
+      {
+        "name": "labelSelectMonth",
+        "description": "datepicker.input.labelselectmonth",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.select.month'"
+      },
+      {
+        "name": "labelSelectYear",
+        "description": "datepicker.input.labelselectyear",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.select.year'"
+      },
+      {
+        "name": "labelPreviousYear",
+        "description": "datepicker.input.labelpreviousyear",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.previous.year'"
+      },
+      {
+        "name": "labelNextYear",
+        "description": "datepicker.input.labelnextyear",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.next.year'"
+      },
+      {
+        "name": "labelPreviousYears",
+        "description": "datepicker.input.labelpreviousyears",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.previous.years'"
+      },
+      {
+        "name": "labelNextYears",
+        "description": "datepicker.input.labelnextyears",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.next.years'"
+      },
+      {
+        "name": "labelToday",
+        "description": "datepicker.input.labeltoday",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.today'"
+      },
+      {
+        "name": "labelClear",
+        "description": "datepicker.input.labelclear",
+        "required": false,
+        "type": "string",
+        "default": "'datepicker.clear'"
+      },
+      {
+        "name": "value",
+        "description": "datepicker.input.value",
+        "required": false,
+        "type": "Date | null",
+        "model": true,
+        "default": "null"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectDate",
+        "description": "datepicker.output.selectdate",
+        "type": "Date"
+      },
+      {
+        "name": "clearDate",
+        "description": "datepicker.output.cleardate",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-detail": {
+    "name": "DdrDetailComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "id",
+        "description": "detail.input.id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "position",
+        "description": "detail.input.position",
+        "required": false,
+        "type": "DdrPositionDetail",
+        "default": "'right'",
+        "values": "'left' | 'right'"
+      },
+      {
+        "name": "orientation",
+        "description": "detail.input.orientation",
+        "required": false,
+        "type": "DdrOrientationDetail",
+        "default": "'right'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "close",
+        "description": "detail.output.close",
+        "type": "boolean"
+      }
+    ]
+  },
+  "ddr-dropdown": {
+    "name": "DdrDropdownComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "options",
+        "description": "dropdown.input.options",
+        "required": true,
+        "type": "DdrSelectItem<T>[]"
+      },
+      {
+        "name": "showFilter",
+        "description": "dropdown.input.showfilter",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "label",
+        "description": "dropdown.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "name",
+        "description": "dropdown.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "inline",
+        "description": "dropdown.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "validate",
+        "description": "dropdown.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "orientation",
+        "description": "dropdown.input.orientation",
+        "required": false,
+        "type": "DdrOrientationDropdown",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom'"
+      },
+      {
+        "name": "labelPlaceholderFilter",
+        "description": "dropdown.input.labelplaceholderfilter",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "labelNoResults",
+        "description": "dropdown.input.labelNoResults",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "disabled",
+        "description": "dropdown.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "placeholder",
+        "description": "dropdown.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "required",
+        "description": "dropdown.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "translate",
+        "description": "dropdown.input.translate",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "modalOptions",
+        "description": "dropdown.input.modaloptions",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "dropdown.input.tooltipOrientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "dropdown.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "closeOnSelect",
+        "description": "dropdown.input.closeonselect",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "allowDeselect",
+        "description": "dropdown.input.allowdeselect",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "compareFn",
+        "description": "dropdown.input.comparefn",
+        "required": false,
+        "type": "Function",
+        "default": "(a: T, b: T) => a === b"
+      },
+      {
+        "name": "size",
+        "description": "dropdown.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "transparent",
+        "description": "dropdown.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "textInput",
+        "description": "dropdown.input.textinput",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "errors",
+        "description": "dropdown.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "dropdown.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "T | null",
+        "model": true,
+        "default": "null"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectItem",
+        "description": "dropdown.output.selectitem",
+        "type": "DdrSelectItem<T>"
+      }
+    ]
+  },
+  "ddr-dropdown-multiple": {
+    "name": "DdrDropdownMultipleComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "options",
+        "description": "dropdown.multiple.input.options",
+        "required": true,
+        "type": "DdrSelectItem<T>[]"
+      },
+      {
+        "name": "showFilter",
+        "description": "dropdown.multiple.input.showfilter",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "label",
+        "description": "dropdown.multiple.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "name",
+        "description": "dropdown.multiple.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "inline",
+        "description": "dropdown.multiple.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "orientation",
+        "description": "dropdown.multiple.input.orientation",
+        "required": false,
+        "type": "DdrOrientationDropdown",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom'"
+      },
+      {
+        "name": "labelPlaceholderFilter",
+        "description": "dropdown.multiple.input.labelplaceholderfilter",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "labelNoResults",
+        "description": "dropdown.multiple.input.labelnoresults",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "disabled",
+        "description": "dropdown.multiple.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "placeholder",
+        "description": "dropdown.multiple.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "required",
+        "description": "dropdown.multiple.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "validate",
+        "description": "dropdown.multiple.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "translate",
+        "description": "dropdown.multiple.input.translate",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "modalOptions",
+        "description": "dropdown.multiple.input.modaloptions",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "dropdown.multiple.input.tooltipOrientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "dropdown.multiple.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "compareFn",
+        "description": "dropdown.multiple.input.comparefn",
+        "required": false,
+        "type": "Function",
+        "default": "(a: T, b: T) => a === b"
+      },
+      {
+        "name": "transparent",
+        "description": "dropdown.multiple.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "dropdown.multiple.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "dropdown.multiple.input.value",
+        "required": false,
+        "type": "T[]",
+        "model": true,
+        "default": "[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectItems",
+        "description": "dropdown.multiple.output.selectitems",
+        "type": "DdrSelectItem<T>[]"
+      }
+    ]
+  },
+  "ddr-input": {
+    "name": "DdrInputComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "placeholder",
+        "description": "input.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "label",
+        "description": "input.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "readonly",
+        "description": "input.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "required",
+        "description": "input.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "validate",
+        "description": "input.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "input.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "border",
+        "description": "input.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "description": "input.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "input.input.tooltipOrientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "input.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBold",
+        "description": "input.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "focus",
+        "description": "input.input.focus",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "transparent",
+        "description": "input.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "autocomplete",
+        "description": "input.input.autocomplete",
+        "required": false,
+        "type": "DdrAutocompleteType",
+        "default": "'off'",
+        "values": "'on' | 'off' | 'username' | 'current-password' | 'new-password' | 'name' | 'given-name' | 'family-name' | 'email' | 'tel' | 'street-address' | 'address-line1' | 'address-line2' | 'postal-code' | 'country' | 'country-name'"
+      },
+      {
+        "name": "pattern",
+        "description": "input.input.pattern",
+        "required": false,
+        "type": "readonly RegExp[]",
+        "default": "[]"
+      },
+      {
+        "name": "errors",
+        "description": "input.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "minLength",
+        "description": "input.input.minlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "maxLength",
+        "description": "input.input.maxlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "disabled",
+        "description": "input.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "name",
+        "description": "input.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "dirty",
+        "description": "input.input.dirty",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "hidden",
+        "description": "input.input.hidden",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "input.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "input.input.value",
+        "required": false,
+        "type": "string",
+        "model": true,
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "hasErrors",
+        "description": "input.output.haserrors",
+        "type": "DdrInputError"
+      },
+      {
+        "name": "clickInput",
+        "description": "input.output.clickinput",
+        "type": "MouseEvent"
+      },
+      {
+        "name": "keyPressed",
+        "description": "input.output.keypressed",
+        "type": "string"
+      },
+      {
+        "name": "inputText",
+        "description": "input.output.inputtext",
+        "type": "string"
+      },
+      {
+        "name": "focusLost",
+        "description": "input.output.focuslost",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-input-file": {
+    "name": "DdrInputFileComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "label",
+        "description": "input.file.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "name",
+        "description": "input.file.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "inline",
+        "description": "input.file.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "input.file.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipText",
+        "description": "input.file.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBold",
+        "description": "input.file.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "input.file.input.tooltipOrientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "required",
+        "description": "input.file.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "multiple",
+        "description": "input.file.input.multiple",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "accept",
+        "description": "input.file.input.accept",
+        "required": false,
+        "type": "string",
+        "default": "'*'"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "input.file.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "input.file.input.value",
+        "required": false,
+        "type": "File[]",
+        "model": true,
+        "default": "[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "fileSelected",
+        "description": "input.file.output.fileselected",
+        "type": "DdrFileHandle"
+      },
+      {
+        "name": "filesSelected",
+        "description": "input.file.output.filesselected",
+        "type": "DdrFileHandle[]"
+      }
+    ]
+  },
+  "ddr-input-group": {
+    "name": "DdrInputGroupComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "label",
+        "description": "input.group.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "icon",
+        "description": "input.group.input.icon",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "name",
+        "description": "input.group.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "placeholder",
+        "description": "input.group.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "validate",
+        "description": "input.group.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "required",
+        "description": "input.group.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "readonly",
+        "description": "input.group.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "input.group.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "input.group.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "disabledButton",
+        "description": "input.group.input.disabledbutton",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "input.group.input.tooltiporientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "input.group.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBold",
+        "description": "input.group.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "description": "input.group.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "transparent",
+        "description": "input.group.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "focus",
+        "description": "input.group.input.focus",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "autocomplete",
+        "description": "input.group.input.autocomplete",
+        "required": false,
+        "type": "DdrAutocompleteType",
+        "default": "'off'",
+        "values": "'on' | 'off' | 'username' | 'current-password' | 'new-password' | 'name' | 'given-name' | 'family-name' | 'email' | 'tel' | 'street-address' | 'address-line1' | 'address-line2' | 'postal-code' | 'country' | 'country-name'"
+      },
+      {
+        "name": "minLength",
+        "description": "input.group.input.minlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "maxLength",
+        "description": "input.group.input.maxlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "pattern",
+        "description": "input.group.input.pattern",
+        "required": false,
+        "type": "readonly RegExp[]",
+        "default": "[]"
+      },
+      {
+        "name": "errors",
+        "description": "input.group.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "dirty",
+        "description": "input.group.input.dirty",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "ariaLabel",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "buttonAriaLabel",
+        "description": "input.group.input.buttonarialabel",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "input.group.input.value",
+        "required": false,
+        "type": "string",
+        "model": true,
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "hasErrors",
+        "description": "input.group.output.haserrors",
+        "type": "DdrInputError"
+      },
+      {
+        "name": "action",
+        "description": "input.group.output.action",
+        "type": "MouseEvent"
+      },
+      {
+        "name": "clickInput",
+        "description": "input.group.output.clickinput",
+        "type": "MouseEvent"
+      },
+      {
+        "name": "keyPressed",
+        "description": "input.group.output.keypressed",
+        "type": "string"
+      },
+      {
+        "name": "focusLost",
+        "description": "input.group.output.focuslost",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-input-number": {
+    "name": "DdrInputNumberComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "label",
+        "description": "input.number.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "readonly",
+        "description": "input.number.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "validate",
+        "description": "input.number.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "input.number.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "border",
+        "description": "input.number.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "description": "input.number.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "input.number.input.tooltiporientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "input.number.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBold",
+        "description": "input.number.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "focus",
+        "description": "input.number.input.focus",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "transparent",
+        "description": "input.number.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "autocomplete",
+        "description": "input.number.input.autocomplete",
+        "required": false,
+        "type": "DdrAutocompleteType",
+        "default": "'off'",
+        "values": "'on' | 'off' | 'username' | 'current-password' | 'new-password' | 'name' | 'given-name' | 'family-name' | 'email' | 'tel' | 'street-address' | 'address-line1' | 'address-line2' | 'postal-code' | 'country' | 'country-name'"
+      },
+      {
+        "name": "errors",
+        "description": "input.number.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "disabled",
+        "description": "input.number.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "name",
+        "description": "input.number.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "dirty",
+        "description": "input.number.input.dirty",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "hidden",
+        "description": "input.number.input.hidden",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "min",
+        "description": "input.number.input.min",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "max",
+        "description": "input.number.input.max",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "allowNegative",
+        "description": "input.number.input.allownegative",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "allowDecimals",
+        "description": "input.number.input.allowdecimals",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "step",
+        "description": "input.number.input.step",
+        "required": false,
+        "type": "number",
+        "default": "1"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "input.number.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "input.number.input.value",
+        "required": false,
+        "type": "number",
+        "model": true,
+        "default": "this.minimunValue()"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "hasErrors",
+        "description": "input.number.output.haserrors",
+        "type": "DdrInputError"
+      },
+      {
+        "name": "clickInput",
+        "description": "input.number.output.clickinput",
+        "type": "MouseEvent"
+      },
+      {
+        "name": "keyPressed",
+        "description": "input.number.output.keypressed",
+        "type": "number"
+      },
+      {
+        "name": "focusLost",
+        "description": "input.number.output.focuslost",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-input-password": {
+    "name": "DdrInputPasswordComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "label",
+        "description": "input.password.input.label",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "placeholder",
+        "description": "input.password.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "required",
+        "description": "input.password.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "validate",
+        "description": "input.password.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "input.password.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "pattern",
+        "description": "input.password.input.pattern",
+        "required": false,
+        "type": "readonly RegExp[]",
+        "default": "[]"
+      },
+      {
+        "name": "name",
+        "description": "input.password.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "readonly",
+        "description": "input.password.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "input.password.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "input.password.input.tooltiporientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "input.password.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "minLength",
+        "description": "input.password.input.minlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "maxLength",
+        "description": "input.password.input.maxlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBold",
+        "description": "input.password.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showPassword",
+        "description": "input.password.input.showpassword",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "errors",
+        "description": "input.password.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "input.password.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "input.password.input.value",
+        "required": false,
+        "type": "string",
+        "model": true,
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "hasErrors",
+        "description": "input.password.output.haserrors",
+        "type": "DdrInputError"
+      },
+      {
+        "name": "clickInput",
+        "description": "input.password.output.clickinput",
+        "type": "MouseEvent"
+      },
+      {
+        "name": "keyPressed",
+        "description": "input.password.output.keypressed",
+        "type": "string"
+      }
+    ]
+  },
+  "ddr-login": {
+    "name": "DdrLoginComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "showForgotPassword",
+        "description": "login.component.input.showforgotpassword",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showCreateUser",
+        "description": "login.component.input.showcreateuser",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showHeader",
+        "description": "login.component.input.showheader",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showFooter",
+        "description": "login.component.input.showfooter",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showLabelUser",
+        "description": "login.component.input.showlabeluser",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showLabelPassword",
+        "description": "login.component.input.showlabelpassword",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "userRequired",
+        "description": "login.component.input.userrequired",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "passwordRequired",
+        "description": "login.component.input.passwordrequired",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "labelSubmit",
+        "description": "login.component.input.labelsubmit",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelForgotenPassword",
+        "description": "login.component.input.labelforgotenpassword",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelCreateUser",
+        "description": "login.component.input.labelcreateuser",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelUsername",
+        "description": "login.component.input.labelusername",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelPlaceholderUsername",
+        "description": "login.component.input.labelplaceholderusername",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelPassword",
+        "description": "login.component.input.labelpassword",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelPlaceholderPassword",
+        "description": "login.component.input.labelplaceholderpassword",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "doLogin",
+        "description": "login.component.output.dologin",
+        "type": "DdrAuth"
+      },
+      {
+        "name": "forgotenPassword",
+        "description": "login.component.output.forgotenpassword",
+        "type": "void"
+      },
+      {
+        "name": "registerUser",
+        "description": "login.component.output.registeruser",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-modal": {
+    "name": "DdrModalComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "id",
+        "description": "modal.input.id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "description": "modal.input.type",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelConfirm",
+        "description": "modal.input.labelconfirm",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelClose",
+        "description": "modal.input.labelclose",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "clickOutsideEnabled",
+        "description": "modal.input.clickoutsideenabled",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "description": "modal.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "sizeButton",
+        "description": "modal.input.sizebutton",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'small'",
+        "values": "'large' | 'medium' | 'small'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "close",
+        "description": "modal.output.close",
+        "type": "void"
+      },
+      {
+        "name": "accept",
+        "description": "modal.output.accept",
+        "type": "void"
+      },
+      {
+        "name": "clickOutside",
+        "description": "modal.output.clickoutside",
+        "type": "MouseEvent"
+      }
+    ]
+  },
+  "ddr-no-data": {
+    "name": "DdrNoDataComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "icon",
+        "description": "no.data.input.icon",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "text",
+        "description": "no.data.input.text",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "size",
+        "description": "no.data.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'large'",
+        "values": "'large' | 'medium' | 'small'"
+      }
+    ],
+    "outputs": []
+  },
+  "ddr-paginator": {
+    "name": "DdrPaginatorComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "page",
+        "description": "paginator.input.page",
+        "required": true,
+        "type": "number",
+        "model": true
+      },
+      {
+        "name": "pageSize",
+        "description": "paginator.input.pagesize",
+        "required": true,
+        "type": "number",
+        "model": true
+      },
+      {
+        "name": "totalItems",
+        "description": "paginator.input.totalitems",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "name": "visiblePages",
+        "description": "paginator.input.visiblepages",
+        "required": false,
+        "type": "number",
+        "default": "5"
+      },
+      {
+        "name": "startZero",
+        "description": "paginator.input.startzero",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showNavigation",
+        "description": "paginator.input.shownavigation",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "navigationDisplay",
+        "description": "paginator.input.navigationdisplay",
+        "required": false,
+        "type": "DdrPaginatorNavigationDisplay",
+        "default": "'both'",
+        "values": "'icon' | 'text' | 'both'"
+      },
+      {
+        "name": "size",
+        "description": "paginator.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "showSummary",
+        "description": "paginator.input.showsummary",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "allowChangePageSize",
+        "description": "paginator.input.allowchangepagesize",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showGoToPage",
+        "description": "paginator.input.showgotopage",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "pageSizeValues",
+        "description": "paginator.input.pagesizevalues",
+        "required": false,
+        "type": "number[]",
+        "default": "[]"
+      },
+      {
+        "name": "alignment",
+        "description": "paginator.input.alignment",
+        "required": false,
+        "type": "DdrPaginatorAlignment",
+        "default": "'left'",
+        "values": "'center' | 'left' | 'right'"
+      },
+      {
+        "name": "pageSizeName",
+        "description": "paginator.input.pagesizename",
+        "required": false,
+        "type": "string",
+        "default": "'page-size'"
+      },
+      {
+        "name": "goToPageName",
+        "description": "paginator.input.gotopagename",
+        "required": false,
+        "type": "string",
+        "default": "'go-to-page'"
+      },
+      {
+        "name": "labelPrevious",
+        "description": "paginator.input.labelprevious",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.previous'"
+      },
+      {
+        "name": "labelNext",
+        "description": "paginator.input.labelnext",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.next'"
+      },
+      {
+        "name": "labelOf",
+        "description": "paginator.input.labelof",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.of'"
+      },
+      {
+        "name": "labelPageSize",
+        "description": "paginator.input.labelpagesize",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.pagesize'"
+      },
+      {
+        "name": "labelGoToPage",
+        "description": "paginator.input.labelgotopage",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.go.to.page'"
+      },
+      {
+        "name": "labelButtonGoToPage",
+        "description": "paginator.input.labelbuttongotopage",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.button.go.to.page'"
+      },
+      {
+        "name": "labelItems",
+        "description": "paginator.input.labelitems",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.items'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "changePage",
+        "description": "paginator.output.changepage",
+        "type": "number"
+      },
+      {
+        "name": "previous",
+        "description": "paginator.output.previous",
+        "type": "number"
+      },
+      {
+        "name": "next",
+        "description": "paginator.output.next",
+        "type": "number"
+      },
+      {
+        "name": "changePageSize",
+        "description": "paginator.output.changepagesize",
+        "type": "number"
+      }
+    ]
+  },
+  "ddr-progress-bar": {
+    "name": "DdrProgressBarComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "value",
+        "description": "progressbar.input.value",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "name": "label",
+        "description": "progressbar.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "height",
+        "description": "progressbar.input.height",
+        "required": false,
+        "type": "number",
+        "default": "16"
+      },
+      {
+        "name": "striped",
+        "description": "progressbar.input.striped",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "animated",
+        "description": "progressbar.input.animated",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "floatText",
+        "description": "progressbar.input.floattext",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      }
+    ],
+    "outputs": []
+  },
+  "ddr-radio": {
+    "name": "DdrRadioComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "options",
+        "description": "radio.input.options",
+        "required": true,
+        "type": "DdrSelectItem<T>[]"
+      },
+      {
+        "name": "label",
+        "description": "radio.input.label",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "inline",
+        "description": "radio.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "compareFn",
+        "description": "radio.input.comparefn",
+        "required": false,
+        "type": "Function",
+        "default": "(a: T, b: T) => a === b"
+      },
+      {
+        "name": "value",
+        "description": "radio.input.value",
+        "required": false,
+        "type": "T | null",
+        "model": true,
+        "default": "null"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "clickRadio",
+        "description": "radio.output.clickradio",
+        "type": "T"
+      }
+    ]
+  },
+  "ddr-spinner": {
+    "name": "DdrSpinnerComponent",
+    "kind": "component",
+    "inputs": [],
+    "outputs": []
+  },
+  "ddr-step": {
+    "name": "DdrStepComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "titleStep",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "canGoNext",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      }
+    ],
+    "outputs": []
+  },
+  "ddr-steps": {
+    "name": "DdrStepsComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "openAll",
+        "description": "steps.input.openall",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "vertical",
+        "description": "steps.input.vertical",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "canJumpStep",
+        "description": "steps.input.canjumpstep",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showButtons",
+        "description": "steps.input.showbuttons",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "validateIcon",
+        "description": "steps.input.validateicon",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "labelNext",
+        "description": "steps.input.labelnext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelPrevious",
+        "description": "steps.input.labelprevious",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "sizeButtons",
+        "description": "steps.input.sizebuttons",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'small'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "submitButton",
+        "description": "steps.input.submitbutton",
+        "required": false,
+        "type": "DdrButton",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "steps.input.value",
+        "required": false,
+        "type": "number",
+        "model": true,
+        "default": "1"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "changeStep",
+        "description": "steps.output.changestep",
+        "type": "number"
+      },
+      {
+        "name": "lastStep",
+        "description": "steps.output.laststep",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-tab-item": {
+    "name": "DdrTabItemComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "titleTab",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      }
+    ],
+    "outputs": []
+  },
+  "ddr-table": {
+    "name": "DdrTableComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "cols",
+        "description": "table.input.cols",
+        "required": true,
+        "type": "DdrTableCol[]"
+      },
+      {
+        "name": "items",
+        "description": "table.input.items",
+        "required": false,
+        "type": "DdrTableItem<T>[]",
+        "default": "[]"
+      },
+      {
+        "name": "showPagination",
+        "description": "table.input.showpagination",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "startPageZero",
+        "description": "table.input.startpagezero",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "page",
+        "description": "table.input.page",
+        "required": false,
+        "type": "number",
+        "default": "1"
+      },
+      {
+        "name": "showSummary",
+        "description": "table.input.showsummary",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "allowChangePageSize",
+        "description": "table.input.allowChangePageSize",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "multiple",
+        "description": "table.input.multiple",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showActions",
+        "description": "table.input.showactions",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "canSelectItems",
+        "description": "table.input.canselectitems",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "allowSort",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "multipleSort",
+        "description": "table.input.multiplesort",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showBorder",
+        "description": "table.input.showborder",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showFooter",
+        "description": "table.input.showfooter",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "optionsPageSizePagination",
+        "required": false,
+        "type": "number[]",
+        "default": "[10, 25, 50]"
+      },
+      {
+        "name": "totalItems",
+        "description": "table.input.totalitems",
+        "required": false,
+        "type": "number",
+        "default": "0"
+      },
+      {
+        "name": "pageSize",
+        "description": "table.input.pagesize",
+        "required": false,
+        "type": "number",
+        "default": "this.optionsPageSizePagination()[0] || Number.MAX_VALUE"
+      },
+      {
+        "name": "labelNoResults",
+        "description": "table.input.labelnoresults",
+        "required": false,
+        "type": "string",
+        "default": "'table.no.results'"
+      },
+      {
+        "name": "labelRegistersPagination",
+        "description": "table.input.labelregisterspagination",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.items'"
+      },
+      {
+        "name": "labelOfPagination",
+        "description": "table.input.labelofpagination",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.of'"
+      },
+      {
+        "name": "labelPageSizePagination",
+        "description": "table.input.labelpagesizepagination",
+        "required": false,
+        "type": "string",
+        "default": "'paginator.pagesize'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectItem",
+        "description": "table.output.selectitem",
+        "type": "DdrTableItem<T>"
+      },
+      {
+        "name": "selectMultipleItem",
+        "description": "table.output.selectmultipleitem",
+        "type": "T[]"
+      },
+      {
+        "name": "selectAction",
+        "description": "table.output.selectaction",
+        "type": "DdrAction<T>"
+      },
+      {
+        "name": "changePage",
+        "description": "table.output.changepage",
+        "type": "number"
+      },
+      {
+        "name": "changePageSize",
+        "type": "number"
+      },
+      {
+        "name": "sort",
+        "description": "table.output.sort",
+        "type": "DdrTableCol[]"
+      }
+    ]
+  },
+  "ddr-tabs": {
+    "name": "DdrTabsComponent",
+    "kind": "component",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "changeTab",
+        "description": "tabs.output.changetab",
+        "type": "number"
+      }
+    ]
+  },
+  "ddr-textarea": {
+    "name": "DdrTextareaComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "placeholder",
+        "description": "textarea.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "label",
+        "description": "textarea.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "name",
+        "description": "textarea.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "disabled",
+        "description": "textarea.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "readonly",
+        "description": "textarea.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "required",
+        "description": "textarea.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "validate",
+        "description": "textarea.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "textarea.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "rows",
+        "description": "textarea.input.rows",
+        "required": false,
+        "type": "number",
+        "default": "1"
+      },
+      {
+        "name": "cols",
+        "description": "textarea.input.cols",
+        "required": false,
+        "type": "number",
+        "default": "10"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "textarea.input.tooltipOrientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "textarea.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBold",
+        "description": "textarea.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "errors",
+        "description": "textarea.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "dirty",
+        "description": "textarea.input.dirty",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "minLength",
+        "description": "textarea.input.minlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "maxLength",
+        "description": "textarea.input.maxlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "textarea.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "textarea.input.value",
+        "required": false,
+        "type": "string",
+        "model": true,
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "clickTextarea",
+        "description": "textarea.output.clicktextarea",
+        "type": "MouseEvent"
+      },
+      {
+        "name": "keyPressed",
+        "description": "textarea.output.keypressed",
+        "type": "string"
+      },
+      {
+        "name": "blur",
+        "description": "textarea.output.blur",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-toggle": {
+    "name": "DdrToggleComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "label",
+        "description": "toggle.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "inline",
+        "description": "toggle.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipText",
+        "description": "toggle.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "toggle.input.tooltiporientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "size",
+        "description": "toggle.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "toggle.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "toggle.input.value",
+        "required": false,
+        "type": "boolean",
+        "model": true,
+        "default": "false"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "toggled",
+        "description": "toggle.output.toggled",
+        "type": "boolean"
+      }
+    ]
+  },
+  "ddr-tree": {
+    "name": "DdrTreeComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "border",
+        "description": "tree.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "open",
+        "description": "tree.input.open",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "canClick",
+        "description": "tree.input.canclick",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showIconArrow",
+        "description": "tree.input.showiconarrow",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "actionsOnlyLeafs",
+        "description": "tree.input.actionsonlyleafs",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "nodes",
+        "description": "tree.input.nodes",
+        "required": false,
+        "type": "DdrTreeNode<T>[]",
+        "default": "[]"
+      },
+      {
+        "name": "transparent",
+        "description": "tree.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "labelNoData",
+        "description": "tree.input.labelnodata",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectAction",
+        "description": "tree.output.selectaction",
+        "type": "DdrAction<T>"
+      },
+      {
+        "name": "clickNode",
+        "description": "tree.output.clicknode",
+        "type": "T"
+      }
+    ]
+  },
+  "ddrClickOutside": {
+    "name": "DdrClickOutsideDirective",
+    "kind": "directive",
+    "inputs": [
+      {
+        "name": "clickOutsideEnabled",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "clickOutsideDelay",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "clickOutside",
+        "type": "MouseEvent"
+      }
+    ]
+  },
+  "ddrClipboard": {
+    "name": "DdrClipboardDirective",
+    "kind": "directive",
+    "inputs": [
+      {
+        "name": "clipboard",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "clipboardTrigger",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      }
+    ],
+    "outputs": []
+  },
+  "ddrDragDrop": {
+    "name": "DdrDragDropDirective",
+    "kind": "directive",
+    "inputs": [
+      {
+        "name": "dragDropEnabled",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "dragDropFiles",
+        "type": "DdrFileHandle[]"
+      }
+    ]
+  },
+  "ddrLoadIframe": {
+    "name": "DdrLoadIframeDirective",
+    "kind": "directive",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "loadIframe",
+        "type": "void"
+      }
+    ]
+  },
+  "ddrNotification": {
+    "name": "DdrBadgeNotificationDirective",
+    "kind": "directive",
+    "inputs": [
+      {
+        "name": "showNotifications",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "numberNotifications",
+        "required": false,
+        "type": "number",
+        "default": "0"
+      },
+      {
+        "name": "limitNotifications",
+        "required": false,
+        "type": "number",
+        "default": "9"
+      },
+      {
+        "name": "elementToInsert",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "positionTop",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "positionRight",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      }
+    ],
+    "outputs": []
+  },
+  "ddrSkeleton": {
+    "name": "DdrSkeletonDirective",
+    "kind": "directive",
+    "inputs": [
+      {
+        "name": "skeletonWidth",
+        "required": false,
+        "type": "string",
+        "default": "'100%'"
+      },
+      {
+        "name": "skeletonHeight",
+        "required": false,
+        "type": "string",
+        "default": "'1rem'"
+      },
+      {
+        "name": "skeletonBorderRadius",
+        "required": false,
+        "type": "string",
+        "default": "'0.5rem'"
+      }
+    ],
+    "outputs": []
+  },
+  "ddrSpinnerBlock": {
+    "name": "DdrSpinnerBlockDirective",
+    "kind": "directive",
+    "inputs": [
+      {
+        "name": "spinnerShow",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "spinnerPathImg",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      }
+    ],
+    "outputs": []
+  },
+  "ddrTooltip": {
+    "name": "DdrTooltipDirective",
+    "kind": "directive",
+    "inputs": [
+      {
+        "name": "tooltipText",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "tooltipWidth",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "tooltipTemplate",
+        "required": false,
+        "type": "TemplateRef<any>",
+        "default": "undefined"
+      },
+      {
+        "name": "tooltipTemplateData",
+        "required": false,
+        "type": "any",
+        "default": "undefined"
+      },
+      {
+        "name": "tooltipUnderline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "tooltipOrientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'top'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      }
+    ],
+    "outputs": []
+  }
+}

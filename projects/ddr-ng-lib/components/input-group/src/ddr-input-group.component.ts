@@ -14,6 +14,7 @@ import {
   ModelSignal,
   model,
   effect,
+  computed,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
@@ -60,6 +61,10 @@ export class DdrInputGroupComponent implements FormValueControl<string> {
   readonly errors: InputSignal<readonly WithOptionalFieldTree<ValidationError>[]> = input<readonly WithOptionalFieldTree<ValidationError>[]>([]);
   readonly dirty: InputSignal<boolean> = input<boolean>(false);
   readonly ariaLabel: InputSignal<string | undefined> = input<string | undefined>(undefined);
+  /** Nombre accesible del botón (solo muestra un icono). Si no se indica, usa ariaLabel y, si tampoco hay, label */
+  readonly buttonAriaLabel: InputSignal<string | undefined> = input<string | undefined>(undefined);
+
+  readonly buttonName = computed(() => this.buttonAriaLabel() || this.ariaLabel() || this.label());
 
   public value: ModelSignal<string> = model<string>('');
 
