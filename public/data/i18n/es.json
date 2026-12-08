@@ -1986,6 +1986,7 @@
     "22.1.0.change.28": "openByIndex ignora índices que no existen",
     "22.1.0.change.29": "Arreglado el cierre de toasts: el tiempo de espera cierra el toast correcto y maxToasts no cuenta los que se están cerrando",
     "22.1.0.change.30": "Los cambios de spinnerPathImg se aplican con el spinner visible",
+    "22.1.0.change.31": "Requiere como mínimo Angular 22.3",
     "accessibility.showcase": "Accesibilidad",
     "accessibility.feature.showcase": "Característica",
     "accessibility.description.showcase": "Descripción",
