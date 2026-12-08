@@ -13,14 +13,15 @@
     "test-build-library": "ng build ddr-ng-lib && npm run test-library",
     "start-library": "ng serve --watch --port 5200",
     "install-library-local": "ng build ddr-ng-lib && npm i ./dist/ddr-ng",
-    "publish": "npm run check-version && npm run test-build-library && cd dist && npm publish ddr-ng",
+    "publish": "npm run check-version && npm run test-build-library && npm publish ./dist/ddr-ng",
     "pack-library": "npm run check-version && npm run test-build-library && cd dist/ddr-ng && npm pack --pack-destination ..",
     "prebuild-documentation": "npm run generate-api",
     "build-documentation": "ng build --aot --configuration=production",
     "generate-api": "npm --prefix projects/ddr-ng-mcp run generate-api",
     "build-mcp": "npm --prefix projects/ddr-ng-mcp run build",
     "test-mcp": "npm --prefix projects/ddr-ng-mcp test",
-    "pack-mcp": "npm run build-mcp && npm run test-mcp && cd projects/ddr-ng-mcp && npm pack --pack-destination ../../dist",
+    "pack-mcp": "npm run build-mcp && npm run test-mcp && cd dist/ddr-ng-mcp && npm pack --pack-destination ..",
+    "publish-mcp": "npm run check-version && npm run build-mcp && npm run test-mcp && npm publish ./dist/ddr-ng-mcp",
     "version": "npm run sync-version && npm run build-mcp",
     "sync-version": "node scripts/sync-version.mjs",
     "check-version": "node scripts/sync-version.mjs --check",
@@ -46,6 +47,7 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "~22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/prismjs": "^1.26.5",
     "@vitest/coverage-v8": "^4.1.9",
     "jsdom": "^29.1.1",
@@ -53,6 +55,7 @@
     "prismjs": "^1.30.0",
     "sass": "^1.89.2",
     "typescript": "~6.0.3",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "zod": "^4.6.7"
   }
 }

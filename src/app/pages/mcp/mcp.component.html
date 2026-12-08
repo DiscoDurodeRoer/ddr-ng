@@ -171,16 +171,17 @@
                     <div class="col-12">
                         <span class="fs-5">{{'mcp.page.source.p1' | ddrTranslate}}</span>
 <pre class="language-bash"><code class="language-bash">git clone https://github.com/DiscoDurodeRoer/ddr-ng.git
-cd ddr-ng/projects/ddr-ng-mcp
+cd ddr-ng
 npm install
-npm run build</code></pre>
+npm --prefix projects/ddr-ng-mcp install
+npm run build-mcp</code></pre>
                     </div>
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-12">
                         <span class="fs-5">{{'mcp.page.source.p2' | ddrTranslate}}</span>
-                        <pre class="language-bash"><code class="language-bash">claude mcp add ddr-ng -- node /path/to/ddr-ng/projects/ddr-ng-mcp/dist/server/index.js</code></pre>
+                        <pre class="language-bash"><code class="language-bash">claude mcp add ddr-ng -- node /path/to/ddr-ng/dist/ddr-ng-mcp/server/index.js</code></pre>
                     </div>
                 </div>
 

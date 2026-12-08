@@ -34,7 +34,9 @@ const changed = [];
 function update(file, transform) {
   const before = existsSync(join(ROOT, file)) ? read(file) : '';
   const after = transform(before);
-  if (after === before) return;
+  // Con core.autocrlf el checkout puede tener CRLF: se compara sin tener en cuenta los saltos de línea.
+  const eol = (text) => text.replace(/\r\n/g, '\n');
+  if (eol(after) === eol(before)) return;
   changed.push(file);
   if (!CHECK) writeFileSync(join(ROOT, file), after);
 }

@@ -4,22 +4,22 @@
   "description": "MCP server with the full documentation of the ddr-ng Angular library (components, directives, pipes, services, examples, themes and changelog)",
   "type": "module",
   "bin": {
-    "ddr-ng-mcp": "dist/server/index.js"
+    "ddr-ng-mcp": "server/index.js"
   },
-  "main": "dist/server/index.js",
+  "main": "server/index.js",
   "files": [
-    "dist/server",
+    "server",
     "data",
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && npm run generate",
-    "generate": "node dist/generator/generate.js",
-    "generate-api": "tsc -p tsconfig.json && node dist/generator/generate.js --api-only",
+    "build": "node scripts/dist.mjs clean && tsc -p tsconfig.json && node scripts/dist.mjs package && npm run generate",
+    "generate": "node ../../dist/ddr-ng-mcp/generator/generate.js",
+    "generate-api": "tsc -p tsconfig.json && node scripts/dist.mjs package && node ../../dist/ddr-ng-mcp/generator/generate.js --api-only",
     "test": "node scripts/smoke-test.mjs",
-    "check-docs": "node dist/generator/check-docs.js",
-    "start": "node dist/server/index.js",
-    "inspect": "npx @modelcontextprotocol/inspector node dist/server/index.js"
+    "check-docs": "node ../../dist/ddr-ng-mcp/generator/check-docs.js",
+    "start": "node ../../dist/ddr-ng-mcp/server/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node ../../dist/ddr-ng-mcp/server/index.js"
   },
   "keywords": [
     "ddr-ng",

@@ -43,7 +43,7 @@ Afterwards, `npm run check-version` must pass. Never write the version by hand i
 
 ```bash
 npm run generate-api   # public/data/api.json
-npm run build-mcp      # projects/ddr-ng-mcp/data/ddr-ng.json (with the changelog already written)
+npm run build-mcp      # dist/ddr-ng-mcp, with data/ddr-ng.json (with the changelog already written)
 npm run test-mcp
 ```
 

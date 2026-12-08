@@ -6,7 +6,7 @@ The version of `ddr-ng-mcp` matches the version of `ddr-ng`.
 
 ## What it includes
 
-The information is extracted from the workspace itself at build time (`npm run build`) and saved in `data/ddr-ng.json`:
+The information is extracted from the workspace itself at build time (`npm run build`) and saved in `dist/ddr-ng-mcp/data/ddr-ng.json` (in the workspace root `dist`):
 
 | Source | Information |
 | --- | --- |
@@ -39,13 +39,15 @@ It also exposes **resources** (`ddr-ng://overview`, `ddr-ng://elements/{id}`, `d
 ```bash
 cd projects/ddr-ng-mcp
 npm install
-npm run build        # compiles TypeScript and generates data/ddr-ng.json
+npm run build        # builds the package in ../../dist/ddr-ng-mcp: server, generator and data/ddr-ng.json
 npm test             # starts the server over stdio and tests every tool
 npm run check-docs   # lists differences between the documentation and the library code
 npm run inspect      # opens the MCP Inspector to try it by hand
 ```
 
-From the workspace root: `npm run build-mcp`, `npm run test-mcp`, `npm run check-docs` and `npm run pack-mcp` (build + tests + `npm pack`, leaves `dist/ddr-ng-mcp-<version>.tgz` in the root to try the package before publishing).
+From the workspace root: `npm run build-mcp`, `npm run test-mcp`, `npm run check-docs`, `npm run pack-mcp` (build + tests + `npm pack`, leaves `dist/ddr-ng-mcp-<version>.tgz` in the root to try the package before publishing) and `npm run publish-mcp`.
+
+Like the library (`dist/ddr-ng`), the build output goes to the root `dist/ddr-ng-mcp`, which is the package published to npm. `scripts/dist.mjs` cleans that folder before each build and writes its `package.json` (without scripts or devDependencies) and this README. When run from `dist`, the server and the generator resolve their dependencies in the root `node_modules`, so `@modelcontextprotocol/sdk`, `zod` and `typescript` are also root devDependencies, with the same versions as here.
 
 `npm run build` must be run again every time the library or its documentation changes.
 
@@ -58,7 +60,7 @@ The `.mcp.json` file at the root already registers the server. After building it
 ### Claude Code in another project
 
 ```bash
-claude mcp add ddr-ng -- node /path/to/ddr-ng/projects/ddr-ng-mcp/dist/server/index.js
+claude mcp add ddr-ng -- node /path/to/ddr-ng/dist/ddr-ng-mcp/server/index.js
 # or, once published on npm:
 claude mcp add ddr-ng -- npx -y ddr-ng-mcp
 ```
@@ -90,12 +92,11 @@ In `claude_desktop_config.json`:
 ## Publishing
 
 ```bash
-cd projects/ddr-ng-mcp
-npm run build && npm test
-npm publish
+# from the workspace root: check-version + build + tests + npm publish ./dist/ddr-ng-mcp
+npm run publish-mcp
 ```
 
-The package only includes `dist/server`, `data` and this README. The version is not edited by hand: `npm version` in the workspace root syncs it with the library's (`scripts/sync-version.mjs`), and the generator warns if they differ. In this repository, the `/release-mcp` Claude Code skill runs the whole process with its checks.
+The package only includes `server`, `data` and this README (not `generator`). The version is not edited by hand: `npm version` in the workspace root syncs it with the library's (`scripts/sync-version.mjs`), and the generator warns if they differ. In this repository, the `/release-mcp` Claude Code skill runs the whole process with its checks.
 
 ## Structure
 
@@ -112,6 +113,11 @@ projects/ddr-ng-mcp/
     server/knowledge.ts    -> loading and lookup of elements
     server/render.ts       -> Markdown output
     server/search.ts       -> text search
+  scripts/dist.mjs         -> cleans and prepares dist/ddr-ng-mcp (package.json and README)
   scripts/smoke-test.mjs   -> end-to-end test with the MCP client
-  data/ddr-ng.json         -> generated (not versioned)
+
+dist/ddr-ng-mcp/           -> generated (not versioned): the package published to npm
+  server/                  -> compiled server (published)
+  generator/               -> compiled generator (not published)
+  data/ddr-ng.json         -> knowledge base (published)
 ```

@@ -8,8 +8,11 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import type { I18nText } from '../model.js';
 
-export const MCP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const ROOT = path.resolve(process.env['DDR_NG_ROOT'] ?? path.join(MCP_DIR, '../..'));
+/** Paquete compilado del MCP (dist/ddr-ng-mcp): este fichero se ejecuta desde dist/ddr-ng-mcp/generator. */
+export const OUT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const ROOT = path.resolve(process.env['DDR_NG_ROOT'] ?? path.join(OUT_DIR, '../..'));
+/** Fuentes del MCP (projects/ddr-ng-mcp). */
+export const MCP_DIR = path.join(ROOT, 'projects/ddr-ng-mcp');
 export const LIB_DIR = path.join(ROOT, 'projects/ddr-ng-lib');
 export const APP_DIR = path.join(ROOT, 'src/app');
 export const PUBLIC_DATA_DIR = path.join(ROOT, 'public/data');

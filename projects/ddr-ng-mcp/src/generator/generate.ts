@@ -13,7 +13,7 @@
  *  - data/ddr-ng.json          -> base de conocimiento del MCP
  *  - public/data/api.json      -> inputs y outputs por selector para la app de documentación (ver api.ts)
  *
- * Uso: node dist/generator/generate.js [--api-only]  (opcional: DDR_NG_ROOT=<raíz del workspace>)
+ * Uso: node dist/ddr-ng-mcp/generator/generate.js [--api-only]  (desde la raíz)  (opcional: DDR_NG_ROOT=<raíz del workspace>)
  *   --api-only  genera sólo public/data/api.json
  */
 import fs from 'node:fs';
@@ -36,6 +36,7 @@ import {
   APP_DIR,
   LIB_DIR,
   MCP_DIR,
+  OUT_DIR,
   PUBLIC_DATA_DIR,
   asString,
   dedent,
@@ -55,7 +56,7 @@ import {
   warnings,
 } from './common.js';
 
-const OUT_FILE = path.join(MCP_DIR, 'data/ddr-ng.json');
+const OUT_FILE = path.join(OUT_DIR, 'data/ddr-ng.json');
 const APP_API_FILE = path.join(PUBLIC_DATA_DIR, 'api.json');
 const SITE_URL = 'https://www.ddr-ng.com';
 

@@ -24,24 +24,23 @@ If a step fails, stop, explain the error with its output and propose the fix (or
 
 ## 2. Clean build
 
-`tsc` does not delete outputs of removed sources, and `dist/server` is published as is, so build from scratch:
+The package is built in the root `dist/ddr-ng-mcp` (like the library in `dist/ddr-ng`). `npm run build-mcp` already builds from scratch: it deletes `dist/ddr-ng-mcp` first, because `tsc` does not delete outputs of removed sources.
 
 ```bash
-cd projects/ddr-ng-mcp
-rm -rf dist data
-npm install        # only if node_modules is missing or package-lock changed
-npm run build      # tsc + data/ddr-ng.json
+npm install                                  # only if root node_modules is missing or out of date
+npm --prefix projects/ddr-ng-mcp install     # only if projects/ddr-ng-mcp/node_modules is missing
+npm run build-mcp                            # dist/ddr-ng-mcp: server, generator, package.json, README and data/ddr-ng.json
 ```
 
 Review every `[aviso]` printed by the generator. The goal is zero warnings: each one is fixed in the generator or the workspace (launch `ddr-mcp` if it is the generator), or justified to the user before publishing.
 
 ## 3. Validate the data
 
-With a short `node` script in the scratchpad, check `data/ddr-ng.json`:
+With a short `node` script in the scratchpad, check `dist/ddr-ng-mcp/data/ddr-ng.json`:
 
 - `library.version`, `versions[0]` and `changelog[0].version` equal V. If the changelog for V is missing or empty, stop: it is prepared with `ddr-changelog` (or `/release`).
 - Every `exports` entry of `projects/ddr-ng-lib/package.json` is in `entryPoints`.
-- Every route of type `component`, `directive`, `pipe` or `service` in `src/app/app.routes.ts` has its element, with `description` in `en` and `es`.
+- Every route of type `component`, `directive`, `pipe` or `service` in `src/app/app.routes.ts` has its element, with `description` in `en` and `es`. Match each route object on its own (routes of type `page`, such as `get-started`, have no element).
 - No description or title is an untranslated i18n key (`/^[a-z0-9]+(\.[a-z0-9]+)+$/`).
 
 Also run `npm run check-docs` and show the differences between docs and code: they do not block, but the user decides whether to fix them first with `ddr-docs`.
@@ -49,14 +48,14 @@ Also run `npm run check-docs` and show the differences between docs and code: th
 ## 4. Server tests
 
 ```bash
-npm test                       # scripts/smoke-test.mjs: starts the server over stdio and calls every tool, resource and prompt
+npm run test-mcp               # scripts/smoke-test.mjs: starts the server over stdio and calls every tool, resource and prompt
 ```
 
-Also check that `dist/server/index.js` starts with the `#!/usr/bin/env node` shebang (needed for `npx ddr-ng-mcp`).
+Also check that `dist/ddr-ng-mcp/server/index.js` starts with the `#!/usr/bin/env node` shebang (needed for `npx ddr-ng-mcp`).
 
 ## 5. Package contents
 
-`npm pack --dry-run` from `projects/ddr-ng-mcp`. Check that the package contains only `package.json`, `README.md`, `dist/server/**` and `data/ddr-ng.json`: no `src/`, `dist/generator/`, `scripts/`, `node_modules/` or files from the scratchpad. Note the package size and the file count.
+`npm pack --dry-run ./dist/ddr-ng-mcp` from the root. Check that the package contains only `package.json`, `README.md`, `server/**` and `data/ddr-ng.json`: no `generator/`, `model.js`, `src/`, `scripts/`, `node_modules/` or files from the scratchpad. Note the package size and the file count.
 
 Then show a short summary:
 
@@ -69,9 +68,9 @@ Then show a short summary:
 
 Ask with AskUserQuestion:
 
-1. **Publish to npm**: `npm publish` from `projects/ddr-ng-mcp`. If npm asks for an OTP code or a login, do not ask for it in the chat: tell the user to run it themselves with `! cd projects/ddr-ng-mcp && npm publish`. Afterwards confirm with `npm view ddr-ng-mcp@V version`.
+1. **Publish to npm**: `npm publish ./dist/ddr-ng-mcp` from the root (always with the `./` path: without it npm takes the name as a registry package). If npm asks for an OTP code or a login, do not ask for it in the chat: tell the user to run it themselves with `! npm publish ./dist/ddr-ng-mcp` (or `! npm run publish-mcp`, which also reruns build and tests). Afterwards confirm with `npm view ddr-ng-mcp@V version`.
 2. **Nothing yet**: leave everything built and list what is left.
 
-`dist/` and `data/` are in `.gitignore`, so publishing leaves nothing to commit. If steps 2–3 changed the generator or the workspace, list those files and leave the commit to the user (or `/release`).
+The root `dist/` is in `.gitignore`, so publishing leaves nothing to commit. If steps 2–3 changed the generator or the workspace, list those files and leave the commit to the user (or `/release`).
 
 When done, remind the user how to use it: `claude mcp add ddr-ng -- npx -y ddr-ng-mcp`.

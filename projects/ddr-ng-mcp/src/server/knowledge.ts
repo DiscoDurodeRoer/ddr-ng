@@ -4,11 +4,11 @@ import { fileURLToPath } from 'node:url';
 import type { ApiDeclaration, DocElement, Guide, KnowledgeBase, Lang } from '../model.js';
 
 const DATA_FILE =
-  process.env['DDR_NG_MCP_DATA'] ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data/ddr-ng.json');
+  process.env['DDR_NG_MCP_DATA'] ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../data/ddr-ng.json');
 
 export function loadKnowledgeBase(): KnowledgeBase {
   if (!fs.existsSync(DATA_FILE)) {
-    throw new Error(`No se encuentra ${DATA_FILE}. Ejecuta "npm run build" en projects/ddr-ng-mcp para generarlo.`);
+    throw new Error(`No se encuentra ${DATA_FILE}. Ejecuta "npm run build-mcp" en la raíz del workspace para generarlo.`);
   }
   return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) as KnowledgeBase;
 }

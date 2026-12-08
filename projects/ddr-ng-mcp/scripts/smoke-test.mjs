@@ -4,7 +4,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 
-const serverPath = fileURLToPath(new URL('../dist/server/index.js', import.meta.url));
+const serverPath = fileURLToPath(new URL('../../../dist/ddr-ng-mcp/server/index.js', import.meta.url));
 const client = new Client({ name: 'ddr-ng-mcp-smoke-test', version: '1.0.0' });
 await client.connect(new StdioClientTransport({ command: process.execPath, args: [serverPath], stderr: 'ignore' }));
 

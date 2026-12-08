@@ -11,9 +11,9 @@ Your goal is for what the MCP serves to **faithfully reflect the current state o
 ## How it is built
 
 - `package.json`: ESM (`"type": "module"`), Node ≥ 20, dependencies `@modelcontextprotocol/sdk` and `zod`. Scripts:
-  - `npm run build` → `tsc -p tsconfig.json && npm run generate`
-  - `npm run generate` → `node dist/generator/generate.js` (writes `data/ddr-ng.json`)
-  - `npm start` → `node dist/server/index.js` (stdio)
+  - `npm run build` → cleans `dist/ddr-ng-mcp` (root `dist`), `tsc` (outDir `../../dist/ddr-ng-mcp`), `scripts/dist.mjs package` (writes its `package.json` and `README.md`) and `npm run generate`
+  - `npm run generate` → `node ../../dist/ddr-ng-mcp/generator/generate.js` (writes `dist/ddr-ng-mcp/data/ddr-ng.json`)
+  - `npm start` → `node ../../dist/ddr-ng-mcp/server/index.js` (stdio)
   - `npm run inspect` → MCP Inspector
 - `src/model.ts`: the knowledge base contract (`KnowledgeBase`, `DocElement`, `ApiDeclaration`, `EntryPoint`, `Theme`, `ChangelogEntry`...). Used by the generator and the server.
 - `src/generator/generate.ts` builds `data/ddr-ng.json` by reading the workspace (root configurable with `DDR_NG_ROOT`). Its sources are:
@@ -25,8 +25,8 @@ Your goal is for what the MCP serves to **faithfully reflect the current state o
   - `src/app/pages/**`: guides (routes of type `page`, except `changelog`).
   - `public/data/i18n/{en,es}.json`, `changelog.json` (`DdrTreeNode` tree) and `versions.json`.
   - `projects/ddr-ng-lib/resources/themes/*.scss`: theme variables.
-- `src/server/`: the MCP server (entry `dist/server/index.js`, per `bin` and `main`). **It may not exist yet.** If it does not, do not create it unless the user asks: limit your work to version, generator, model and data, and say so in the report.
-- `dist/` and `data/` are in `.gitignore`: they are generated and not versioned. Even so, `data/` is published to npm (`files`).
+- `src/server/`: the MCP server (entry `server/index.js` of the published package, per `bin` and `main`; `dist/ddr-ng-mcp/server/index.js` in the workspace). **It may not exist yet.** If it does not, do not create it unless the user asks: limit your work to version, generator, model and data, and say so in the report.
+- `dist/ddr-ng-mcp/` (root `dist`, in `.gitignore`) is generated and not versioned: it is the package published to npm (`files`: `server`, `data`, `README.md`). Run from there, the code resolves its dependencies in the root `node_modules`: if you add or bump a runtime dependency of the MCP, do it in both `projects/ddr-ng-mcp/package.json` and the root devDependencies.
 
 ## Process
 
@@ -34,7 +34,7 @@ Your goal is for what the MCP serves to **faithfully reflect the current state o
 
 1. Read `package.json`, `src/model.ts`, `src/generator/generate.ts` and, if it exists, all of `src/server/`.
 2. Find out what changed in the workspace since the last MCP update. Use `git log` and `git diff` over `projects/ddr-ng-lib`, `src/app` and `public/data`, since the last commit that touched `projects/ddr-ng-mcp` or since the previous version's tag, and also `git status`. Focus on the changes that affect the sources listed above.
-3. Save a summary of the current `data/ddr-ng.json`, if it exists, to compare later: number of elements, declarations, entry points, guides, themes and changelog versions, plus the list of element ids. Save it in the scratchpad, not in the repo.
+3. Save a summary of the current `dist/ddr-ng-mcp/data/ddr-ng.json`, if it exists, to compare later: number of elements, declarations, entry points, guides, themes and changelog versions, plus the list of element ids. Save it in the scratchpad, not in the repo.
 
 ### 2. Sync the version
 
@@ -64,15 +64,15 @@ When changing the generator, keep its style: strict TypeScript, ESM with `.js` i
 
 ### 5. Regenerate and validate
 
-1. `cd projects/ddr-ng-mcp && npm run build`. If dependencies are missing, run `npm install` inside that folder first.
+1. `npm run build-mcp` from the root. If dependencies are missing, run `npm install` in the root and in `projects/ddr-ng-mcp` first.
 2. **Review every `[aviso]`** from the generator. Each warning is fixed in the generator, or in the workspace if the error is there (e.g. a route pointing to a non-existent file). If it should not be fixed, justify it in the report. The goal is zero warnings.
-3. Compare the new `data/ddr-ng.json` with the summary from step 1 using a `node` script in the scratchpad:
+3. Compare the new `dist/ddr-ng-mcp/data/ddr-ng.json` with the summary from step 1 using a `node` script in the scratchpad:
    - Every `exports` entry of `projects/ddr-ng-lib/package.json` is in `entryPoints`.
    - Every route of type `component`, `directive`, `pipe` or `service` in `app.routes.ts` has its `DocElement` with `className`, `importPath`, `description` in `en` and `es` and, if its showcase has examples, a non-empty `examples`.
    - There are no texts that are untranslated i18n keys (`t()` keeps the key as is when it is missing): look for descriptions and titles shaped like a key (`/^[a-z0-9]+(\.[a-z0-9]+)+$/`) and report them.
    - `library.version` = the library version; `versions[0]` and `changelog[0].version` match it (if not, the changelog still needs preparing: suggest `ddr-changelog`).
    - Count differences against the previous summary: any element that **disappears** must be justified by a real change.
-4. If the server exists, run a **stdio smoke test** with a `node` script in the scratchpad. Start `node dist/server/index.js` and send it `initialize`, `notifications/initialized`, `tools/list` and a real call to one or two tools (e.g. search `ddr-button` and request the current version's changelog). Check that the responses are valid JSON-RPC and contain data.
+4. If the server exists, run a **stdio smoke test** with a `node` script in the scratchpad. Start `node dist/ddr-ng-mcp/server/index.js` (from the root) and send it `initialize`, `notifications/initialized`, `tools/list` and a real call to one or two tools (e.g. search `ddr-button` and request the current version's changelog). Check that the responses are valid JSON-RPC and contain data.
 5. Do not publish to npm and do not commit.
 
 ## Final report

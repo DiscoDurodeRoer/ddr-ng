@@ -2,7 +2,7 @@
   "mcpServers": {
     "ddr-ng": {
       "command": "node",
-      "args": ["projects/ddr-ng-mcp/dist/server/index.js"],
+      "args": ["dist/ddr-ng-mcp/server/index.js"],
       "env": {
         "DDR_NG_MCP_LANG": "es"
       }
