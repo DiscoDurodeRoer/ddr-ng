@@ -46,6 +46,20 @@
       }
     ]
   },
+  "ddr-accordion-multiple": {
+    "name": "DdrAccordionMultipleComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "allowMultiple",
+        "description": "accordion.multiple.input.allowmultiple",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      }
+    ],
+    "outputs": []
+  },
   "ddr-badge-pill": {
     "name": "DdrBadgePillComponent",
     "kind": "component",
@@ -214,6 +228,13 @@
       {
         "name": "transparent",
         "description": "button.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "round",
+        "description": "button.input.round",
         "required": false,
         "type": "boolean",
         "default": "false"
@@ -482,6 +503,14 @@
         "required": false,
         "type": "boolean",
         "default": "false"
+      },
+      {
+        "name": "size",
+        "description": "checkbox.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
       },
       {
         "name": "compareFn",
@@ -1346,6 +1375,183 @@
       }
     ]
   },
+  "ddr-grid-availability": {
+    "name": "DdrGridAvailabilityComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "availability",
+        "description": "grid.availability.input.availability",
+        "required": false,
+        "type": "DdrAvailability[]",
+        "model": true,
+        "default": "[]"
+      },
+      {
+        "name": "busy",
+        "description": "grid.availability.input.busy",
+        "required": false,
+        "type": "DdrBusyRange[]",
+        "default": "[]"
+      },
+      {
+        "name": "blocked",
+        "description": "grid.availability.input.blocked",
+        "required": false,
+        "type": "DdrBlockedRange[]",
+        "default": "[]"
+      },
+      {
+        "name": "minuteInterval",
+        "description": "grid.availability.input.minuteinterval",
+        "required": false,
+        "type": "number",
+        "default": "30"
+      },
+      {
+        "name": "readonly",
+        "description": "grid.availability.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "multiple",
+        "description": "grid.availability.input.multiple",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "selectedSlots",
+        "description": "grid.availability.input.selectedslots",
+        "required": false,
+        "type": "DdrSlot[]",
+        "model": true,
+        "default": "[]"
+      },
+      {
+        "name": "repeatWeekly",
+        "description": "grid.availability.input.repeatweekly",
+        "required": false,
+        "type": "boolean",
+        "model": true,
+        "default": "false"
+      },
+      {
+        "name": "showRepeatWeekly",
+        "description": "grid.availability.input.showrepeatweekly",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "hideNotAvailableHours",
+        "description": "grid.availability.input.hidenotavailablehours",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "showDays",
+        "description": "grid.availability.input.showdays",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "navigateWeeks",
+        "description": "grid.availability.input.navigateweeks",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "slotDuration",
+        "description": "grid.availability.input.slotduration",
+        "required": false,
+        "type": "number",
+        "default": "0"
+      },
+      {
+        "name": "locale",
+        "description": "grid.availability.input.locale",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "note",
+        "description": "grid.availability.input.note",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelWeek",
+        "description": "grid.availability.input.label.week",
+        "required": false,
+        "type": "string",
+        "default": "'grid.availability.week'"
+      },
+      {
+        "name": "labelPreviousWeek",
+        "description": "grid.availability.input.label.previous.week",
+        "required": false,
+        "type": "string",
+        "default": "'grid.availability.previous.week'"
+      },
+      {
+        "name": "labelNextWeek",
+        "description": "grid.availability.input.label.next.week",
+        "required": false,
+        "type": "string",
+        "default": "'grid.availability.next.week'"
+      },
+      {
+        "name": "labelNoData",
+        "description": "grid.availability.input.label.no.data",
+        "required": false,
+        "type": "string",
+        "default": "'grid.availability.no.data'"
+      },
+      {
+        "name": "labelRepeatWeekly",
+        "description": "grid.availability.input.label.repeat.weekly",
+        "required": false,
+        "type": "string",
+        "default": "'grid.availability.repeat.weekly'"
+      },
+      {
+        "name": "labelNoSlotsWeek",
+        "description": "grid.availability.input.label.no.slots.week",
+        "required": false,
+        "type": "string",
+        "default": "'grid.availability.no.slots.week'"
+      },
+      {
+        "name": "labelViewNextWeek",
+        "description": "grid.availability.input.label.view.next.week",
+        "required": false,
+        "type": "string",
+        "default": "'grid.availability.view.next.week'"
+      },
+      {
+        "name": "iconNoData",
+        "description": "grid.availability.input.icon.no.data",
+        "required": false,
+        "type": "string",
+        "default": "'bi bi-calendar-x'"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "selectSlot",
+        "description": "grid.availability.output.selectslot",
+        "type": "DdrSlot"
+      }
+    ]
+  },
   "ddr-input": {
     "name": "DdrInputComponent",
     "kind": "component",
@@ -1547,6 +1753,211 @@
       {
         "name": "focusLost",
         "description": "input.output.focuslost",
+        "type": "void"
+      }
+    ]
+  },
+  "ddr-input-email": {
+    "name": "DdrInputEmailComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "label",
+        "description": "input.email.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "placeholder",
+        "description": "input.email.input.placeholder",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "readonly",
+        "description": "input.email.input.readonly",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "required",
+        "description": "input.email.input.required",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "validate",
+        "description": "input.email.input.validate",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "inline",
+        "description": "input.email.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "border",
+        "description": "input.email.input.border",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "description": "input.email.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "tooltipOrientation",
+        "description": "input.email.input.tooltiporientation",
+        "required": false,
+        "type": "DdrOrientationTooltip",
+        "default": "'bottom'",
+        "values": "'top' | 'bottom' | 'left' | 'right'"
+      },
+      {
+        "name": "tooltipText",
+        "description": "input.email.input.tooltiptext",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBold",
+        "description": "input.email.input.labelbold",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "focus",
+        "description": "input.email.input.focus",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "transparent",
+        "description": "input.email.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "autocomplete",
+        "description": "input.email.input.autocomplete",
+        "required": false,
+        "type": "DdrAutocompleteType",
+        "default": "'email'",
+        "values": "'on' | 'off' | 'username' | 'current-password' | 'new-password' | 'name' | 'given-name' | 'family-name' | 'email' | 'tel' | 'street-address' | 'address-line1' | 'address-line2' | 'postal-code' | 'country' | 'country-name'"
+      },
+      {
+        "name": "pattern",
+        "description": "input.email.input.pattern",
+        "required": false,
+        "type": "readonly RegExp[]",
+        "default": "[]"
+      },
+      {
+        "name": "errors",
+        "description": "input.email.input.errors",
+        "required": false,
+        "type": "readonly WithOptionalFieldTree<ValidationError>[]",
+        "default": "[]"
+      },
+      {
+        "name": "minLength",
+        "description": "input.email.input.minlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "maxLength",
+        "description": "input.email.input.maxlength",
+        "required": false,
+        "type": "number",
+        "default": "undefined"
+      },
+      {
+        "name": "disabled",
+        "description": "input.email.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "name",
+        "description": "input.email.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "dirty",
+        "description": "input.email.input.dirty",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "hidden",
+        "description": "input.email.input.hidden",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "input.email.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "value",
+        "description": "input.email.input.value",
+        "required": false,
+        "type": "string",
+        "model": true,
+        "default": "''"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "hasErrors",
+        "description": "input.email.output.haserrors",
+        "type": "DdrInputError"
+      },
+      {
+        "name": "clickInput",
+        "description": "input.email.output.clickinput",
+        "type": "MouseEvent"
+      },
+      {
+        "name": "keyPressed",
+        "description": "input.email.output.keypressed",
+        "type": "string"
+      },
+      {
+        "name": "inputText",
+        "description": "input.email.output.inputtext",
+        "type": "string"
+      },
+      {
+        "name": "focusLost",
+        "description": "input.email.output.focuslost",
         "type": "void"
       }
     ]
@@ -2217,6 +2628,91 @@
       }
     ]
   },
+  "ddr-language-switch": {
+    "name": "DdrLanguageSwitchComponent",
+    "kind": "component",
+    "inputs": [
+      {
+        "name": "languages",
+        "description": "language.switch.input.languages",
+        "required": false,
+        "type": "DdrSelectItem<string>[]",
+        "default": "undefined"
+      },
+      {
+        "name": "displayMode",
+        "description": "language.switch.input.display.mode",
+        "required": false,
+        "type": "DdrLanguageDisplayMode",
+        "default": "'native'",
+        "values": "'native' | 'both' | 'label'"
+      },
+      {
+        "name": "filterThreshold",
+        "description": "language.switch.input.filter.threshold",
+        "required": false,
+        "type": "number",
+        "default": "8"
+      },
+      {
+        "name": "label",
+        "description": "language.switch.input.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "name",
+        "description": "language.switch.input.name",
+        "required": false,
+        "type": "string",
+        "default": "''"
+      },
+      {
+        "name": "inline",
+        "description": "language.switch.input.inline",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "language.switch.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "description": "language.switch.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
+        "name": "transparent",
+        "description": "language.switch.input.transparent",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "ariaLabel",
+        "description": "language.switch.input.aria.label",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "changeLanguage",
+        "description": "language.switch.output.change.language",
+        "type": "string"
+      }
+    ]
+  },
   "ddr-login": {
     "name": "DdrLoginComponent",
     "kind": "component",
@@ -2250,6 +2746,27 @@
         "default": "false"
       },
       {
+        "name": "showRegisterForm",
+        "description": "login.component.input.showregisterform",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showRecoverForm",
+        "description": "login.component.input.showrecoverform",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "showRememberMe",
+        "description": "login.component.input.showrememberme",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
         "name": "showLabelUser",
         "description": "login.component.input.showlabeluser",
         "required": false,
@@ -2259,6 +2776,13 @@
       {
         "name": "showLabelPassword",
         "description": "login.component.input.showlabelpassword",
+        "required": false,
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "usernameEmail",
+        "description": "login.component.input.usernameemail",
         "required": false,
         "type": "boolean",
         "default": "true"
@@ -2325,6 +2849,69 @@
         "required": false,
         "type": "string",
         "default": "undefined"
+      },
+      {
+        "name": "labelConfirmPassword",
+        "description": "login.component.input.labelconfirmpassword",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelPlaceholderConfirmPassword",
+        "description": "login.component.input.labelplaceholderconfirmpassword",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelPasswordMismatch",
+        "description": "login.component.input.labelpasswordmismatch",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelCreateAccount",
+        "description": "login.component.input.labelcreateaccount",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelRecoverUser",
+        "description": "login.component.input.labelrecoveruser",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelPlaceholderRecoverUser",
+        "description": "login.component.input.labelplaceholderrecoveruser",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelRecover",
+        "description": "login.component.input.labelrecover",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelRememberMe",
+        "description": "login.component.input.labelrememberme",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "labelBackToLogin",
+        "description": "login.component.input.labelbacktologin",
+        "required": false,
+        "type": "string",
+        "default": "undefined"
       }
     ],
     "outputs": [
@@ -2342,6 +2929,16 @@
         "name": "registerUser",
         "description": "login.component.output.registeruser",
         "type": "void"
+      },
+      {
+        "name": "createAccount",
+        "description": "login.component.output.createaccount",
+        "type": "DdrRegister"
+      },
+      {
+        "name": "recoverAccount",
+        "description": "login.component.output.recoveraccount",
+        "type": "string"
       }
     ]
   },
@@ -2702,6 +3299,21 @@
         "default": "false"
       },
       {
+        "name": "disabled",
+        "description": "radio.input.disabled",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "size",
+        "description": "radio.input.size",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'medium'",
+        "values": "'large' | 'medium' | 'small'"
+      },
+      {
         "name": "compareFn",
         "description": "radio.input.comparefn",
         "required": false,
@@ -2852,6 +3464,12 @@
         "name": "icon",
         "required": false,
         "type": "string",
+        "default": "undefined"
+      },
+      {
+        "name": "counter",
+        "required": false,
+        "type": "number",
         "default": "undefined"
       }
     ],
@@ -3041,7 +3659,15 @@
   "ddr-tabs": {
     "name": "DdrTabsComponent",
     "kind": "component",
-    "inputs": [],
+    "inputs": [
+      {
+        "name": "vertical",
+        "description": "tabs.input.vertical",
+        "required": false,
+        "type": "boolean",
+        "default": "false"
+      }
+    ],
     "outputs": [
       {
         "name": "changeTab",
@@ -3501,6 +4127,19 @@
         "required": false,
         "type": "string",
         "default": "''"
+      },
+      {
+        "name": "spinnerLabel",
+        "required": false,
+        "type": "string",
+        "default": "'spinner.loading'"
+      },
+      {
+        "name": "spinnerSize",
+        "required": false,
+        "type": "DdrSize",
+        "default": "'large'",
+        "values": "'large' | 'medium' | 'small'"
       }
     ],
     "outputs": []

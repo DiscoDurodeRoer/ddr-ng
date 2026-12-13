@@ -5,6 +5,7 @@ import { ButtonShowcase1Component } from './showcases/button-showcase-1/button-s
 import { ButtonShowcase10Component } from './showcases/button-showcase-10/button-showcase-10.component';
 import { ButtonShowcase11Component } from './showcases/button-showcase-11/button-showcase-11.component';
 import { ButtonShowcase12Component } from './showcases/button-showcase-12/button-showcase-12.component';
+import { ButtonShowcase13Component } from './showcases/button-showcase-13/button-showcase-13.component';
 import { ButtonShowcase2Component } from './showcases/button-showcase-2/button-showcase-2.component';
 import { ButtonShowcase3Component } from './showcases/button-showcase-3/button-showcase-3.component';
 import { ButtonShowcase4Component } from './showcases/button-showcase-4/button-showcase-4.component';
@@ -32,6 +33,7 @@ import { Documentation } from '../base-showcase/bean/documentation';
     ButtonShowcase10Component,
     ButtonShowcase11Component,
     ButtonShowcase12Component,
+    ButtonShowcase13Component,
     DdrTranslatePipe
   ]
 })
@@ -101,6 +103,9 @@ export class ButtonShowcaseComponent {
       {
         source: 'button-showcase/showcases/button-showcase-12/button-showcase-12.component',
       },
+      {
+        source: 'button-showcase/showcases/button-showcase-13/button-showcase-13.component',
+      },
     ],
     api: {
       inputs: [
@@ -157,6 +162,12 @@ export class ButtonShowcaseComponent {
         item: {
           class: 'btn-ddr--without-border',
           description: 'button.style.without.border'
+        }
+      },
+      {
+        item: {
+          class: 'btn-ddr--round',
+          description: 'button.style.round'
         }
       },
       {

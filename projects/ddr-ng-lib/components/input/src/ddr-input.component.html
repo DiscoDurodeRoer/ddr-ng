@@ -23,6 +23,8 @@
       [attr.id]="label() ? inputId() : (name() || null)"
       type="text"
       [attr.aria-label]="label() ? null : ariaLabel()"
+      [attr.aria-invalid]="validate() && dirtyInput() && !valid() ? 'true' : null"
+      [attr.aria-describedby]="validate() && dirtyInput() && !valid() ? errorId() : null"
       [attr.placeholder]="placeholder()"
       [attr.autocomplete]="autocomplete()"
       [attr.required]="required() || null"
@@ -62,6 +64,8 @@
     }
     @if (validate() && dirtyInput() && !valid()) {
       <div class="invalid-feedback"
+        [attr.id]="errorId()"
+        aria-live="polite"
         [class.w-auto]="inline()" 
         [class.d-inline-block]="inline()" 
         [class.mt-5]="inline()" 

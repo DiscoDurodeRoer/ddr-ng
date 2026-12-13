@@ -1,0 +1,28 @@
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <ddr-button
+        [text]="(firstOpen() ? 'accordion.multiple.button.close.first' : 'accordion.multiple.button.open.first') | ddrTranslate"
+        (action)="firstAccordion.openClose()" />
+    <ddr-button
+        [text]="(secondOpen() ? 'accordion.multiple.button.close.second' : 'accordion.multiple.button.open.second') | ddrTranslate"
+        (action)="secondAccordion.openClose()" />
+    <ddr-button
+        [text]="'accordion.multiple.button.close.all' | ddrTranslate"
+        (action)="firstAccordion.close(); secondAccordion.close()" />
+</div>
+
+<ddr-accordion-multiple>
+    <ddr-accordion #firstAccordion
+        [titleAccordion]="'accordion.multiple.title.1' | ddrTranslate"
+        (clickOpen)="firstOpen.set($event)">
+        <div content-accordion>
+            <p>{{'accordion.multiple.content.1' | ddrTranslate}}</p>
+        </div>
+    </ddr-accordion>
+    <ddr-accordion #secondAccordion
+        [titleAccordion]="'accordion.multiple.title.2' | ddrTranslate"
+        (clickOpen)="secondOpen.set($event)">
+        <div content-accordion>
+            <p>{{'accordion.multiple.content.2' | ddrTranslate}}</p>
+        </div>
+    </ddr-accordion>
+</ddr-accordion-multiple>

@@ -1,0 +1,152 @@
+<div class="ddr-grid-availability">
+
+  @if (showNavigation()) {
+    <div class="ddr-grid-availability__navigation d-flex justify-content-center align-items-center gap-2 mb-2 user-select-none">
+      <button
+        type="button"
+        class="ddr-grid-availability__navigation-button btn btn-link p-0"
+        [class.invisible]="!canGoPrevious()"
+        [disabled]="!canGoPrevious()"
+        [attr.aria-label]="labelPreviousWeek() | ddrTranslate"
+        (click)="previousWeek()">
+        <i class="bi bi-caret-left-fill" aria-hidden="true"></i>
+      </button>
+      <span class="ddr-grid-availability__week" aria-live="polite">
+        {{ labelWeek() | ddrTranslate }} {{ currentWeek().week }} - {{ currentWeek().year }}
+      </span>
+      <button
+        type="button"
+        class="ddr-grid-availability__navigation-button btn btn-link p-0"
+        [attr.aria-label]="labelNextWeek() | ddrTranslate"
+        (click)="nextWeek()">
+        <i class="bi bi-caret-right-fill" aria-hidden="true"></i>
+      </button>
+    </div>
+  }
+
+  @if (note()) {
+    <div class="ddr-grid-availability__note text-center mb-2">{{ note()! | ddrTranslate }}</div>
+  }
+
+  @if (emptyWeek()) {
+    <div class="ddr-grid-availability__empty-week">
+      <div class="table-responsive">
+        <table class="ddr-grid-availability__table table table-borderless m-auto w-auto">
+          <ng-container [ngTemplateOutlet]="daysHeader" />
+          <tbody>
+            <tr class="text-center">
+              <td></td>
+              @for (reason of dayReasons(); track $index) {
+                <td>
+                  <span class="ddr-grid-availability__day-reason"
+                    [class]="'ddr-grid-availability__day-reason--' + reason.type">
+                    @switch (reason.type) {
+                      @case ('past') {
+                        <i class="bi bi-clock-history" aria-hidden="true"></i>
+                        <span>{{ 'grid.availability.day.past' | ddrTranslate }}</span>
+                      }
+                      @case ('blocked') {
+                        <i class="bi bi-slash-circle" aria-hidden="true"></i>
+                        @for (text of reason.reasons; track text) {
+                          <span>{{ text | ddrTranslate }}</span>
+                        }
+                      }
+                      @default {
+                        <i class="bi bi-dash-circle" aria-hidden="true"></i>
+                        <span>{{ 'grid.availability.day.no-schedule' | ddrTranslate }}</span>
+                      }
+                    }
+                  </span>
+                </td>
+              }
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ddr-grid-availability__empty-week-message d-flex justify-content-center align-items-center flex-wrap gap-3 mt-3">
+        <span>{{ labelNoSlotsWeek() | ddrTranslate }}</span>
+        @if (navigateWeeks()) {
+          <ddr-button
+            class="ddr-grid-availability__empty-week-button"
+            icon="bi bi-arrow-right"
+            iconPosition="right"
+            [text]="labelViewNextWeek() | ddrTranslate"
+            (action)="nextWeek()" />
+        }
+      </div>
+    </div>
+  } @else if (noData()) {
+    <ddr-no-data
+      class="ddr-grid-availability__no-data"
+      size="medium"
+      [icon]="iconNoData()"
+      [text]="labelNoData() | ddrTranslate" />
+  } @else {
+    @if (readonly() && showRepeatWeekly()) {
+      <div class="ddr-grid-availability__repeat-weekly d-flex justify-content-center mb-2">
+        <ddr-checkbox
+          [options]="repeatWeeklyOptions()"
+          [value]="repeatWeeklyValue()"
+          (clickCheck)="onChangeRepeatWeekly($event)" />
+      </div>
+    }
+    <div class="table-responsive">
+      <table class="ddr-grid-availability__table table table-borderless m-auto w-auto">
+        <ng-container [ngTemplateOutlet]="daysHeader" />
+        <tbody>
+          @for (row of rows(); track row.hour) {
+            <tr class="text-center">
+              <th scope="row" class="ddr-grid-availability__hour">{{ row.hour }}</th>
+              @for (slot of row.slots; track slot.id; let index = $index) {
+                @let selectable = isSelectable(slot);
+                @let toggle = readonly() && multiple();
+                @let selected = toggle && isSelected(slot);
+                <td>
+                  <button
+                    type="button"
+                    class="ddr-grid-availability__slot"
+                    [class.ddr-grid-availability__slot--selectable]="selectable"
+                    [class.ddr-grid-availability__slot--selected]="selected"
+                    [class]="'ddr-grid-availability__slot--' + slot.status"
+                    [attr.aria-disabled]="selectable ? null : 'true'"
+                    [attr.aria-pressed]="toggle && (selectable || selected) ? selected : null"
+                    [attr.aria-label]="slotText(slot, index)"
+                    ddrTooltip
+                    [tooltipText]="slotText(slot, index)"
+                    (click)="onClickSlot(slot)">
+                    <ddr-badge-pill
+                      size="small"
+                      [type]="badgeType(slot)"
+                      [canClick]="false"
+                      customClass="ddr-grid-availability__badge" />
+                    @if (selected) {
+                      <i class="ddr-grid-availability__selected-icon bi bi-check-lg" aria-hidden="true"></i>
+                    }
+                  </button>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<ng-template #daysHeader>
+  <thead class="sticky-top">
+    <tr class="text-center">
+      <th scope="col"></th>
+      @for (day of dayNames(); track $index; let index = $index) {
+        <th scope="col" class="ddr-grid-availability__day"
+          [class.ddr-grid-availability__day--past]="emptyWeek() && dayReasons()[index].type === 'past'">
+          <div>{{ day }}</div>
+          @if (showDays()) {
+            <div>{{ days()[index].getDate() }}</div>
+            <div>{{ monthNames()[index] }}</div>
+          }
+        </th>
+      }
+    </tr>
+  </thead>
+</ng-template>

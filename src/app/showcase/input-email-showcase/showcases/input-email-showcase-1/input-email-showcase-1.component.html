@@ -1,0 +1,9 @@
+<ddr-input-email
+    [label]="'input.email.label' | ddrTranslate"
+    [placeholder]="'input.email.placeholder' | ddrTranslate"
+    name="input-email-1"
+    [(value)]="value" />
+
+<div class="mt-2">
+    <span>{{'input.email.value' | ddrTranslate}}: {{value()}}</span>
+</div>

@@ -10,6 +10,8 @@ import { RadioShowcase6Component } from './showcases/radio-showcase-6/radio-show
 import { RadioShowcase10Component } from './showcases/radio-showcase-10/radio-showcase-10.component';
 import { RadioShowcase11Component } from './showcases/radio-showcase-11/radio-showcase-11.component';
 import { RadioShowcase12Component } from './showcases/radio-showcase-12/radio-showcase-12.component';
+import { RadioShowcase13Component } from './showcases/radio-showcase-13/radio-showcase-13.component';
+import { RadioShowcase14Component } from './showcases/radio-showcase-14/radio-showcase-14.component';
 import { RadioShowcase7Component } from './showcases/radio-showcase-7/radio-showcase-7.component';
 import { RadioShowcase8Component } from './showcases/radio-showcase-8/radio-showcase-8.component';
 import { RadioShowcase9Component } from './showcases/radio-showcase-9/radio-showcase-9.component';
@@ -32,6 +34,8 @@ import { CLASSES, Documentation } from '../base-showcase/bean/documentation';
     RadioShowcase10Component,
     RadioShowcase11Component,
     RadioShowcase12Component,
+    RadioShowcase13Component,
+    RadioShowcase14Component,
     DdrTranslatePipe
   ]
 })
@@ -125,6 +129,18 @@ export class RadioShowcaseComponent {
           CLASSES['ProgrammingLanguage']
         ]
       },
+      {
+        source: 'radio-showcase/showcases/radio-showcase-13/radio-showcase-13.component',
+        classes: [
+          CLASSES['DdrSelectItem']
+        ]
+      },
+      {
+        source: 'radio-showcase/showcases/radio-showcase-14/radio-showcase-14.component',
+        classes: [
+          CLASSES['DdrSelectItem']
+        ]
+      },
     ],
     api: {},
     styles: [
@@ -186,6 +202,30 @@ export class RadioShowcaseComponent {
         item: {
           class: 'ddr-radio__container--label',
           description: 'radio.style.container.label'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-radio--small',
+          description: 'radio.style.small'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-radio--large',
+          description: 'radio.style.large'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-radio__container--disabled',
+          description: 'radio.style.container.disabled'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-radio__container--input--disabled',
+          description: 'radio.style.container.input.disabled'
         }
       }
     ]

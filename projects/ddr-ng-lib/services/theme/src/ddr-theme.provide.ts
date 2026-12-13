@@ -12,7 +12,7 @@ export function provideDdrTheme(config?: DdrThemeConfig): EnvironmentProviders {
     return makeEnvironmentProviders([
         provideAppInitializer(() => {
             const service: DdrThemeService = inject(DdrThemeService);
-            service.setTheme(config?.name || 'ddr-blue');
+            service.setTheme(config?.name || 'ddr-light');
         }),
     ]);
 }

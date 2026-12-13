@@ -1,0 +1,1078 @@
+/* Importaciones */
+
+@use '../fonts.scss';
+@use '../styles.scss';
+
+/* Variables */
+
+// Tema claro inspirado en discoduroderoer.es: papel blanco, tinta casi negra y una escala de grises.
+// Reparto: el primario es la tinta (botones, badges, chips y todo lo activo o elegido, con texto blanco);
+// los grises son superficies neutras y el hover. Los colores de estado son la única nota de color.
+$background: #FFF;
+$ink: #1a1a1a; // 17.4:1 sobre blanco
+$ink-hover: #333;
+$primary: $ink; // 17.4:1 con el texto blanco encima
+$neutral: #E5E5E5; // superficie gris: pasos cerrados, burbuja del robot
+$secondary: #6c757d;
+$selected: #f0f0f0;
+$text-color-primary: $ink;
+$text-color-muted: #5c5c5c; // 6.7:1 sobre blanco
+$text-color-secondary: #FFF;
+$text-color-on-primary: #FFF;
+$text-color-on-ink: #FFF;
+$surface: #f8f9fa;
+$disabled: #f2f2f2;
+$disabled-color: #a3a3a3;
+$border-color: #eaeaea; // separadores
+$border-strong: #d4d4d4; // bordes de paneles flotantes
+$control-border: #8a8a8a; // 3.4:1 sobre blanco: borde mínimo legible de un control
+$hover: rgba(0, 0, 0, 0.05);
+$shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.04);
+$shadow-float: 0 4px 8px rgba(0, 0, 0, 0.06), 0 12px 28px rgba(0, 0, 0, 0.1);
+
+/* Skeleton */
+
+$skeleton-background: $ink;
+
+/* Tooltip */
+
+$tooltip-color: #FFF;
+$tooltip-background: $ink;
+
+/* Panels */
+
+$panel-background: #FFF;
+$panel-color: $ink;
+
+/* Inputs */
+
+$input-background: #FFF;
+$input-color: $ink;
+$input-border-color: $control-border;
+
+/* Buttons */
+
+$button-background: $primary;
+$button-background-hover: $ink-hover;
+$button-background-active: #000;
+$button-color: #FFF;
+$button-border-color: $primary;
+
+/* Conversation */
+
+$conversation-background-human: $selected;
+$conversation-color-human: $ink;
+$conversation-background-robot: $neutral;
+$conversation-color-robot: $ink;
+
+/* Estados */
+
+// Oscurecidos para que el texto blanco encima pase 4.5:1; el aviso lleva texto tinta
+$color-info: #0a7ea4; // 4.6:1 con blanco
+$color-success: #198754; // 4.5:1 con blanco
+$color-danger: #c82333; // 5.6:1 con blanco
+$color-warning: #f0ad4e; // 8.9:1 con tinta
+
+/* Fin variables */
+
+.ddr-light {
+
+  color-scheme: light;
+  background-color: $background;
+  color: $text-color-primary;
+  // Controles nativos, cursor y scrollbars en la misma escala de grises
+  accent-color: $ink;
+  caret-color: $ink;
+  scrollbar-color: #c4c4c4 transparent;
+
+  * {
+    font-family: 'Cairo';
+  }
+
+  ::selection {
+    background-color: $ink;
+    color: $text-color-on-ink;
+  }
+
+  .ddr-background {
+    background-color: $background;
+    color: $text-color-primary;
+  }
+
+  .ddr-background-hover {
+    &:hover {
+      background-color: $hover;
+    }
+  }
+
+  .border-bottom-ddr {
+    border-bottom: 1px solid $border-color;
+  }
+
+  .active-link {
+    border-left-color: $text-color-primary;
+    color: $text-color-primary;
+  }
+
+  .color-info {
+    color: $color-info;
+  }
+
+  .color-danger {
+    color: $color-danger;
+  }
+
+  .color-warning {
+    color: $color-warning;
+  }
+
+  .color-success {
+    color: $color-success;
+  }
+
+  .skeleton {
+
+    background-color: $skeleton-background;
+    opacity: 0.2;
+    background-image: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.33) 50%,
+        transparent 100%);
+  }
+
+  // Tablas de Bootstrap (.table): sus celdas se pintan con las variables --bs-table-*,
+  // que por defecto toman el fondo y el texto del modo claro de Bootstrap
+  .table {
+    --bs-table-color: #{$text-color-primary};
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #{$border-color};
+    --bs-table-striped-color: #{$text-color-primary};
+    --bs-table-striped-bg: rgba(0, 0, 0, 0.025);
+    --bs-table-hover-color: #{$text-color-primary};
+    --bs-table-hover-bg: #{$selected};
+    --bs-table-active-color: #{$text-color-primary};
+    --bs-table-active-bg: rgba(0, 0, 0, 0.1);
+    color: $text-color-primary;
+  }
+
+  .ddr-tooltip {
+    background: $tooltip-background;
+    border: 1px solid $tooltip-background;
+    color: $tooltip-color;
+
+    &.ddr-tooltip--top::before {
+      border-top-color: $tooltip-background;
+    }
+
+    &.ddr-tooltip--bottom::before {
+      border-bottom-color: $tooltip-background;
+    }
+
+    &.ddr-tooltip--left::before {
+      border-left-color: $tooltip-background;
+    }
+
+    &.ddr-tooltip--right::before {
+      border-right-color: $tooltip-background;
+    }
+  }
+
+
+  .drag-and-drop-border {
+    border: 3px dashed $control-border;
+  }
+
+  /* Ddr app */
+  &.start-app {
+
+    /* Mejorar selectores */
+    .start-app__menu-mobile-detail {
+      .ddr-detail {
+        background: $background;
+        color: $text-color-primary;
+      }
+    }
+
+    .start-app__header-web,
+    .start-app__header-mobile {
+      background: $background;
+      color: $text-color-primary;
+      border-bottom: 1px solid $border-color;
+    }
+
+    .start-app__menu-web {
+      background: $background;
+      color: $text-color-primary;
+      border-right: 1px solid $border-color;
+    }
+
+    .start-app__container-web,
+    .start-app__container-mobile {
+      background-color: $surface;
+    }
+
+    .start-app__container-web__footer,
+    .start-app__container-mobile__footer {
+      background: $background;
+      color: $text-color-primary;
+      border-top: 1px solid $border-color;
+    }
+  }
+
+  /* Components */
+
+  ddr-menu-item {
+    .ddr-menu-item {
+
+      &__sub-menu-vertical,
+      &__sub-menu-horizontal {
+        background: $background;
+        color: $text-color-primary;
+        border: 1px solid $border-color;
+      }
+    }
+  }
+
+  // Tarjetas y acordeones: borde de separador y una sombra suave con desplazamiento,
+  // en vez del halo gris duro de la base
+  ddr-accordion {
+    .ddr-accordion {
+      background-color: $panel-background;
+
+      &--shadow {
+        border: 1px solid $border-color;
+        box-shadow: $shadow-rest;
+      }
+    }
+  }
+
+  ddr-tabs {
+    .ddr-tabs {
+      // Inactivas en gris legible; la actual en tinta con un subrayado de 2px pintado
+      // con sombra interior, para que no mueva el contenido al cambiar de pestaña
+      &__title {
+        color: $text-color-muted;
+
+        &:hover {
+          color: $text-color-primary;
+        }
+
+        &--selected {
+          color: $text-color-primary;
+          box-shadow: inset 0 -2px 0 $ink;
+        }
+      }
+      &__counter {
+        background-color: $primary;
+        color: $text-color-on-primary;
+      }
+
+      &--vertical {
+        .ddr-tabs__title--selected {
+          box-shadow: inset -2px 0 0 $ink;
+        }
+      }
+    }
+  }
+
+  ddr-grid-availability {
+    .ddr-grid-availability {
+      &__navigation-button {
+        color: $text-color-primary;
+      }
+
+      &__selected-icon {
+        color: $text-color-secondary;
+      }
+
+      &__slot {
+        &--selected .ddr-badge {
+          box-shadow: 0 0 0 2px $text-color-primary;
+        }
+
+        &--no-available .ddr-badge {
+          background: $disabled;
+          color: $text-color-muted;
+        }
+
+        // Bloqueado (vacaciones, enfermedad...): rayas sobre el gris, para no depender solo del color
+        &--blocked .ddr-badge {
+          background: repeating-linear-gradient(-45deg, $disabled 0 5px, rgba(0, 0, 0, 0.28) 5px 10px);
+          color: $text-color-muted;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $text-color-primary;
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
+
+  ddr-checkbox {
+    .ddr-checkbox {
+      &__container {
+        &--input {
+          &--active {
+            background-color: $ink;
+            border: 1px solid $ink;
+          }
+
+          &--desactive {
+            border: 1px solid $control-border;
+          }
+
+          &--icon {
+            color: $text-color-on-ink;
+            display: inline-block;
+          }
+        }
+      }
+    }
+  }
+
+  ddr-radio {
+    .ddr-radio {
+      &__container {
+        &--input {
+          &--active {
+            background-color: $ink;
+            border: 1px solid $ink;
+          }
+
+          &--desactive {
+            border: 1px solid $control-border;
+          }
+
+          &--icon {
+            color: $text-color-on-ink;
+          }
+        }
+      }
+    }
+  }
+
+  ddr-round-button {
+    .ddr-round-button {
+      &__container {
+        &--input {
+          border-color: $control-border;
+
+          &--active {
+            background-color: $text-color-on-ink;
+            border: 5px solid $ink;
+          }
+        }
+      }
+    }
+  }
+
+  ddr-input {
+    .ddr-input {
+      &__input-container {
+
+        &__label {
+          color: $input-color;
+
+          &--transparent {
+            color: $text-color-primary;
+          }
+
+        }
+
+        &__input {
+
+          background-color: $input-background;
+          color: $input-color;
+
+          &--transparent {
+            background: transparent;
+            color: $text-color-primary;
+
+            &:focus-visible {
+              outline: none;
+            }
+          }
+
+          &--border {
+            border: 1px solid $input-border-color;
+          }
+
+          &--border-transparent {
+            border: 1px solid $input-border-color;
+          }
+
+          &--disabled {
+            background: $disabled !important;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            opacity: 1;
+          }
+
+          &.is-valid {
+            border-color: $color-success;
+          }
+
+          &.is-invalid {
+            border-color: $color-danger;
+          }
+        }
+      }
+    }
+  }
+
+
+  ddr-input-group {
+    .ddr-input-group {
+      &__button {
+        &--is-valid {
+          button {
+            border-color: $color-success !important;
+          }
+        }
+
+        &--is-invalid {
+          button {
+            border-color: $color-danger !important;
+          }
+        }
+      }
+
+      ddr-button {
+        .btn-ddr {
+          background-color: $input-background;
+
+          &--disabled {
+            background-color: $disabled !important;
+          }
+
+          &--border {
+            border-color: $secondary;
+          }
+
+          i,
+          .btn-ddr--text {
+            color: $input-color;
+          }
+
+          &--transparent {
+            background: transparent;
+            border-color: $input-border-color;
+            color: $text-color-primary;
+
+            i {
+              color: $text-color-primary;
+            }
+          }
+
+
+        }
+      }
+    }
+
+  }
+
+  ddr-textarea {
+    .ddr-textarea {
+      &__textarea {
+        background-color: $input-background;
+        color: $input-color;
+
+        &.is-valid {
+          border-color: $color-success;
+        }
+
+        &.is-invalid {
+          border-color: $color-danger;
+        }
+      }
+    }
+  }
+
+  ddr-button {
+    .btn-ddr {
+      &--border {
+        border-color: $button-border-color;
+      }
+
+      &--mode-default {
+        border-color: $button-border-color;
+        background: $button-background;
+
+        .btn-ddr--text,
+        .btn-ddr--icon {
+          color: $button-color;
+        }
+
+        &:not(.btn-ddr--transparent):not(.btn-ddr--disabled):hover {
+          border-color: $button-background-hover;
+          background: $button-background-hover;
+        }
+
+        &:not(.btn-ddr--transparent):not(.btn-ddr--disabled):active {
+          border-color: $button-background-active;
+          background: $button-background-active;
+        }
+      }
+
+      &--mode-save {
+        color: $text-color-primary;
+        border-color: $color-success;
+        background: $color-success;
+      }
+
+      &--mode-danger {
+        color: $text-color-primary;
+        border-color: $color-danger;
+        background: $color-danger;
+      }
+
+      // Deshabilitado: más claro y con el texto apagado, para no confundirse con el gris del botón normal
+      &--disabled {
+        color: $disabled-color;
+        border-color: $disabled;
+        background: $disabled;
+
+        .btn-ddr--text,
+        .btn-ddr--icon {
+          color: $disabled-color;
+        }
+      }
+
+      &--transparent {
+
+        border-color: $text-color-primary;
+        background: transparent;
+
+        .btn-ddr--text,
+        .btn-ddr--icon {
+          color: $text-color-primary;
+        }
+
+        &:not(.btn-ddr--disabled):hover {
+          background: $hover;
+        }
+      }
+
+      &--text,
+      &--icon {
+        color: $text-color-secondary;
+      }
+    }
+  }
+
+
+  ddr-card {
+    .ddr-card {
+      background-color: $panel-background;
+
+      &--shadow {
+        border: 1px solid $border-color;
+        box-shadow: $shadow-rest;
+      }
+    }
+  }
+
+  ddr-toggle {
+    .ddr-toggle {
+      &__button {
+        &--on {
+          background: $color-success;
+        }
+
+        &--off {
+          background: $control-border;
+        }
+      }
+    }
+  }
+
+  ddr-datepicker {
+    .ddr-datepicker {
+      &__calendar {
+        background-color: $panel-background;
+        border: 1px solid $border-strong;
+        box-shadow: $shadow-float;
+        color: $panel-color;
+      }
+
+      &__footer {
+        border-top-color: $border-color;
+      }
+
+      &__nav:not(:disabled):hover,
+      &__title-button .btn-ddr:hover,
+      &__cell:not(.ddr-datepicker__cell--disabled) .btn-ddr:hover,
+      &__day:is(button):not(:disabled):hover {
+        background-color: $selected;
+      }
+
+      // ddr-button de la cabecera y de las vistas de meses y años: sin el fondo ni el color de ddr-button
+      &__title-button,
+      &__cell {
+        .btn-ddr,
+        .btn-ddr--disabled {
+          background: transparent;
+          color: inherit;
+        }
+
+        .btn-ddr--text {
+          color: inherit;
+        }
+      }
+
+      &__day {
+        &--today {
+          border-color: $text-color-primary;
+        }
+
+        &--selected,
+        &--selected:hover {
+          background-color: $ink !important;
+          color: $text-color-on-ink;
+        }
+      }
+
+      &__cell {
+        &--current .btn-ddr {
+          border-color: $text-color-primary;
+        }
+
+        &--selected .btn-ddr,
+        &--selected .btn-ddr:hover {
+          background-color: $ink !important;
+
+          .btn-ddr--text {
+            color: $text-color-on-ink;
+          }
+        }
+      }
+    }
+  }
+
+  ddr-badge-pill {
+
+    display: inline-block;
+
+    .ddr-badge {
+      &--info {
+        background: $primary;
+        color: $text-color-on-primary;
+      }
+
+      &--danger {
+        background: $color-danger;
+        color: $text-color-secondary;
+      }
+
+      &--warning {
+        background: $color-warning;
+        color: $ink;
+      }
+
+      &--success {
+        background: $color-success;
+        color: $text-color-secondary;
+      }
+
+    }
+  }
+
+  ddr-progress-bar {
+    .ddr-progress-bar {
+      .progress-bar {
+        background-color: $text-color-primary;
+      }
+    }
+  }
+
+  ddr-dropdown {
+
+    .ddr-dropdown {
+
+      &__panel-items {
+        background-color: $panel-background;
+        border: 1px solid $border-strong;
+        box-shadow: $shadow-float;
+
+        &--search {
+          &--input {
+            border: 0;
+            border-bottom: 1px solid $border-color;
+            background-color: $input-background;
+            color: $input-color;
+          }
+        }
+
+        &--no-results {
+          color: $input-color;
+        }
+
+        &__item {
+          &--active {
+            background-color: $selected;
+          }
+        }
+
+      }
+
+      ul {
+        border-color: $border-strong;
+
+        li {
+          color: $ink;
+
+          &:hover {
+            background: $selected;
+          }
+        }
+      }
+
+      ddr-button {
+        .btn-ddr {
+          background: $input-background;
+
+          i,
+          .btn-ddr--text {
+            color: $ink;
+          }
+
+          &--transparent {
+            background: transparent;
+            border-color: $input-border-color;
+            color: $text-color-primary;
+
+            i {
+              color: $text-color-primary;
+            }
+          }
+        }
+      }
+    }
+
+  }
+
+  ddr-table {
+    .ddr-table {
+
+      ddr-button-split {
+        ddr-button {
+          .btn-ddr--icon {
+            color: $button-color;
+          }
+        }
+      }
+
+      &__table {
+        &--border {
+          border-top: 1px solid $border-color;
+          border-bottom: 1px solid $border-color;
+        }
+
+        &--body-row {
+
+          &--hoveable:hover {
+            background: $selected;
+            cursor: pointer;
+          }
+        }
+      }
+
+
+    }
+  }
+
+  ddr-chip {
+
+    .ddr-chip {
+      &__container {
+        border: 1px solid $input-border-color;
+
+        &__input input {
+          background: $input-background;
+          color: $text-color-primary;
+        }
+      }
+    }
+
+
+    ddr-chip-value {
+      .ddr-chip-value {
+        background: $primary;
+        color: $text-color-on-primary;
+      }
+    }
+  }
+
+  ddr-select-icon {
+
+    .ddr-select-icon__icon {
+      border: 1px solid $input-border-color;
+    }
+
+  }
+
+  ddr-steps {
+    .ddr-steps {
+      &__horizontal {
+        &__info-step {
+
+          &__number-step {
+
+            &--open {
+              background-color: $ink;
+
+              span {
+                color: $text-color-on-ink;
+              }
+            }
+
+            &--closed {
+              background-color: $neutral;
+
+              span {
+                color: $text-color-muted;
+              }
+            }
+          }
+        }
+
+        &__line {
+          border-bottom: 1px solid $border-strong;
+        }
+      }
+
+      &__vertical {
+        &__info-step {
+
+          &__number-step {
+
+            &--open {
+              background-color: $ink;
+
+              span {
+                color: $text-color-on-ink;
+              }
+            }
+
+            &--closed {
+              background-color: $neutral;
+
+              span {
+                color: $text-color-muted;
+              }
+            }
+          }
+        }
+
+      }
+
+      &__template {
+        &--line {
+          border-left: 1px solid $border-strong;
+        }
+      }
+
+    }
+
+  }
+
+  ddr-detail {
+    .ddr-detail {
+      background: $background;
+      color: $text-color-primary;
+      box-shadow: $shadow-float;
+
+      ddr-accordion {
+        .ddr-accordion {
+          background: transparent;
+        }
+      }
+
+      ddr-dropdown {
+        .ddr-input {
+          &__input-container {
+            &--label {
+              color: $text-color-primary;
+            }
+          }
+        }
+      }
+
+    }
+  }
+
+  ddr-button-split {
+
+    .ddr-button-split {
+
+      color: $text-color-primary;
+
+      &__options {
+
+        background: $panel-background;
+        color: $panel-color;
+
+        ul {
+          border: 1px solid $border-strong;
+          box-shadow: $shadow-float;
+
+          li {
+            &:hover {
+              background: $selected;
+            }
+          }
+        }
+      }
+
+      &--transparent {
+        ddr-button {
+          .btn-ddr {
+            border: 1px solid $secondary;
+
+            &--text,
+            &--icon {
+              color: $text-color-primary;
+            }
+
+          }
+        }
+      }
+
+      &--transparent.ddr-button-split--without-border {
+        ddr-button {
+          button {
+            color: $text-color-primary;
+            border: 1px solid $secondary;
+          }
+
+          .btn-ddr {
+
+            &--text,
+            &--icon {
+              color: $text-color-primary;
+            }
+          }
+        }
+      }
+
+    }
+
+
+  }
+
+  ddr-login {
+    .ddr-login {
+
+      .card-body {
+        background-color: $panel-background;
+        border-color: $border-color;
+      }
+
+    }
+  }
+
+  ddr-toast {
+    .ddr-toast-container {
+      &__ddr-toast {
+        &--success {
+          background-color: $color-success;
+        }
+
+        &--info {
+          background-color: $color-info;
+        }
+
+        &--danger {
+          background-color: $color-danger;
+        }
+
+        &--warning {
+          background-color: $color-warning;
+
+          // La base pinta el texto con .text-light: sobre el ámbar no se lee
+          .text-light {
+            color: $ink !important;
+          }
+        }
+      }
+    }
+  }
+
+  ddr-modal {
+    .ddr-modal {
+      .card {
+        background-color: $panel-background;
+      }
+    }
+  }
+
+  ddr-button-multiple {
+    .ddr-button-multiple {
+      // Control segmentado: con los botones en tinta, las opciones van en blanco con borde
+      // y solo la elegida en tinta, para que se distinga cuál está seleccionada
+      button.btn-ddr:not(.btn-ddr--transparent):not(.btn-ddr--disabled) {
+        background-color: $background;
+        border-color: $border-strong;
+
+        .btn-ddr--text,
+        .btn-ddr--icon {
+          color: $ink;
+        }
+
+        &:hover {
+          background-color: $selected;
+          border-color: $border-strong;
+        }
+
+        &:active {
+          background-color: $neutral;
+        }
+      }
+
+      &__selected {
+        button.btn-ddr:not(.btn-ddr--transparent):not(.btn-ddr--disabled) {
+          background-color: $ink;
+          border-color: $ink;
+
+          .btn-ddr--text,
+          .btn-ddr--icon {
+            color: $text-color-on-ink;
+          }
+
+          &:hover,
+          &:active {
+            background-color: $ink-hover;
+            border-color: $ink-hover;
+          }
+        }
+      }
+    }
+  }
+
+  ddr-no-data {
+    &__icon {
+      color: $text-color-primary;
+    }
+
+    &__text {
+      color: $text-color-primary;
+    }
+  }
+
+  ddr-tree {
+    .ddr-tree {
+      background-color: $background;
+      color: $panel-color;
+
+      &.ddr-tree--transparent {
+        background-color: transparent;
+        color: $text-color-primary;
+      }
+
+    }
+
+  }
+
+}

@@ -46,10 +46,30 @@ export class SpinnerBlockComponent {
         {
           name: 'spinnerPathImg',
           description: 'spinner.block.spinnerpathimg'
+        },
+        {
+          name: 'spinnerLabel',
+          description: 'spinner.block.spinnerlabel'
+        },
+        {
+          name: 'spinnerSize',
+          description: 'spinner.block.spinnersize'
         }
       ]
     },
     styles: [
+      {
+        item: {
+          class: 'ddr-spinner-block',
+          description: 'spinner.block.style.host'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-spinner-block--relative',
+          description: 'spinner.block.style.host.relative'
+        }
+      },
       {
         item: {
           class: 'ddr-spinner',

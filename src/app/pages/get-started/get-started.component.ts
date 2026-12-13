@@ -41,7 +41,7 @@ export class GetStartedComponent implements AfterViewInit {
     inject(DdrTranslateService);
 
   public stylesEx1 = `
-              "node_modules/ddr-ng/resources/themes/ddr-blue.scss",
+              "node_modules/ddr-ng/resources/themes/ddr-light.scss",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/bootstrap-icons/font/bootstrap-icons.min.css",
               "src/styles.scss"`;
@@ -141,8 +141,8 @@ export class GetStartedComponent implements AfterViewInit {
         description: 'get.started.theme.provider.name',
         type: 'DdrTheme',
         required: true,
-        default: 'ddr-blue',
-        values: `'ddr-blue' | 'ddr-dark' | 'ddr-purple'`
+        default: 'ddr-light',
+        values: `'ddr-blue' | 'ddr-dark' | 'ddr-purple' | 'ddr-light'`
       }
     }
   ]
@@ -161,6 +161,14 @@ export class GetStartedComponent implements AfterViewInit {
         name: 'language',
         description: 'get.started.translate.provider.language',
         type: 'string',
+        required: false
+      }
+    },
+    {
+      item: {
+        name: 'availableLanguages',
+        description: 'get.started.translate.provider.available.languages',
+        type: 'DdrSelectItem<string>[]',
         required: false
       }
     }

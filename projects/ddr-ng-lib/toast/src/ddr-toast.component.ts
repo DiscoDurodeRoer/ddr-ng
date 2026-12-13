@@ -1,4 +1,3 @@
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ChangeDetectorRef, Component, inject, ViewEncapsulation } from '@angular/core';
 
 import { DdrToast } from './bean/ddr-toast';
@@ -10,20 +9,6 @@ import { DdrConstantsService } from 'ddr-ng/constants';
   templateUrl: './ddr-toast.component.html',
   styleUrl: './ddr-toast.component.scss',
   encapsulation: ViewEncapsulation.None,
-  animations: [
-    trigger('overlayAnimation', [
-      state('void', style({
-        transform: 'translateY(5%)',
-        opacity: 0
-      })),
-      state('visible', style({
-        transform: 'translateY(0)',
-        opacity: 1
-      })),
-      transition('void => visible', animate('225ms ease-out')),
-      transition('visible => void', animate('195ms ease-in')),
-    ])
-  ]
 })
 export class DdrToastComponent {
 
@@ -39,15 +24,9 @@ export class DdrToastComponent {
       return;
     }
     toast.rendered = false;
-    setTimeout(() => {
-      // Se busca la referencia al eliminar: los índices pueden haber cambiado durante la animación
-      const currentIndex: number = this.toasts.indexOf(toast);
-      if (currentIndex !== -1) {
-        this.toasts.splice(currentIndex, 1);
-      }
-      this.changeDetectorRef.detectChanges();
-    }, 195);
+    // Se quita del array al momento: animate.leave mantiene el elemento en el DOM hasta que acaba su animación de salida
+    this.toasts.splice(index, 1);
+    this.changeDetectorRef.detectChanges();
   }
-
 
 }

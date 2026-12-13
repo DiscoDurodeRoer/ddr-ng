@@ -6,32 +6,36 @@ import {
   OnInit,
   ViewEncapsulation,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { routes } from '../../app.routes';
 import { MenuComponent } from '../menu/menu.component';
 import { ItemSearch } from './bean/item-search';
 import { DataService } from '../../services/data.service';
-import { environment } from '../../../environments/environment';
-import { DdrTranslatePipe, DdrTranslateService } from 'ddr-ng/translate';
+import { DdrTranslatePipe } from 'ddr-ng/translate';
 import { DdrDropdownComponent } from 'ddr-ng/components/dropdown';
 import { DdrButtonComponent } from 'ddr-ng/components/button';
 import { DdrDetailComponent, DdrDetailService } from 'ddr-ng/components/detail';
 import { DdrBadgePillComponent } from 'ddr-ng/components/badge-pill';
 import { DdrButtonSplitComponent } from 'ddr-ng/components/button-split';
+import { DdrButtonMultipleComponent } from 'ddr-ng/components/button-multiple';
 import { DdrModalComponent, DdrModalService } from 'ddr-ng/modal';
 import { DdrInputComponent } from 'ddr-ng/components/input';
 import { DdrCardComponent } from 'ddr-ng/components/card';
 import { DdrNoDataComponent } from 'ddr-ng/components/no-data';
+import { DdrLanguageSwitchComponent } from 'ddr-ng/components/language-switch';
 import { DdrThemeService } from 'ddr-ng/services/theme';
 import { DdrAction, DdrSelectItem } from 'ddr-ng/models';
 import { DdrTheme } from 'ddr-ng/types';
 import { VERSION } from '../../version';
+import { HeaderTheme } from './header-theme';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   imports: [
+    RouterLink,
+    DdrButtonMultipleComponent,
     DdrDropdownComponent,
     DdrButtonComponent,
     DdrDetailComponent,
@@ -41,6 +45,7 @@ import { VERSION } from '../../version';
     DdrInputComponent,
     DdrCardComponent,
     DdrNoDataComponent,
+    DdrLanguageSwitchComponent,
     DdrTranslatePipe,
     MenuComponent,
   ],
@@ -56,11 +61,14 @@ export class HeaderComponent implements OnInit {
   private themeService: DdrThemeService = inject(DdrThemeService);
   private ddrDetailService: DdrDetailService = inject(DdrDetailService);
   private ddrModalService: DdrModalService = inject(DdrModalService);
-  private ddrTranslateService: DdrTranslateService = inject(DdrTranslateService);
   private dataService: DataService = inject(DataService);
   private changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
 
   public themes: DdrAction<DdrTheme>[] = [
+    {
+      label: 'Light',
+      item: 'ddr-light',
+    },
     {
       label: 'Blue',
       item: 'ddr-blue',
@@ -74,15 +82,16 @@ export class HeaderComponent implements OnInit {
       item: 'ddr-purple',
     },
   ];
-  public themeActual: DdrTheme = 'ddr-blue';
+  public themeActual: DdrTheme = 'ddr-light';
+
+  /** Selector de tema del menú lateral */
+  public readonly nav: HeaderTheme = new HeaderTheme();
 
   public version: string = VERSION;
   public versions: DdrSelectItem<string>[] = [];
   public components: DdrSelectItem<ItemSearch>[] = [];
   public search: string = '';
   public searchFocus: boolean = false;
-
-  public languages: DdrAction<string>[] = [];
 
   public buttons: DdrAction<string>[] = [
     {
@@ -137,7 +146,6 @@ export class HeaderComponent implements OnInit {
 
   async ngOnInit() {
     this.versions = (await this.dataService.getVersions()) as DdrSelectItem<string>[];
-    this.languages = (await this.dataService.getLanguages()) as DdrAction<string>[];
 
     this.changeDetectorRef.markForCheck();
   }
@@ -158,17 +166,6 @@ export class HeaderComponent implements OnInit {
   goToComponent(component: DdrSelectItem<ItemSearch>) {
     this.router.navigateByUrl(component.value.route!);
     this.ddrModalService.close(this.MODAL_SEARCH);
-  }
-
-  changeLanguage(language: DdrAction<string>) {
-    this.ddrTranslateService.getData(
-      `${environment.urlData}/i18n/`,
-      language.value!,
-    );
-    this.languages = this.languages.filter(
-      (lang) => lang.value != language.value,
-    );
-    this.languages.unshift(language);
   }
 
   openMenuMobile() {

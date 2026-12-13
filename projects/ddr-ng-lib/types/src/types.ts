@@ -18,6 +18,8 @@ export type DdrOrientation =
 
 export type DdrOrientationDropdown = 'top' | 'bottom';
 
+export type DdrLanguageDisplayMode = 'native' | 'both' | 'label';
+
 export type DdrDatepickerView = 'day' | 'month' | 'year';
 
 export type DdrDatepickerMonthPosition = 'first' | 'center' | 'last';
@@ -48,7 +50,7 @@ export type DdrSize = 'large' | 'medium' | 'small';
 
 export type DdrInputError = "valid" | "error" | null;
 
-export type DdrTheme = 'ddr-blue' | 'ddr-dark' | 'ddr-purple';
+export type DdrTheme = 'ddr-blue' | 'ddr-dark' | 'ddr-purple' | 'ddr-light';
 
 export type DdrStatusBadge = 'info' | 'warning' | 'danger' | 'success';
 
@@ -77,3 +79,5 @@ export type DdrPaginatorNavigationDisplay = 'icon' | 'text' | 'both';
 export type DdrPaginatorAlignment = 'center' | 'left' | 'right';
 
 export type DdrTableModeSort = null | 'ASC' | 'DESC';
+
+export type DdrSlotStatus = 'no-available' | 'free' | 'busy' | 'not-bookable' | 'blocked';

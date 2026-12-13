@@ -138,6 +138,14 @@ export const routes: Routes = [
         }
     },
     {
+        path: 'ddr-input-email',
+        loadComponent: () => import('./showcase/input-email-showcase/input-email-showcase.component').then(c => c.InputEmailShowcaseComponent),
+        data: {
+            title: 'Input email',
+            type: 'component'
+        }
+    },
+    {
         path: 'ddr-input-number',
         loadComponent: () => import('./showcase/input-number-showcase/input-number-showcase.component').then(c => c.InputNumberShowcaseComponent),
         data: {
@@ -290,6 +298,14 @@ export const routes: Routes = [
         }
     },
     {
+        path: 'ddr-accordion-multiple',
+        loadComponent: () => import('./showcase/accordion-multiple-showcase/accordion-multiple-showcase.component').then(c => c.AccordionMultipleShowcaseComponent),
+        data: {
+            title: 'Accordion multiple',
+            type: 'component'
+        }
+    },
+    {
         path: 'ddr-accordion',
         loadComponent: () => import('./showcase/accordion-showcase/accordion-showcase.component').then(c => c.AccordionShowcaseComponent),
         data: {
@@ -335,6 +351,22 @@ export const routes: Routes = [
         data: {
             title: 'Safe',
             type: 'pipe'
+        }
+    },
+    {
+        path: 'ddr-language-switch',
+        loadComponent: () => import('./showcase/language-switch-showcase/language-switch-showcase.component').then(c => c.LanguageSwitchShowcaseComponent),
+        data: {
+            title: 'Language switch',
+            type: 'component'
+        }
+    },
+    {
+        path: 'ddr-grid-availability',
+        loadComponent: () => import('./showcase/grid-availability-showcase/grid-availability-showcase.component').then(c => c.GridAvailabilityShowcaseComponent),
+        data: {
+            title: 'Grid availability',
+            type: 'component'
         }
     },
     {

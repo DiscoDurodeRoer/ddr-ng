@@ -1,11 +1,4 @@
 import {
-  animate,
-  state,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
-import {
   Component,
   ViewEncapsulation,
   inject,
@@ -30,26 +23,6 @@ import { DdrClickOutsideDirective } from 'ddr-ng/directives/click-outside';
   styleUrl: './ddr-button-split.component.scss',
   encapsulation: ViewEncapsulation.None,
   imports: [DdrButtonComponent, DdrTranslatePipe, DdrClickOutsideDirective],
-  animations: [
-    trigger('overlayAnimation', [
-      state(
-        'void',
-        style({
-          transform: 'translateY(5%)',
-          opacity: 0,
-        }),
-      ),
-      state(
-        'visible',
-        style({
-          transform: 'translate(0)',
-          opacity: 1,
-        }),
-      ),
-      transition('void => visible', animate('225ms ease-out')),
-      transition('visible => void', animate('195ms ease-in')),
-    ]),
-  ],
 })
 export class DdrButtonSplitComponent<T> {
   public readonly constants: DdrConstantsService = inject(DdrConstantsService);

@@ -8,7 +8,7 @@ You are the theme agent of the Angular library **ddr-ng**. Your job is to keep t
 
 ## How the themes are built
 
-- One file per theme: `ddr-blue.scss` (light, default), `ddr-dark.scss` (dark), `ddr-purple.scss` (light). The file name, the root class and the `DdrTheme` value are the same: `ddr-<name>`.
+- One file per theme: `ddr-light.scss` (light, default, white base inspired by discoduroderoer.es), `ddr-blue.scss` (light), `ddr-dark.scss` (dark), `ddr-purple.scss` (light). The file name, the root class and the `DdrTheme` value are the same: `ddr-<name>`.
 - They are not compiled with the library: `resources/` is copied as is as an asset and consumers add `node_modules/ddr-ng/resources/themes/ddr-<name>.scss` to `styles` in `angular.json`. `DdrThemeService.setTheme()` puts the `ddr-<name>` class on the `<body>` (removing the ones in `THEMES`).
 - Structure of each file, in this order:
   1. `/* Importaciones */` → `@use '../fonts.scss';` and `@use '../styles.scss';` (Cairo font and global utilities: `.ddr-overlay`, `.cursor-pointer`…).

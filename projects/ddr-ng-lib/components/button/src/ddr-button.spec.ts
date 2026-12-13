@@ -124,6 +124,16 @@ describe('DdrButtonComponent', () => {
             expect(button().classList.contains('btn-ddr--transparent'), 'Transparente').toBe(true);
         });
 
+        it('should apply the round class only when round is true', () => {
+            expect(button().classList.contains('btn-ddr--round'), 'No redondeado por defecto').toBe(false);
+
+            set({ round: true });
+            expect(button().classList.contains('btn-ddr--round'), 'Debe tener la clase btn-ddr--round').toBe(true);
+
+            set({ round: false });
+            expect(button().classList.contains('btn-ddr--round'), 'Debe quitarse la clase btn-ddr--round').toBe(false);
+        });
+
         it('should place the float button bottom-right by default and in the given position', () => {
             set({ floatButton: true, icon: 'bi bi-plus' });
 

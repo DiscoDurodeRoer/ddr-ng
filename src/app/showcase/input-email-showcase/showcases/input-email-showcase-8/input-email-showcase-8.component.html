@@ -1,0 +1,11 @@
+<form [formGroup]="inputEmailForm">
+    <ddr-input-email
+        [label]="'input.email.label' | ddrTranslate"
+        [placeholder]="'input.email.placeholder' | ddrTranslate"
+        formControlName="email"
+        name="input-email-8" />
+
+    <div class="col-12">
+        <span>{{'input.email.value' | ddrTranslate}}: {{inputEmailForm.value | json}}</span>
+    </div>
+</form>

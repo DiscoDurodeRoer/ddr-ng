@@ -7,6 +7,8 @@ import { CheckboxShowcase11Component } from './showcases/checkbox-showcase-11/ch
 import { CheckboxShowcase12Component } from './showcases/checkbox-showcase-12/checkbox-showcase-12.component';
 import { CheckboxShowcase13Component } from './showcases/checkbox-showcase-13/checkbox-showcase-13.component';
 import { CheckboxShowcase14Component } from './showcases/checkbox-showcase-14/checkbox-showcase-14.component';
+import { CheckboxShowcase15Component } from './showcases/checkbox-showcase-15/checkbox-showcase-15.component';
+import { CheckboxShowcase16Component } from './showcases/checkbox-showcase-16/checkbox-showcase-16.component';
 import { CheckboxShowcase2Component } from './showcases/checkbox-showcase-2/checkbox-showcase-2.component';
 import { CheckboxShowcase3Component } from './showcases/checkbox-showcase-3/checkbox-showcase-3.component';
 import { CheckboxShowcase4Component } from './showcases/checkbox-showcase-4/checkbox-showcase-4.component';
@@ -37,6 +39,8 @@ import { CLASSES, Documentation } from '../base-showcase/bean/documentation';
     CheckboxShowcase12Component,
     CheckboxShowcase13Component,
     CheckboxShowcase14Component,
+    CheckboxShowcase15Component,
+    CheckboxShowcase16Component,
     DdrTranslatePipe,
   ]
 })
@@ -147,6 +151,18 @@ export class CheckboxShowcaseComponent {
           CLASSES['DdrSelectItem'],
           CLASSES['ProgrammingLanguage']
         ]
+      },
+      {
+        source: 'checkbox-showcase/showcases/checkbox-showcase-15/checkbox-showcase-15.component',
+        classes: [
+          CLASSES['DdrSelectItem']
+        ]
+      },
+      {
+        source: 'checkbox-showcase/showcases/checkbox-showcase-16/checkbox-showcase-16.component',
+        classes: [
+          CLASSES['DdrSelectItem']
+        ]
       }
     ],
     api: {},
@@ -203,6 +219,24 @@ export class CheckboxShowcaseComponent {
         item: {
           class: 'ddr-checkbox__container--label',
           description: 'checkbox.style.container.label'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-checkbox--small',
+          description: 'checkbox.style.small'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-checkbox--large',
+          description: 'checkbox.style.large'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-checkbox__container--disabled',
+          description: 'checkbox.style.container.disabled'
         }
       }
     ]

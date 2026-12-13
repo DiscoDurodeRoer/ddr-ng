@@ -28,8 +28,20 @@ export class SpinnerShowcaseComponent {
       },
       {
         item: {
-          feature: "alt=\"spinner\"",
+          feature: "alt",
           description: 'spinner.accessibility.2'
+        }
+      },
+      {
+        item: {
+          feature: "visually-hidden",
+          description: 'spinner.accessibility.3'
+        }
+      },
+      {
+        item: {
+          feature: "prefers-reduced-motion",
+          description: 'spinner.accessibility.4'
         }
       },
     ],
@@ -61,6 +73,18 @@ export class SpinnerShowcaseComponent {
             name: 'changeSpinnerPath',
             description: 'spinner.method.changespinnerpath'
           }
+        },
+        {
+          item: {
+            name: 'changeSpinnerLabel',
+            description: 'spinner.method.changespinnerlabel'
+          }
+        },
+        {
+          item: {
+            name: 'changeSpinnerSize',
+            description: 'spinner.method.changespinnersize'
+          }
         }
       ]
     },
@@ -87,6 +111,18 @@ export class SpinnerShowcaseComponent {
         item: {
           class: 'ddr-spinner__spinner-default',
           description: 'spinner.style.spinner.default'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-spinner__spinner-default--medium',
+          description: 'spinner.style.spinner.default.medium'
+        }
+      },
+      {
+        item: {
+          class: 'ddr-spinner__spinner-default--small',
+          description: 'spinner.style.spinner.default.small'
         }
       }
     ]

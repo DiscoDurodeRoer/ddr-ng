@@ -26,3 +26,57 @@ body {
         background-color: #522888;
     }
 }
+
+// Como discoduroderoer.es: cabecera blanca, texto negro, botones gris claro y borde suave
+.ddr-light {
+    .header {
+        background-color: #FFF;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .doc-header {
+        color: #1a1a1a;
+
+        &__divider {
+            background: #eaeaea;
+        }
+
+        .doc-header__brand:focus-visible,
+        .btn-ddr:focus-visible {
+            outline-color: #1a1a1a;
+        }
+
+        // Todos los controles de la barra iguales: fondo blanco, borde gris claro e icono en tinta
+        // (botones sueltos, partes de los button-split y flechas de los desplegables)
+        .doc-header__tools {
+            .btn-ddr.btn-ddr--mode-default {
+                border-color: #d4d4d4;
+                background: #FFF;
+
+                .btn-ddr--text,
+                .btn-ddr--icon {
+                    color: #1a1a1a;
+                }
+
+                &:hover {
+                    background: #f0f0f0;
+                }
+
+                &:active {
+                    background: #E5E5E5;
+                }
+            }
+
+            ddr-input input {
+                border-color: #d4d4d4;
+                background: #FFF;
+                color: #1a1a1a;
+            }
+
+            // La versión es una etiqueta, no un botón: conserva el relleno gris pero con la misma forma
+            .ddr-badge {
+                border-radius: 4px;
+            }
+        }
+    }
+}

@@ -1,17 +1,26 @@
-<div class="ddr-tabs">
-  @for (tab of tabsItems(); track tab) {
-    <div
-      class="ddr-tabs__title cursor-pointer"
-      (click)="open(tab)"
-      [class.ddr-tabs__title--selected]="tab.open()">
-      @if (tab.icon()) {
-        <i [class]="tab.icon() + ' me-2'"></i>
-      }
-      <span>{{tab.titleTab()}}</span>
-    </div>
-  }
+<div class="ddr-tabs"
+  [class.ddr-tabs--vertical]="vertical()"
+  [class.d-flex]="vertical()">
+  <div class="ddr-tabs__titles"
+    [class.d-flex]="vertical()"
+    [class.flex-column]="vertical()">
+    @for (tab of tabsItems(); track tab) {
+      <div
+        class="ddr-tabs__title cursor-pointer"
+        (click)="open(tab)"
+        [class.ddr-tabs__title--selected]="tab.open()">
+        @if (tab.icon()) {
+          <i [class]="tab.icon() + ' me-2'"></i>
+        }
+        <span>{{tab.titleTab()}}</span>
+        @if (tab.counter() !== undefined && tab.counter() !== null) {
+          <span class="ddr-tabs__counter badge rounded-pill ms-2">{{tab.counter()}}</span>
+        }
+      </div>
+    }
+  </div>
   @if (contentTemplate()) {
-    <div class="ddr-tabs__content">
+    <div class="ddr-tabs__content" [class.flex-grow-1]="vertical()">
       <ng-container [ngTemplateOutlet]="contentTemplate()!" />
     </div>
   }

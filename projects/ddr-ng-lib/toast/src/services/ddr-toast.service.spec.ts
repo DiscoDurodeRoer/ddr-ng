@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { expect, describe, it, vi, beforeEach, afterEach } from 'vitest';
 import { DdrToastService } from './ddr-toast.service';
 
@@ -23,9 +22,8 @@ describe('DdrToastService', () => {
         element.querySelector('.ddr-toast-container__ddr-toast__title__message')?.textContent?.trim());
 
     /**
-     * Avanza los timers y deja terminar la animación de salida (noop) del toast. Cuando el toast se cierra por
-     * timeout su estado sigue siendo 'visible' al eliminarlo, así que la retirada del DOM depende de que termine
-     * la transición 'visible => void', que el motor de animaciones resuelve en una microtarea.
+     * Avanza los timers y vuelve a detectar cambios. En jsdom no se ejecutan animaciones CSS, así que
+     * animate.leave retira el toast del DOM en cuanto se quita de la lista.
      */
     const advance = async (ms: number) => {
         await vi.advanceTimersByTimeAsync(ms);
@@ -36,8 +34,7 @@ describe('DdrToastService', () => {
     beforeEach(async () => {
         vi.useFakeTimers();
         await TestBed.configureTestingModule({
-            imports: [ToastHostComponent],
-            providers: [provideNoopAnimations()]
+            imports: [ToastHostComponent]
         }).compileComponents();
 
         fixture = TestBed.createComponent(ToastHostComponent);
@@ -128,9 +125,6 @@ describe('DdrToastService', () => {
 
     it('should close the oldest toast when exceeding maxToasts', () => {
         ['Uno', 'Dos', 'Tres', 'Cuatro', 'Cinco'].forEach(title => service.addInfoMessage(title, 'Mensaje'));
-        expect(toastElements().length, 'El toast más antiguo se mantiene durante la animación de salida').toBe(5);
-
-        vi.advanceTimersByTime(195);
         expect(titles(), 'Debe eliminarse el toast más antiguo al superar el máximo').toEqual(['Dos', 'Tres', 'Cuatro', 'Cinco']);
     });
 

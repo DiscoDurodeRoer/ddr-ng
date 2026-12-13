@@ -206,12 +206,47 @@ export interface DdrFileHandle {
     url: SafeUrl
 }`
   },
+  'DdrAvailability': {
+    htmlCode: `
+export interface DdrAvailability {
+    dayweek: number;
+    startHour: string;
+    endHour: string;
+}`
+  },
+  'DdrBusyRange': {
+    htmlCode: `
+export interface DdrBusyRange {
+    startDate: Date | string;
+    endDate: Date | string;
+}`
+  },
+  'DdrBlockedRange': {
+    htmlCode: `
+export interface DdrBlockedRange extends DdrBusyRange {
+    reason?: string;
+}`
+  },
+  'DdrSlot': {
+    htmlCode: `
+export interface DdrSlot {
+    id: number;
+    dayweek: number;
+    date?: Date;
+    startHour: string;
+    endHour: string;
+    status: DdrSlotStatus;
+    reason?: string;
+    repeatWeekly?: boolean;
+}`
+  },
   'DdrSelectItem': {
     htmlCode: `
 export interface DdrSelectItem<T> {
     label: string;
     value: T;
     selected?: boolean;
+    disabled?: boolean;
 }`
   },
   'ProgrammingLanguage': {
@@ -240,6 +275,14 @@ export interface Person {
   'DdrAuth': {
     htmlCode: `
 export interface DdrAuth {
+  username: string;
+  password: string;
+  remember?: boolean;
+}`
+  },
+  'DdrRegister': {
+    htmlCode: `
+export interface DdrRegister {
   username: string;
   password: string;
 }`

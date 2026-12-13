@@ -1,0 +1,47 @@
+<form class="ddr-login-recover" (submit)="recover($event)">
+  <div class="row g-0">
+    <div class="col-12">
+      @if (usernameEmail()) {
+        <ddr-input-email
+          class="ddr-login-recover__user-input"
+          [label]="showLabels() ? labelRecoverUser() || ('login.email' | ddrTranslate) : ''"
+          [ariaLabel]="labelRecoverUser() || ('login.email' | ddrTranslate)"
+          [placeholder]="labelPlaceholderRecoverUser() || ('login.placeholder.email' | ddrTranslate)"
+          [border]="true"
+          [size]="constants.SIZE.MEDIUM"
+          autocomplete="username"
+          [formField]="formRecover.user" />
+      } @else {
+        <ddr-input
+          class="ddr-login-recover__user-input"
+          [label]="showLabels() ? labelRecoverUser() || ('login.recover.user' | ddrTranslate) : ''"
+          [ariaLabel]="labelRecoverUser() || ('login.recover.user' | ddrTranslate)"
+          [placeholder]="labelPlaceholderRecoverUser() || ('login.placeholder.recover.user' | ddrTranslate)"
+          [border]="true"
+          [size]="constants.SIZE.MEDIUM"
+          autocomplete="username"
+          [formField]="formRecover.user" />
+      }
+    </div>
+  </div>
+
+  <div class="row g-0 mt-3">
+    <div class="col-12">
+      <ddr-button
+        class="ddr-login-recover__submit-button"
+        [block]="true"
+        [type]="constants.TYPE_BUTTON.SUBMIT"
+        [text]="labelSubmit() || ('login.recover' | ddrTranslate)"
+        [size]="constants.SIZE.MEDIUM" />
+    </div>
+  </div>
+
+  <div class="row g-0">
+    <div class="col-12 text-start mt-3 user-select-none">
+      <button type="button" class="ddr-login-recover__back btn btn-link p-0 border-0 align-baseline text-secondary text-decoration-none"
+        (click)="back.emit()">
+        {{ labelBack() || ('login.back' | ddrTranslate) }}
+      </button>
+    </div>
+  </div>
+</form>

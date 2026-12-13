@@ -1,0 +1,15 @@
+<ddr-grid-availability
+    minuteInterval="60"
+    [availability]="availability()"
+    [busy]="busy()"
+    [blocked]="blocked()"
+    [readonly]="true"
+    [navigateWeeks]="true"
+    [showRepeatWeekly]="false"
+    [hideNotAvailableHours]="true"
+    (selectSlot)="slot.set($event)" />
+
+<div class="mt-2">
+    <div>blocked: {{blocked() | json}}</div>
+    <div>selectSlot: {{slot() | json}}</div>
+</div>

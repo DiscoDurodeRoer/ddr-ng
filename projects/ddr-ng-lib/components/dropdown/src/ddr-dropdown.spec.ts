@@ -1,7 +1,6 @@
 import { DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DdrDropdownComponent } from './ddr-dropdown.component';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { expect, describe, it, vi, beforeEach } from 'vitest';
@@ -29,7 +28,6 @@ describe('DdrDropdown', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        BrowserAnimationsModule,
         DdrButtonComponent,
         DdrInputGroupComponent,
         DdrCheckboxComponent,
@@ -119,6 +117,7 @@ describe('DdrDropdown', () => {
     await new Promise((r) => setTimeout(r, 150));
 
     expect(componentDropdownNumber.showItems()).toBe(true);
+    fixtureDropdownNumber.detectChanges();
 
     let panelItems = fixtureDropdownNumber.debugElement.query(
       By.css('.ddr-dropdown__panel-items'),
@@ -372,5 +371,133 @@ describe('DdrDropdown', () => {
       value: { value: 'Value1' },
       selected: false,
     });
+  });
+});
+
+describe('DdrDropdown keyboard and ARIA', () => {
+  let fixture: ComponentFixture<DdrDropdownComponent<number>>;
+  let component: DdrDropdownComponent<number>;
+
+  const trigger = (): HTMLInputElement =>
+    fixture.nativeElement.querySelector('ddr-input-group input');
+  const options = (): HTMLElement[] =>
+    Array.from(fixture.nativeElement.querySelectorAll('li[role="option"]'));
+  const press = (key: string, target: HTMLElement = trigger()) => {
+    target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DdrDropdownComponent],
+      providers: [provideHttpClient(withXhr())],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(DdrDropdownComponent<number>);
+    component = fixture.componentInstance;
+    fixture.componentRef.setInput('options', [
+      { label: 'One', value: 1 },
+      { label: 'Two', value: 2, disabled: true },
+      { label: 'Three', value: 3 },
+    ]);
+    fixture.componentRef.setInput('showFilter', false);
+    fixture.componentRef.setInput('ariaLabel', 'Numbers');
+    fixture.detectChanges();
+  });
+
+  it('should expose the trigger as a collapsed combobox', () => {
+    expect(trigger().getAttribute('role'), 'El input debe ser un combobox').toBe('combobox');
+    expect(trigger().getAttribute('aria-haspopup'), 'Debe indicar que abre un listbox').toBe('listbox');
+    expect(trigger().getAttribute('aria-expanded'), 'Debe estar cerrado').toBe('false');
+    expect(trigger().hasAttribute('aria-controls'), 'Cerrado no controla nada').toBe(false);
+  });
+
+  it('should open with ArrowDown and render a listbox with options', () => {
+    press('ArrowDown');
+
+    const listbox: HTMLElement = fixture.nativeElement.querySelector('ul[role="listbox"]');
+    expect(component.showItems(), 'Debe abrirse el panel').toBe(true);
+    expect(listbox, 'Debe pintarse el listbox').toBeTruthy();
+    expect(listbox.getAttribute('aria-label'), 'El listbox debe tener nombre').toBe('Numbers');
+    expect(trigger().getAttribute('aria-expanded'), 'Debe estar abierto').toBe('true');
+    expect(trigger().getAttribute('aria-controls'), 'Debe controlar el listbox').toBe(listbox.id);
+    expect(options().length, 'Debe haber tres opciones').toBe(3);
+    expect(options()[1].getAttribute('aria-disabled'), 'La opción deshabilitada debe indicarlo').toBe('true');
+    expect(trigger().getAttribute('aria-activedescendant'), 'La primera opción debe estar activa').toBe(options()[0].id);
+  });
+
+  it('should start on the selected option', () => {
+    fixture.componentRef.setInput('value', 3);
+    fixture.detectChanges();
+    press('Enter');
+
+    expect(component.activeIndex(), 'Debe activarse la opción seleccionada').toBe(2);
+    expect(options()[2].getAttribute('aria-selected'), 'Debe marcarse como seleccionada').toBe('true');
+  });
+
+  it('should move with the arrows, Home and End wrapping around', () => {
+    press('ArrowDown');
+    press('ArrowDown');
+    expect(component.activeIndex(), 'Flecha abajo avanza').toBe(1);
+    press('End');
+    expect(component.activeIndex(), 'End va a la última').toBe(2);
+    press('ArrowDown');
+    expect(component.activeIndex(), 'Desde la última vuelve a la primera').toBe(0);
+    press('ArrowUp');
+    expect(component.activeIndex(), 'Desde la primera va a la última').toBe(2);
+    press('Home');
+    expect(component.activeIndex(), 'Home va a la primera').toBe(0);
+    expect(options()[0].classList.contains('ddr-dropdown__panel-items__item--focused'), 'Debe verse el foco').toBe(true);
+  });
+
+  it('should select the active option with Enter and return the focus', () => {
+    vi.spyOn(component.selectItem, 'emit');
+    press('ArrowDown');
+    press('End');
+    press('Enter');
+
+    expect(component.value(), 'Debe seleccionarse la opción activa').toBe(3);
+    expect(component.selectItem.emit, 'Debe emitirse selectItem').toHaveBeenCalled();
+    expect(component.showItems(), 'Debe cerrarse el panel').toBe(false);
+    expect(document.activeElement, 'El foco debe volver al input').toBe(trigger());
+  });
+
+  it('should not select a disabled option', () => {
+    press('ArrowDown');
+    press('ArrowDown');
+    press(' ');
+
+    expect(component.value(), 'No debe seleccionarse la opción deshabilitada').toBeNull();
+    expect(component.showItems(), 'El panel sigue abierto').toBe(true);
+  });
+
+  it('should close with Escape', () => {
+    press('ArrowDown');
+    press('Escape');
+
+    expect(component.showItems(), 'Debe cerrarse el panel').toBe(false);
+    expect(trigger().getAttribute('aria-expanded'), 'Debe indicar que está cerrado').toBe('false');
+    expect(document.activeElement, 'El foco debe volver al input').toBe(trigger());
+  });
+
+  it('should not open when disabled', () => {
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+    press('ArrowDown');
+
+    expect(component.showItems(), 'Deshabilitado no debe abrirse').toBe(false);
+  });
+
+  it('should point the filter to the active option', () => {
+    fixture.componentRef.setInput('showFilter', true);
+    fixture.detectChanges();
+    press('ArrowDown');
+
+    const filter: HTMLInputElement = fixture.nativeElement.querySelector('.ddr-dropdown__panel-items--search--input');
+    expect(filter.getAttribute('aria-activedescendant'), 'El filtro debe apuntar a la opción activa').toBe(options()[0].id);
+    expect(trigger().hasAttribute('aria-activedescendant'), 'Con filtro, el input no lleva activedescendant').toBe(false);
+
+    press('ArrowDown', filter);
+    expect(filter.getAttribute('aria-activedescendant'), 'Las flechas funcionan desde el filtro').toBe(options()[1].id);
   });
 });

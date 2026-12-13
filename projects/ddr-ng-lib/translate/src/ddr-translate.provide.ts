@@ -11,7 +11,7 @@ export function provideDdrTranslate(config: DdrTranslateConfig): EnvironmentProv
         },
         provideAppInitializer(() => {
             const service: DdrTranslateService = inject(DdrTranslateService);
-            return service.getData(config.path, config.language);
+            return service.getData(config.path, service.initialLanguage(config.language));
         }),
     ]);
 }

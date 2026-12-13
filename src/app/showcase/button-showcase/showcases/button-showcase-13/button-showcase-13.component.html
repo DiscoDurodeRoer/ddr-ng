@@ -1,0 +1,17 @@
+<div class="d-flex flex-wrap gap-2">
+    <ddr-button
+        [round]="true"
+        [text]="'button.text' | ddrTranslate"
+        (action)="clickButton($event)" />
+    <ddr-button
+        [round]="true"
+        icon="bi bi-heart-fill"
+        [text]="'button.text' | ddrTranslate"
+        mode="save"
+        (action)="clickButton($event)" />
+    <ddr-button
+        [round]="true"
+        icon="bi bi-plus-lg"
+        [ariaLabel]="'button.text' | ddrTranslate"
+        (action)="clickButton($event)" />
+</div>

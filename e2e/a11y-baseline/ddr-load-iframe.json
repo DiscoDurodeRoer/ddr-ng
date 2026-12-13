@@ -1,0 +1,24 @@
+{
+  "ddr-blue": {
+    "button-name": 3,
+    "color-contrast": 6,
+    "scrollable-region-focusable": 1,
+    "frame-title": 1
+  },
+  "ddr-dark": {
+    "button-name": 3,
+    "color-contrast": 2,
+    "scrollable-region-focusable": 1,
+    "frame-title": 1
+  },
+  "ddr-purple": {
+    "button-name": 3,
+    "scrollable-region-focusable": 1,
+    "frame-title": 1
+  },
+  "ddr-light": {
+    "button-name": 3,
+    "scrollable-region-focusable": 1,
+    "frame-title": 1
+  }
+}

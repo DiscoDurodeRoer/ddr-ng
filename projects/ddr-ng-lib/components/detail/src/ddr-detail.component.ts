@@ -1,4 +1,3 @@
-import { trigger, transition, style, animate } from '@angular/animations';
 import {
   Component,
   ViewEncapsulation,
@@ -23,62 +22,6 @@ import { DdrOrientationDetail, DdrPositionDetail } from 'ddr-ng/types';
   styleUrl: './ddr-detail.component.scss',
   encapsulation: ViewEncapsulation.None,
   imports: [NgTemplateOutlet],
-  animations: [
-    trigger('slide-right-to-right', [
-      transition(':enter', [
-        style({ transform: 'translateX(100%)' }),
-        animate('600ms ease-in', style({ transform: 'translateX(0%)' })),
-      ]),
-      transition(':leave', [
-        animate('600ms ease-in', style({ transform: 'translateX(100%)' })),
-      ]),
-    ]),
-    trigger('slide-left-to-right', [
-      transition(':enter', [
-        style({ transform: 'translateX(-200%)' }),
-        animate('600ms ease-in', style({ transform: 'translateX(0%)' })),
-      ]),
-      transition(':leave', [
-        animate('600ms ease-in', style({ transform: 'translateX(-200%)' })),
-      ]),
-    ]),
-    trigger('slide-right-to-left', [
-      transition(':enter', [
-        style({ transform: 'translateX(200%)' }),
-        animate('600ms ease-in', style({ transform: 'translateX(0%)' })),
-      ]),
-      transition(':leave', [
-        animate('600ms ease-in', style({ transform: 'translateX(200%)' })),
-      ]),
-    ]),
-    trigger('slide-left-to-left', [
-      transition(':enter', [
-        style({ transform: 'translateX(-100%)' }),
-        animate('600ms ease-in', style({ transform: 'translateX(0%)' })),
-      ]),
-      transition(':leave', [
-        animate('600ms ease-in', style({ transform: 'translateX(-100%)' })),
-      ]),
-    ]),
-    trigger('slide-top', [
-      transition(':enter', [
-        style({ transform: 'translateY(100%)' }),
-        animate('600ms ease-in', style({ transform: 'translateY(0%)' })),
-      ]),
-      transition(':leave', [
-        animate('600ms ease-in', style({ transform: 'translateY(100%)' })),
-      ]),
-    ]),
-    trigger('slide-bottom', [
-      transition(':enter', [
-        style({ transform: 'translateY(-100%)' }),
-        animate('600ms ease-in', style({ transform: 'translateX(0%)' })),
-      ]),
-      transition(':leave', [
-        animate('600ms ease-in', style({ transform: 'translateY(-100%)' })),
-      ]),
-    ]),
-  ],
 })
 export class DdrDetailComponent implements OnInit, OnDestroy {
   

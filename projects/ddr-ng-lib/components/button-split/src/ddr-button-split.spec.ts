@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { expect, describe, it, vi, beforeEach, afterEach } from 'vitest';
 import { DdrAction } from 'ddr-ng/models';
@@ -39,7 +38,7 @@ describe('DdrButtonSplitComponent', () => {
   beforeEach(async () => {
     vi.useFakeTimers();
     await TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, DdrButtonSplitComponent],
+      imports: [DdrButtonSplitComponent],
       providers: [provideHttpClient(withXhr())],
     }).compileComponents();
 

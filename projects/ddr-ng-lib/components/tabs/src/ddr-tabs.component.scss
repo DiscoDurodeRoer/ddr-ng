@@ -7,7 +7,19 @@
         user-select: none;
     }
 
+    &__counter {
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
     &__content {
         padding: 10px;
+    }
+
+    &--vertical {
+        .ddr-tabs__title {
+            display: block;
+            text-align: start;
+        }
     }
 }

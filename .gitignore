@@ -6,6 +6,11 @@
 /out-tsc
 /bazel-out
 
+# Playwright (npm run test-a11y)
+/test-results
+/playwright-report
+/blob-report
+
 # Node
 /node_modules
 npm-debug.log

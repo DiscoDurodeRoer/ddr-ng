@@ -1,0 +1,7 @@
+<ddr-grid-availability
+    minuteInterval="60"
+    [(availability)]="availability" />
+
+<div class="mt-2">
+    <span>{{'grid.availability.value' | ddrTranslate}}: {{availability() | json}}</span>
+</div>

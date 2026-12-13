@@ -1,0 +1,25 @@
+<ddr-input-email
+    [label]="'input.email.label' | ddrTranslate"
+    [placeholder]="'input.email.placeholder' | ddrTranslate"
+    [required]="true"
+    [validate]="true"
+    name="input-email-2">
+
+    <ng-template #templateValid>
+        <span>{{'input.email.ok' | ddrTranslate}}</span>
+    </ng-template>
+
+    <ng-template #templateErrors let-errors="errors">
+        @for (error of errors(); track error.kind) {
+            @switch(error.kind){
+                @case('required'){
+                    <span>{{ 'input.email.required' | ddrTranslate }}</span>
+                }
+                @case('email'){
+                    <span>{{ 'input.email.error' | ddrTranslate }}</span>
+                }
+            }
+        }
+    </ng-template>
+
+</ddr-input-email>

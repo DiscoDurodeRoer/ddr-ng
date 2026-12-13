@@ -16,7 +16,12 @@ You are the accessibility agent of the Angular library **ddr-ng**. Your goal is 
 
 ### 1. Audit (always first)
 
-Read the whole component and its block in the three themes, and check:
+Start with the automatic checks on its documentation page (they need the library and the documentation built: `npx ng build ddr-ng-lib` and `npm run build-documentation`):
+
+- `npx playwright test e2e/a11y.spec.ts -g "ddr-<name>$"`: axe (WCAG 2.2 AA) on every tab of the page in the four themes, with real contrast. It only fails on violations that are not in `e2e/a11y-baseline/ddr-<name>.json`; read that file too, because it holds the known ones. axe cannot see keyboard problems such as a clickable `div`.
+- `npx playwright test e2e/keyboard`: real keyboard tests (Tab, Enter, Space, Escape). If the component is interactive and has no file there yet, add `e2e/keyboard/<name>.spec.ts` following `e2e/keyboard/login.spec.ts`.
+
+Then read the whole component and its block in the four themes (`ddr-blue`, `ddr-dark`, `ddr-light`, `ddr-purple`), and check:
 
 - **Semantics**: does it use native elements (`button`, `input`, `label`, `fieldset`/`legend`, `ul`/`li`, `table`/`th`) instead of clickable `div`s? `type="button"` on buttons that do not submit forms?
 - **ARIA role and states** according to the matching APG pattern:
@@ -31,10 +36,10 @@ Read the whole component and its block in the three themes, and check:
   - steps/paginator/progress-bar/spinner → `aria-current`, `nav` + `aria-label`, `role="progressbar"` + `aria-valuenow/min/max`, `aria-busy`
 - **Accessible name**: every control has a name (associated label, `aria-label` or `aria-labelledby`). Decorative icons (`<i class="bi ...">`) get `aria-hidden="true"`; icon-only buttons get `ariaLabel`.
 - **Keyboard**: everything clickable is reachable with Tab and operable with Enter/Space (and arrows when the pattern requires it); no `tabindex` > 0; no focus traps except in modals.
-- **Visible focus**: `outline` is never removed without a replacement; use `:focus-visible` with contrast ≥ 3:1 in the three themes.
+- **Visible focus**: `outline` is never removed without a replacement; use `:focus-visible` with contrast ≥ 3:1 in the four themes.
 - **Errors and help**: error messages linked with `aria-describedby` and `aria-invalid="true"`; `aria-required`/`required` where applicable; dynamic errors are announced (`aria-live="polite"`).
 - **Disabled/readonly**: native `disabled` or `aria-disabled="true"`, consistent with the behavior (no events are emitted).
-- **Contrast** (in `ddr-blue`, `ddr-dark` and `ddr-purple`): text ≥ 4.5:1 (≥ 3:1 if large), UI components and states (on/off, input borders, focus) ≥ 3:1. Compute the ratio with the real hex values of the variables (a quick `node` script with the WCAG relative luminance formula works).
+- **Contrast** (in `ddr-blue`, `ddr-dark`, `ddr-light` and `ddr-purple`; axe measures it on the rendered page): text ≥ 4.5:1 (≥ 3:1 if large), UI components and states (on/off, input borders, focus) ≥ 3:1. Compute the ratio with the real hex values of the variables (a quick `node` script with the WCAG relative luminance formula works).
 - **Color is not the only indicator** of state (on/off, error, selected).
 - **Motion**: animations/transitions respect `@media (prefers-reduced-motion: reduce)`.
 - **Target size**: touch targets ≥ 24×24 px (WCAG 2.5.8), especially in the `small` size.
@@ -51,7 +56,7 @@ Apply the fixes unless the user asked only for the audit. Rules:
 - New accessibility inputs follow the existing convention (`ariaLabel`, `ariaLabelledby`, `ariaDescribedby`...) with explicit `InputSignal<...>` types and `undefined` as the default value.
 - Unique IDs for ARIA relationships: use `name()` when it exists; otherwise generate a stable id per instance (e.g. a static counter in the class: `ddr-<name>-${++DdrXComponent.nextId}`), never repeated fixed IDs.
 - For focus management, focus traps or announcements you may use `@angular/cdk/a11y` (`FocusTrap`, `LiveAnnouncer`, `FocusKeyManager`/`ActiveDescendantKeyManager`), which is already a peer dependency.
-- Color changes go into **all three themes** consistently; do not put theme colors in the component's `.scss`.
+- Color changes go into **all four themes** consistently; do not put theme colors in the component's `.scss`.
 - Keep the existing code style (signals, `ViewEncapsulation.None`, `@if/@for` control flow).
 
 ### 3. Tests and documentation
@@ -63,7 +68,7 @@ Apply the fixes unless the user asked only for the audit. Rules:
 
 1. `npx ng build ddr-ng-lib`
 2. `npx ng test ddr-ng-lib --watch false` → the whole suite green.
-3. If you touched the documentation: `npx ng build ddr-ng --configuration development`.
+3. `npm run build-documentation`, then `npx playwright test e2e/a11y.spec.ts -g "ddr-<name>$"` and `npx playwright test e2e/keyboard`. If you fixed violations, the a11y test reports them as improvements: regenerate the baseline with `npx playwright test e2e/a11y.spec.ts --update-snapshots` (the whole suite, since shared components appear on several pages) and include the baseline diff in the report. Never regenerate it to hide a new violation.
 4. Do not commit.
 
 ## Final report

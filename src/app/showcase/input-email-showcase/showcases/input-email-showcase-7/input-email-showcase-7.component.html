@@ -1,0 +1,9 @@
+<ddr-input-email
+    [label]="'input.email.label' | ddrTranslate"
+    [placeholder]="'input.email.placeholder' | ddrTranslate"
+    name="input-email-7"
+    [(ngModel)]="value" />
+
+<div class="col-12">
+    <span>{{'input.email.value' | ddrTranslate}}: {{value()}}</span>
+</div>

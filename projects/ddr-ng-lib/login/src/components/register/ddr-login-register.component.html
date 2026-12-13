@@ -1,0 +1,80 @@
+<form class="ddr-login-register" (submit)="register($event)">
+  <div class="row g-0">
+    <div class="col-12">
+      @if (usernameEmail()) {
+        <ddr-input-email
+          class="ddr-login-register__user-input"
+          [label]="showLabels() ? labelUsername() || ('login.email' | ddrTranslate) : ''"
+          [ariaLabel]="labelUsername() || ('login.email' | ddrTranslate)"
+          [placeholder]="labelPlaceholderUsername() || ('login.placeholder.email' | ddrTranslate)"
+          [border]="true"
+          [size]="constants.SIZE.MEDIUM"
+          autocomplete="username"
+          [formField]="formRegister.username" />
+      } @else {
+        <ddr-input
+          class="ddr-login-register__user-input"
+          [label]="showLabels() ? labelUsername() || ('login.username' | ddrTranslate) : ''"
+          [ariaLabel]="labelUsername() || ('login.username' | ddrTranslate)"
+          [placeholder]="labelPlaceholderUsername() || ('login.placeholder.username' | ddrTranslate)"
+          [border]="true"
+          [size]="constants.SIZE.MEDIUM"
+          autocomplete="username"
+          [formField]="formRegister.username" />
+      }
+    </div>
+  </div>
+
+  <div class="row g-0">
+    <div class="col-12">
+      <ddr-input-password
+        class="ddr-login-register__input-password"
+        [label]="showLabels() ? labelPassword() || ('login.password' | ddrTranslate) : ''"
+        [ariaLabel]="labelPassword() || ('login.password' | ddrTranslate)"
+        [placeholder]="labelPlaceholderPassword() || ('login.placeholder.password' | ddrTranslate)"
+        autocomplete="new-password"
+        [formField]="formRegister.password" />
+    </div>
+  </div>
+
+  <div class="row g-0">
+    <div class="col-12">
+      <ddr-input-password
+        class="ddr-login-register__input-confirm-password"
+        [label]="showLabels() ? labelConfirmPassword() || ('login.confirm.password' | ddrTranslate) : ''"
+        [ariaLabel]="labelConfirmPassword() || ('login.confirm.password' | ddrTranslate)"
+        [placeholder]="labelPlaceholderConfirmPassword() || ('login.placeholder.confirm.password' | ddrTranslate)"
+        autocomplete="new-password"
+        [formField]="formRegister.confirmPassword" />
+      @if (passwordMismatch()) {
+        <div class="ddr-login-register__mismatch invalid-feedback d-block" role="alert">
+          {{ labelPasswordMismatch() || ('login.password.mismatch' | ddrTranslate) }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="ddr-login-register__fields">
+    <ng-content select="[register-fields]" />
+  </div>
+
+  <div class="row g-0 mt-3">
+    <div class="col-12">
+      <ddr-button
+        class="ddr-login-register__submit-button"
+        [block]="true"
+        [type]="constants.TYPE_BUTTON.SUBMIT"
+        [text]="labelSubmit() || ('login.create.account' | ddrTranslate)"
+        [size]="constants.SIZE.MEDIUM" />
+    </div>
+  </div>
+
+  <div class="row g-0">
+    <div class="col-12 text-start mt-3 user-select-none">
+      <button type="button" class="ddr-login-register__back btn btn-link p-0 border-0 align-baseline text-secondary text-decoration-none"
+        (click)="back.emit()">
+        {{ labelBack() || ('login.back' | ddrTranslate) }}
+      </button>
+    </div>
+  </div>
+</form>

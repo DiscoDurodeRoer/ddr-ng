@@ -19,8 +19,13 @@ export * from './components/detail/src/services/ddr-detail.service';
 // dropdown
 export * from './components/dropdown/src/ddr-dropdown.component';
 export * from './components/dropdown-multiple/src/ddr-dropdown-multiple.component';
+// grid availability
+export * from './components/grid-availability/src/ddr-grid-availability.component';
+export * from './components/grid-availability/src/bean/ddr-availability';
 // input
 export * from './components/input/src/ddr-input.component';
+// input-email
+export * from './components/input-email/src/ddr-input-email.component';
 // input number
 export * from './components/input-number/src/ddr-input-number.component';
 // input-group
@@ -58,6 +63,7 @@ export * from './components/tabs/src/ddr-tabs.component';
 export * from './components/tabs/src/components/ddr-tab-item/ddr-tab-item.component';
 // accordion
 export * from './components/accordion/src/ddr-accordion.component';
+export * from './components/accordion-multiple/src/ddr-accordion-multiple.component';
 // badge notification
 export * from './badge-notification/src/directives/ddr-badge-notification.directive';
 // chip
@@ -68,6 +74,8 @@ export * from './components/tree/src/bean/ddr-tree-node';
 // steps
 export * from './components/steps/src/ddr-steps.component';
 export * from './components/steps/src/components/ddr-step/ddr-step.component';
+// language switch
+export * from './components/language-switch/src/ddr-language-switch.component';
 // no data
 export * from './components/no-data/src/ddr-no-data.component';
 // paginator

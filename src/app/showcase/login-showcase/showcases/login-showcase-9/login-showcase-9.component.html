@@ -1,0 +1,35 @@
+<ddr-login
+    #login
+    [usernameEmail]="false"
+    [labelUsername]="'login.component.username' | ddrTranslate"
+    [labelPlaceholderUsername]="'login.component.placeholder.username' | ddrTranslate"
+    [labelPassword]="'login.component.password' | ddrTranslate"
+    [labelPlaceholderPassword]="'login.component.placeholder.password' | ddrTranslate"
+    [labelSubmit]="'login.component.submit' | ddrTranslate"
+    [labelCreateUser]="'login.component.create.user' | ddrTranslate"
+    [labelForgotenPassword]="'login.component.forgoten.password' | ddrTranslate"
+    [labelConfirmPassword]="'login.component.confirm.password' | ddrTranslate"
+    [labelPlaceholderConfirmPassword]="'login.component.placeholder.confirm.password' | ddrTranslate"
+    [labelPasswordMismatch]="'login.component.password.mismatch' | ddrTranslate"
+    [labelCreateAccount]="'login.component.create.account' | ddrTranslate"
+    [labelRecoverUser]="'login.component.recover.user' | ddrTranslate"
+    [labelPlaceholderRecoverUser]="'login.component.placeholder.recover.user' | ddrTranslate"
+    [labelRecover]="'login.component.recover' | ddrTranslate"
+    [labelBackToLogin]="'login.component.back' | ddrTranslate"
+    [showForgotPassword]="true"
+    [showCreateUser]="true"
+    (doLogin)="doLogin($event)"
+    (createAccount)="createAccount($event)"
+    (recoverAccount)="recoverAccount($event)">
+
+    <div register-fields>
+        <ddr-input
+            [label]="'login.component.email' | ddrTranslate"
+            [placeholder]="'login.component.placeholder.email' | ddrTranslate"
+            [border]="true"
+            type="email"
+            autocomplete="email"
+            [(value)]="email" />
+    </div>
+
+</ddr-login>

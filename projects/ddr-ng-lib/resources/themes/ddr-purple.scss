@@ -139,6 +139,21 @@ $color-warning: #f0ad4e;
         transparent 100%);
   }
 
+  // Tablas de Bootstrap (.table): sus celdas se pintan con las variables --bs-table-*,
+  // que por defecto toman el fondo y el texto del modo claro de Bootstrap
+  .table {
+    --bs-table-color: #{$text-color-primary};
+    --bs-table-bg: transparent;
+    --bs-table-border-color: rgba(0, 0, 0, 0.2);
+    --bs-table-striped-color: #{$text-color-primary};
+    --bs-table-striped-bg: rgba(0, 0, 0, 0.05);
+    --bs-table-hover-color: #{$text-color-primary};
+    --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
+    --bs-table-active-color: #{$text-color-primary};
+    --bs-table-active-bg: rgba(0, 0, 0, 0.1);
+    color: $text-color-primary;
+  }
+
   .ddr-tooltip {
     background: $tooltip-background;
     border: 1px solid $tooltip-background;
@@ -224,6 +239,51 @@ $color-warning: #f0ad4e;
         &--selected {
           color: $primary;
           border-bottom: 1px solid $primary;
+        }
+      }
+      &__counter {
+        background-color: $primary;
+        color: $text-color-secondary;
+      }
+
+      &--vertical {
+        .ddr-tabs__title--selected {
+          border-bottom: none;
+          border-right: 1px solid $primary;
+        }
+      }
+    }
+  }
+
+  ddr-grid-availability {
+    .ddr-grid-availability {
+      &__navigation-button {
+        color: $text-color-primary;
+      }
+
+      &__selected-icon {
+        color: $text-color-primary;
+      }
+
+      &__slot {
+        &--selected .ddr-badge {
+          box-shadow: 0 0 0 2px $text-color-primary;
+        }
+
+        &--no-available .ddr-badge {
+          background: $disabled;
+          color: $text-color-primary;
+        }
+
+        // Bloqueado (vacaciones, enfermedad...): rayas sobre el gris, para no depender solo del color
+        &--blocked .ddr-badge {
+          background: repeating-linear-gradient(-45deg, $disabled 0 5px, rgba(0, 0, 0, 0.28) 5px 10px);
+          color: $text-color-primary;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $primary;
+          outline-offset: 2px;
         }
       }
     }

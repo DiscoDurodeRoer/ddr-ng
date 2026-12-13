@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { expect, describe, it, vi, beforeEach, afterEach } from 'vitest';
 import { DdrOrientationToast, DdrToastStatus } from 'ddr-ng/types';
 import { DdrToastComponent } from './ddr-toast.component';
@@ -23,8 +22,7 @@ describe('DdrToastComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [DdrToastComponent],
-            providers: [provideNoopAnimations()]
+            imports: [DdrToastComponent]
         }).compileComponents();
 
         fixture = TestBed.createComponent(DdrToastComponent);
@@ -77,67 +75,54 @@ describe('DdrToastComponent', () => {
         });
     });
 
-    it('should mark the toast as not rendered and remove it after 195ms when clicking close', () => {
-        vi.useFakeTimers();
-        component.toasts = [toast('Uno'), toast('Dos')];
+    it('should mark the toast as not rendered and remove it from the list when clicking close', () => {
+        const first: DdrToast = toast('Uno');
+        component.toasts = [first, toast('Dos')];
         fixture.detectChanges();
 
         toastElements()[0].query(By.css('.bi-x')).triggerEventHandler('click');
 
-        expect(component.toasts[0].rendered, 'El toast debe marcarse como no renderizado').toBe(false);
-        expect(component.toasts.length, 'El toast no debe eliminarse antes de la animación').toBe(2);
-
-        vi.advanceTimersByTime(194);
-        expect(component.toasts.length, 'El toast no debe eliminarse antes de 195ms').toBe(2);
-
-        vi.advanceTimersByTime(1);
-        expect(component.toasts.length, 'El toast debe eliminarse a los 195ms').toBe(1);
+        expect(first.rendered, 'El toast debe marcarse como no renderizado').toBe(false);
+        expect(component.toasts.map(t => t.title), 'El toast debe quitarse de la lista al momento (animate.leave anima su salida)').toEqual(['Dos']);
         expect(titles(), 'Solo debe quedar el segundo toast').toEqual(['Dos']);
     });
 
     it('should remove the right toasts when closing them in reverse order', () => {
-        vi.useFakeTimers();
         component.toasts = [toast('Uno'), toast('Dos'), toast('Tres')];
         fixture.detectChanges();
 
         toastElements()[2].query(By.css('.bi-x')).triggerEventHandler('click');
         toastElements()[1].query(By.css('.bi-x')).triggerEventHandler('click');
-        vi.advanceTimersByTime(195);
 
         expect(titles(), 'Solo debe quedar el primer toast').toEqual(['Uno']);
     });
 
-    it('should remove the right toasts when closing them in order within the animation time', () => {
-        vi.useFakeTimers();
+    it('should remove the right toasts when closing the first one twice in a row', () => {
         component.toasts = [toast('Uno'), toast('Dos'), toast('Tres')];
         fixture.detectChanges();
 
         toastElements()[0].query(By.css('.bi-x')).triggerEventHandler('click');
-        toastElements()[1].query(By.css('.bi-x')).triggerEventHandler('click');
-        vi.advanceTimersByTime(195);
+        toastElements()[0].query(By.css('.bi-x')).triggerEventHandler('click');
 
         expect(titles(), 'Solo debe quedar el tercer toast').toEqual(['Tres']);
     });
 
-    it('should remove the toast only once when it is closed twice', () => {
-        vi.useFakeTimers();
-        component.toasts = [toast('Uno'), toast('Dos')];
+    it('should use the current index of the toasts after closing one', () => {
+        component.toasts = [toast('Uno'), toast('Dos'), toast('Tres')];
         fixture.detectChanges();
 
         component.closeToast(0);
-        component.closeToast(0);
-        vi.advanceTimersByTime(195);
+        component.closeToast(1);
 
-        expect(component.toasts.map(t => t.title), 'Cerrar dos veces el mismo toast no debe eliminar otro').toEqual(['Dos']);
+        expect(component.toasts.map(t => t.title), 'El índice debe referirse a la lista actual').toEqual(['Dos']);
     });
 
     it('should ignore a close request for a non existing index', () => {
-        vi.useFakeTimers();
         component.toasts = [toast('Uno')];
         fixture.detectChanges();
 
         expect(() => component.closeToast(5), 'No debe fallar con un índice inexistente').not.toThrow();
-        vi.advanceTimersByTime(195);
+        fixture.detectChanges();
 
         expect(titles(), 'No debe eliminarse ningún toast').toEqual(['Uno']);
     });

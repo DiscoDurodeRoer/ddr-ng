@@ -1,10 +1,11 @@
 <ddr-login 
-    [labelUsername]="'login.component.username' | ddrTranslate"
-    [labelPlaceholderUsername]="'login.component.placeholder.username' | ddrTranslate"
+    [labelUsername]="'login.component.email' | ddrTranslate"
+    [labelPlaceholderUsername]="'login.component.placeholder.email' | ddrTranslate"
     [labelPassword]="'login.component.password' | ddrTranslate"
     [labelPlaceholderPassword]="'login.component.placeholder.password' | ddrTranslate"
     [labelSubmit]="'login.component.submit' | ddrTranslate"
     [labelCreateUser]="'login.component.create.user' | ddrTranslate"
     [showCreateUser]="true"
+    [showRegisterForm]="false"
     (doLogin)="login($event)"
     (registerUser)="registerUser()" />

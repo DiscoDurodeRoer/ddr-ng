@@ -75,4 +75,18 @@ describe('DdrSpinnerService', () => {
         expect(img!.getAttribute('src'), 'La imagen debe usar la ruta configurada').toBe('/img/spinner.gif');
         expect(spinners()[0].querySelector('.ddr-spinner__spinner-default'), 'No debe pintarse el spinner por defecto').toBeNull();
     });
+
+    it('should use the label and size configured with changeSpinnerLabel and changeSpinnerSize', () => {
+        service.changeSpinnerLabel('Guardando');
+        service.changeSpinnerSize('small');
+        service.showSpinner();
+        appRef.tick();
+
+        expect(spinners()[0].querySelector('.visually-hidden')!.textContent!.trim(), 'Debe usarse el label configurado').toBe('Guardando');
+        expect(spinners()[0].querySelector('.ddr-spinner__spinner-default--small'), 'Debe usarse el tamaño configurado').not.toBeNull();
+
+        service.changeSpinnerLabel('Casi listo');
+        appRef.tick();
+        expect(spinners()[0].querySelector('.visually-hidden')!.textContent!.trim(), 'Debe actualizarse con el spinner visible').toBe('Casi listo');
+    });
 });

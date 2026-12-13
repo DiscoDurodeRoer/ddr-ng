@@ -1,3 +1,15 @@
+.header {
+    height: 64px;
+
+    @media (max-width: 767.98px) {
+        height: 56px;
+    }
+}
+
 .content {
-    height: calc(100% - 80px);
+    height: calc(100% - 64px);
+
+    @media (max-width: 767.98px) {
+        height: calc(100% - 56px);
+    }
 }

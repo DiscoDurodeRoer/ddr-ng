@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { expect, describe, it, vi, beforeEach } from 'vitest';
@@ -25,7 +24,6 @@ describe('DdrDropdownMultipleComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        BrowserAnimationsModule,
         DdrButtonComponent,
         DdrInputGroupComponent,
         DdrCheckboxComponent,

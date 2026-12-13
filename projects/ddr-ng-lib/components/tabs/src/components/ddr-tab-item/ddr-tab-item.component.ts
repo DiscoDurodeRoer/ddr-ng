@@ -18,6 +18,7 @@ import {
 export class DdrTabItemComponent {
   readonly titleTab: InputSignal<string> = input.required<string>();
   readonly icon: InputSignal<string | undefined> = input<string | undefined>();
+  readonly counter: InputSignal<number | undefined> = input<number | undefined>();
   public open: WritableSignal<boolean> = signal<boolean>(false);
 
   readonly tabContentTemplate: Signal<TemplateRef<any> | null | undefined> =

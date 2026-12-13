@@ -53,6 +53,37 @@
             margin-left: 5px;
         }
 
+        &--disabled &--label {
+            opacity: 0.5;
+        }
+
+    }
+
+    &--small {
+        .ddr-checkbox__container {
+            height: 30px;
+            font-size: 14px;
+
+            &--input {
+                width: 20px;
+                min-width: 20px;
+                height: 20px;
+            }
+        }
+    }
+
+    &--large {
+        .ddr-checkbox__container {
+            height: 46px;
+            font-size: 20px;
+
+            &--input {
+                width: 32px;
+                min-width: 32px;
+                height: 32px;
+                font-size: 22px;
+            }
+        }
     }
 
 

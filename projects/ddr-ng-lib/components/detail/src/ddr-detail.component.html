@@ -3,12 +3,12 @@
     @case(constants.ORIENTATION.LEFT) {
       @switch(position()) {
         @case(constants.ORIENTATION.RIGHT) {
-          <div class="ddr-detail ddr-detail--right" [@slide-left-to-right]>
+          <div class="ddr-detail ddr-detail--right" animate.enter="ddr-detail--slide-left-to-right-enter" animate.leave="ddr-detail--slide-left-to-right-leave">
             <ng-container [ngTemplateOutlet]="contentDetail" />
           </div>
         }
         @case(constants.ORIENTATION.LEFT) {
-          <div class="ddr-detail ddr-detail--left" [@slide-left-to-left]>
+          <div class="ddr-detail ddr-detail--left" animate.enter="ddr-detail--slide-left-to-left-enter" animate.leave="ddr-detail--slide-left-to-left-leave">
             <ng-container [ngTemplateOutlet]="contentDetail" />
           </div>
         }
@@ -17,24 +17,24 @@
     @case(constants.ORIENTATION.RIGHT) {
       @switch(position()) {
         @case(constants.ORIENTATION.RIGHT) {
-          <div class="ddr-detail ddr-detail--right" [@slide-right-to-right]>
+          <div class="ddr-detail ddr-detail--right" animate.enter="ddr-detail--slide-right-to-right-enter" animate.leave="ddr-detail--slide-right-to-right-leave">
             <ng-container [ngTemplateOutlet]="contentDetail" />
           </div>
         }
         @case(constants.ORIENTATION.LEFT) {
-          <div class="ddr-detail ddr-detail--left" [@slide-right-to-left]>
+          <div class="ddr-detail ddr-detail--left" animate.enter="ddr-detail--slide-right-to-left-enter" animate.leave="ddr-detail--slide-right-to-left-leave">
             <ng-container [ngTemplateOutlet]="contentDetail" />
           </div>
         }
       }
     }
     @case(constants.ORIENTATION.TOP) {
-      <div class="ddr-detail" [class]="`ddr-detail--${position()}`" [@slide-top]>
+      <div class="ddr-detail" [class]="`ddr-detail--${position()}`" animate.enter="ddr-detail--slide-top-enter" animate.leave="ddr-detail--slide-top-leave">
         <ng-container [ngTemplateOutlet]="contentDetail" />
       </div>
     }
     @case(constants.ORIENTATION.BOTTOM) {
-      <div class="ddr-detail" [class]="`ddr-detail--${position()}`" [@slide-bottom]>
+      <div class="ddr-detail" [class]="`ddr-detail--${position()}`" animate.enter="ddr-detail--slide-bottom-enter" animate.leave="ddr-detail--slide-bottom-leave">
         <ng-container [ngTemplateOutlet]="contentDetail" />
       </div>
     }

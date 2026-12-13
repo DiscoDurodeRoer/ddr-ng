@@ -124,6 +124,58 @@ describe('DdrRadioComponent', () => {
         expect(root.classList.contains('flex-row'), 'En fila con inline').toBe(true);
         expect(fixture.nativeElement.querySelector('.ddr-radio__label--inline'), 'Label en línea').not.toBeNull();
     });
+    it('should not select any option when the radio is disabled', () => {
+        fixture.componentRef.setInput('disabled', true);
+        fixture.detectChanges();
+        vi.spyOn(component.clickRadio, 'emit');
+
+        const radios = fixture.debugElement.queryAll(By.css('.ddr-radio__container--input'));
+        radios[0].triggerEventHandler('click');
+        fixture.detectChanges();
+
+        expect(component.clickRadio.emit, 'El evento clickRadio no debe lanzarse').not.toHaveBeenCalled();
+        expect(component.value(), 'El valor no debe cambiar').toBeNull();
+        expect(fixture.nativeElement.querySelectorAll('.ddr-radio__container--input--disabled').length, 'Todas las opciones deshabilitadas').toBe(6);
+        expect(radios[0].nativeElement.getAttribute('aria-disabled'), 'Debe indicarse aria-disabled').toBe('true');
+    });
+
+    it('should disable only the options marked as disabled', () => {
+        fixture.componentRef.setInput('options', [
+            { label: 'Java', value: 'java', disabled: true },
+            { label: 'Angular', value: 'angular' },
+        ]);
+        fixture.detectChanges();
+        vi.spyOn(component.clickRadio, 'emit');
+
+        const radios = fixture.debugElement.queryAll(By.css('.ddr-radio__container--input'));
+        expect(radios[0].nativeElement.classList, 'La primera opción debe estar deshabilitada').toContain('ddr-radio__container--input--disabled');
+        expect(radios[1].nativeElement.classList, 'La segunda opción no debe estar deshabilitada').not.toContain('ddr-radio__container--input--disabled');
+        expect(radios[1].nativeElement.getAttribute('aria-disabled'), 'Sin aria-disabled en la habilitada').toBeNull();
+
+        radios[0].triggerEventHandler('click');
+        fixture.detectChanges();
+        expect(component.value(), 'No debe seleccionarse la opción deshabilitada').toBeNull();
+
+        radios[1].triggerEventHandler('click');
+        fixture.detectChanges();
+        expect(component.clickRadio.emit, 'Debe poder seleccionarse la opción habilitada').toHaveBeenCalledWith('angular');
+    });
+
+    it('should apply the size classes', () => {
+        fixture.detectChanges();
+        const root = fixture.nativeElement.querySelector('.ddr-radio') as HTMLElement;
+        expect(component.size(), 'El tamaño por defecto es medium').toBe('medium');
+        expect(root.classList.contains('ddr-radio--small') || root.classList.contains('ddr-radio--large'), 'Medium no añade modificador').toBe(false);
+
+        fixture.componentRef.setInput('size', 'small');
+        fixture.detectChanges();
+        expect(root.classList, 'Debe aplicarse small').toContain('ddr-radio--small');
+
+        fixture.componentRef.setInput('size', 'large');
+        fixture.detectChanges();
+        expect(root.classList, 'Debe aplicarse large').toContain('ddr-radio--large');
+        expect(root.classList, 'Ya no debe ser small').not.toContain('ddr-radio--small');
+    });
 });
 
 describe('DdrRadioComponent con objetos (compareFn)', () => {

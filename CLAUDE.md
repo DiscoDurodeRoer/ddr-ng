@@ -36,6 +36,20 @@ ng test ddr-ng-lib --watch false --include "components/button/**/*.spec.ts"
 
 There is no linter configured (only Prettier as a dependency).
 
+### Accessibility tests (Playwright + axe)
+
+```bash
+npm run test-a11y          # documentation build + every Playwright test (needs the library built in dist/ddr-ng)
+npm run test-a11y-run      # same tests on the existing build, without rebuilding
+npm run test-a11y-update   # documentation build + regenerate the axe baseline
+npx playwright test e2e/a11y.spec.ts -g "ddr-login$"   # a single page
+```
+
+They run against the production build of the documentation app (`dist/ddr-ng-documentation/browser`), served by `scripts/serve-docs.mjs` (plain Node, no dependency) on port 4399; `playwright.config.ts` never reuses a server already on that port. `@playwright/test` and `@axe-core/playwright` are root devDependencies only: the library does not depend on them. The first time, install the browser with `npx playwright install chromium`.
+
+- `e2e/a11y.spec.ts`: one test per route in `app.routes.ts`. It opens every tab of the page (`ddr-tabs` only renders the open one) and runs axe (WCAG 2.2 AA tags, real contrast) in each theme of `THEME` in `constants-ddr.ts`. Iframe content (third parties such as YouTube) is not analyzed. Known violations live in `e2e/a11y-baseline/<route>.json` (`{ theme: { rule: number of elements } }`); a test fails only on a new rule or more elements for a known one, and it adds an annotation when there are fewer. Regenerate the baseline after fixing violations, never to hide new ones. Routes and themes are read from the code, so new pages and themes are covered automatically (a new page needs its baseline generated).
+- `e2e/keyboard/*.spec.ts`: real keyboard interaction per component (Tab order, Enter/Space, focus), which axe cannot detect. They locate the documentation examples by the title of their accordion (`Example N:`), so they depend on the showcase examples.
+
 ## Important development flow
 
 The documentation app does **not** import the library source code: `tsconfig.json` maps `ddr-ng/*` to `./dist/ddr-ng/*`, and `package.json` installs `ddr-ng` as `file:dist/ddr-ng`. The app styles are also loaded from `node_modules/ddr-ng/resources/themes/*.scss`. Therefore:
@@ -72,7 +86,7 @@ The documentation app does **not** import the library source code: `tsconfig.jso
 - `showcase/<x>-showcase/`: each page defines a `Documentation` object (see `showcase/base-showcase/bean/documentation`) with examples, inputs, outputs, styles, etc., and passes it to `BaseShowcaseComponent`, which renders tabs, tables and code highlighted with Prism. The live examples are in `showcases/<x>-showcase-N/`. Instead of copying code and tables (old way: `htmlCode`/`tsCode` as strings and `inputs`/`outputs` arrays), the new way is:
   - `examples[i].source: '<x>-showcase/showcases/<x>-showcase-N/<x>-showcase-N.component'`: the HTML/TS/SCSS is read from those files (they are copied as assets to `/showcase-src`, see `angular.json`, and loaded by `ShowcaseSourceService`).
   - `api: { inputs?, outputs?, selector? }`: the inputs/outputs tables come from `public/data/api.json`; entries in `api.inputs`/`api.outputs` override fields by name, add rows or hide them with `hidden: true`. The description uses the key `<prefix>.input.<name>` (or lowercase, or camelCase split by dots). Every page already uses it; overrides remain only where the generated data does not work.
-- `public/data/`: static data loaded through `fetch` (`DataService`) or by the translation service: `i18n/{en,es}.json` (all the documentation texts, including changelog keys like `22.0.3.change.1`), `changelog.json`, `versions.json`, `languages.json` and `api.json` (generated, see `ddr-ng-mcp`).
+- `public/data/`: static data loaded through `fetch` (`DataService`) or by the translation service: `i18n/{en,es}.json` (all the documentation texts, including changelog keys like `22.0.3.change.1`), `changelog.json`, `versions.json` and `api.json` (generated, see `ddr-ng-mcp`).
 
 ## Publishing a version
 

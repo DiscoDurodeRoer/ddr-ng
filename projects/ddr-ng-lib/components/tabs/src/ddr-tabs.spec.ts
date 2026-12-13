@@ -8,11 +8,11 @@ import { DdrTabItemComponent } from './components/ddr-tab-item/ddr-tab-item.comp
 @Component({
   imports: [DdrTabsComponent, DdrTabItemComponent],
   template: `
-    <ddr-tabs (changeTab)="onChangeTab($event)">
+    <ddr-tabs [vertical]="vertical()" (changeTab)="onChangeTab($event)">
       <ddr-tab-item titleTab="Inicio" icon="bi bi-house">
         <ng-template #tabContent><p class="content-1">Contenido 1</p></ng-template>
       </ddr-tab-item>
-      <ddr-tab-item [titleTab]="secondTitle()">
+      <ddr-tab-item [titleTab]="secondTitle()" [counter]="counter()">
         <ng-template #tabContent><p class="content-2">Contenido 2</p></ng-template>
       </ddr-tab-item>
       @if (showThird()) {
@@ -26,6 +26,8 @@ import { DdrTabItemComponent } from './components/ddr-tab-item/ddr-tab-item.comp
 class TabsHostComponent {
   readonly secondTitle = signal<string>('Perfil');
   readonly showThird = signal<boolean>(true);
+  readonly vertical = signal<boolean>(false);
+  readonly counter = signal<number | undefined>(undefined);
   readonly events: number[] = [];
 
   onChangeTab(index: number) {
@@ -158,6 +160,36 @@ describe('DdrTabsComponent', () => {
 
       expect(tabs().tabsItems().length, 'Debe volver a tener 3 pestañas').toBe(3);
       expect(titles()[2].nativeElement.textContent.trim()).toBe('Tercera');
+    });
+
+    it('should be horizontal by default and vertical with the vertical input', () => {
+      const root = query('.ddr-tabs')!;
+      expect(root.classList, 'No debe ser vertical por defecto').not.toContain('ddr-tabs--vertical');
+      expect(query('.ddr-tabs__titles')!.classList, 'Los títulos no van en columna por defecto').not.toContain('flex-column');
+
+      host.vertical.set(true);
+      fixture.detectChanges();
+
+      expect(root.classList, 'Debe tener la clase vertical').toContain('ddr-tabs--vertical');
+      expect(root.classList, 'Títulos y contenido deben ir en fila').toContain('d-flex');
+      expect(query('.ddr-tabs__titles')!.classList, 'Los títulos deben ir en columna').toContain('flex-column');
+      expect(query('.ddr-tabs__content')!.classList, 'El contenido debe ocupar el resto').toContain('flex-grow-1');
+    });
+
+    it('should render the counter only when the tab item defines it', () => {
+      expect(query('.ddr-tabs__counter'), 'Sin counter no se pinta').toBeNull();
+
+      host.counter.set(5);
+      fixture.detectChanges();
+      const counters = fixture.nativeElement.querySelectorAll('.ddr-tabs__counter');
+      expect(counters.length, 'Solo la segunda pestaña tiene counter').toBe(1);
+      expect(titles()[1].nativeElement.contains(counters[0]), 'El counter debe ir en la segunda pestaña').toBe(true);
+      expect(counters[0].textContent.trim(), 'Debe pintar el valor').toBe('5');
+      expect(counters[0].classList, 'Debe usar el badge de Bootstrap').toContain('badge');
+
+      host.counter.set(0);
+      fixture.detectChanges();
+      expect(query('.ddr-tabs__counter')?.textContent?.trim(), 'El 0 también se pinta').toBe('0');
     });
 
     it('should ignore an out of range index in openByIndex', () => {

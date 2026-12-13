@@ -28,6 +28,24 @@
       width: 300px;
     }
 
+    &--enter {
+      animation: ddr-toast-enter 225ms ease-out;
+    }
+
+    // animate.leave: Angular retira el toast del DOM cuando termina esta animación.
+    // Mientras sale ya no está en el array, así que no debe recibir clics.
+    &--leave {
+      animation: ddr-toast-enter 195ms ease-in reverse forwards;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &--enter,
+      &--leave {
+        animation: none;
+      }
+    }
+
     &--block {
       width: calc(100vw - 20px);
     }
@@ -69,5 +87,17 @@
       font-size: 14px;
       word-wrap: break-word;
     }
+  }
+}
+
+@keyframes ddr-toast-enter {
+  from {
+    transform: translateY(5%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }

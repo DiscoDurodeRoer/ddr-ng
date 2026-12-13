@@ -6,6 +6,10 @@
       "env": {
         "DDR_NG_MCP_LANG": "es"
       }
+    },
+    "todoist": {
+      "type": "http",
+      "url": "https://ai.todoist.net/mcp"
     }
   }
 }

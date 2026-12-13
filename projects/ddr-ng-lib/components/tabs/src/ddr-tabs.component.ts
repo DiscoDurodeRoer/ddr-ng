@@ -9,6 +9,8 @@ import {
   signal,
   WritableSignal,
   OutputEmitterRef,
+  input,
+  InputSignal,
 } from '@angular/core';
 import { DdrTabItemComponent } from './components/ddr-tab-item/ddr-tab-item.component';
 import { NgTemplateOutlet } from '@angular/common';
@@ -23,6 +25,8 @@ import { NgTemplateOutlet } from '@angular/common';
 export class DdrTabsComponent implements AfterViewInit {
   readonly tabsItems: Signal<readonly DdrTabItemComponent[]> = contentChildren(DdrTabItemComponent);
   public contentTemplate: WritableSignal<TemplateRef<any> | null | undefined> = signal<null>(null);
+
+  readonly vertical: InputSignal<boolean> = input<boolean>(false);
 
   readonly changeTab: OutputEmitterRef<number> = output<number>();
 

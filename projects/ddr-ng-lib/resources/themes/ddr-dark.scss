@@ -125,7 +125,18 @@ $color-warning: #b4894b;
     color: $color-success;
   }
 
+  // Tablas de Bootstrap (.table): sus celdas se pintan con las variables --bs-table-*,
+  // que por defecto toman el fondo y el texto del modo claro de Bootstrap
   .table {
+    --bs-table-color: #{$text-color-primary};
+    --bs-table-bg: #{$primary};
+    --bs-table-border-color: rgba(255, 255, 255, 0.2);
+    --bs-table-striped-color: #{$text-color-primary};
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-hover-color: #{$text-color-primary};
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.075);
+    --bs-table-active-color: #{$text-color-primary};
+    --bs-table-active-bg: rgba(255, 255, 255, 0.1);
     color: $text-color-primary;
   }
 
@@ -215,6 +226,51 @@ $color-warning: #b4894b;
         &--selected {
           color: $selected;
           border-bottom: 1px solid $selected;
+        }
+      }
+      &__counter {
+        background-color: $selected;
+        color: $text-color-secondary;
+      }
+
+      &--vertical {
+        .ddr-tabs__title--selected {
+          border-bottom: none;
+          border-right: 1px solid $selected;
+        }
+      }
+    }
+  }
+
+  ddr-grid-availability {
+    .ddr-grid-availability {
+      &__navigation-button {
+        color: $text-color-primary;
+      }
+
+      &__selected-icon {
+        color: $primary;
+      }
+
+      &__slot {
+        &--selected .ddr-badge {
+          box-shadow: 0 0 0 2px $text-color-primary;
+        }
+
+        &--no-available .ddr-badge {
+          background: $disabled;
+          color: $text-color-primary;
+        }
+
+        // Bloqueado (vacaciones, enfermedad...): rayas sobre el gris, para no depender solo del color
+        &--blocked .ddr-badge {
+          background: repeating-linear-gradient(-45deg, $disabled 0 5px, rgba(0, 0, 0, 0.28) 5px 10px);
+          color: $text-color-primary;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $selected;
+          outline-offset: 2px;
         }
       }
     }
@@ -533,7 +589,6 @@ $color-warning: #b4894b;
   ddr-badge-pill {
 
     display: inline-block;
-    margin-bottom: 10px;
 
     .ddr-badge {
       &--info {

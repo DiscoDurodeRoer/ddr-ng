@@ -1,0 +1,15 @@
+<ddr-grid-availability
+    minuteInterval="60"
+    [availability]="availability()"
+    [readonly]="true"
+    [multiple]="true"
+    [showDays]="true"
+    [navigateWeeks]="true"
+    [hideNotAvailableHours]="true"
+    [(selectedSlots)]="selectedSlots"
+    [(repeatWeekly)]="repeatWeekly" />
+
+<div class="mt-2">
+    <div>repeatWeekly: {{repeatWeekly() | json}}</div>
+    <div>selectedSlots: {{selectedSlots() | json}}</div>
+</div>

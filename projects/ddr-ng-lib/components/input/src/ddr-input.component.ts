@@ -20,6 +20,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  EmailValidationError,
   FormValueControl,
   MaxLengthValidationError,
   MaxValidationError,
@@ -76,6 +77,8 @@ export class DdrInputComponent implements FormValueControl<string> {
   private readonly generatedId: string = `ddr-input-${nextId++}`;
   /** id del campo: el name si lo hay (por compatibilidad) o uno generado único */
   readonly inputId = computed(() => this.name() || this.generatedId);
+  /** id del mensaje de error, para enlazarlo con aria-describedby */
+  readonly errorId = computed(() => `${this.inputId()}-error`);
 
   public value: ModelSignal<string> = model<string>('');
 
@@ -159,6 +162,7 @@ export class DdrInputComponent implements FormValueControl<string> {
     if (validity.valueMissing || (this.required() && !this.value())) errors.push(new RequiredValidationError());
     if (validity.tooShort) errors.push(new MinLengthValidationError(this.minLength()!));
     if (validity.tooLong) errors.push(new MaxLengthValidationError(this.maxLength()!));
+    if (validity.typeMismatch && this.input().nativeElement.type === this.constants.TYPE_INPUT.EMAIL) errors.push(new EmailValidationError());
     if (validity.patternMismatch) errors.push(new PatternValidationError(this.pattern()[0]));
     if (validity.rangeUnderflow) errors.push(new MinValidationError(+this.input().nativeElement.min));
     if (validity.rangeOverflow) errors.push(new MaxValidationError(+this.input().nativeElement.max));

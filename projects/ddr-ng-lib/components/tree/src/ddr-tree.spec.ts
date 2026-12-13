@@ -1,6 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { expect, describe, it, beforeEach } from 'vitest';
 import { DdrAction } from 'ddr-ng/models';
@@ -113,7 +112,7 @@ describe('DdrTreeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TreeHostComponent, TreeTemplateHostComponent, TreeOpenAllHostComponent],
+      imports: [TreeHostComponent, TreeTemplateHostComponent, TreeOpenAllHostComponent],
       providers: [provideHttpClient(withXhr())],
     }).compileComponents();
 

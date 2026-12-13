@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { expect, describe, it, vi, beforeEach } from 'vitest';
 import { DdrDetailComponent } from '../ddr-detail.component';
 import { DdrDetailService } from './ddr-detail.service';
@@ -16,8 +15,7 @@ describe('DdrDetailService', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [DdrDetailComponent],
-            providers: [provideNoopAnimations()]
+            imports: [DdrDetailComponent]
         }).compileComponents();
 
         service = TestBed.inject(DdrDetailService);

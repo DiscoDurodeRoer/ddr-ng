@@ -16,6 +16,12 @@ export const MENU_ITEMS: DdrTreeNode<any>[] = [
             }
           },
           {
+            "name": "Accordion multiple",
+            "data": {
+              "route": "/ddr-accordion-multiple"
+            }
+          },
+          {
             "name": "Badge",
             "data": {
               "route": "/ddr-badge-pill"
@@ -31,6 +37,12 @@ export const MENU_ITEMS: DdrTreeNode<any>[] = [
             "name": "Card",
             "data": {
               "route": "/ddr-card"
+            }
+          },
+          {
+            "name": "Grid availability",
+            "data": {
+              "route": "/ddr-grid-availability"
             }
           },
           {
@@ -103,6 +115,12 @@ export const MENU_ITEMS: DdrTreeNode<any>[] = [
             "name": "Input",
             "data": {
               "route": "/ddr-input"
+            }
+          },
+          {
+            "name": "Input email",
+            "data": {
+              "route": "/ddr-input-email"
             }
           },
           {
@@ -195,6 +213,12 @@ export const MENU_ITEMS: DdrTreeNode<any>[] = [
         name: 'menu.composite',
         icon: 'bi bi-collection',
         children: [
+          {
+            "name": "Language switch",
+            "data": {
+              "route": "/ddr-language-switch"
+            }
+          },
           {
             "name": "Login",
             "data": {

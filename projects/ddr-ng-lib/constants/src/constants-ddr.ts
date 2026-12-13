@@ -77,6 +77,12 @@ export const ORIENTATION_DROPDOWN = {
     BOTTOM: 'bottom'
 } as const;
 
+export const LANGUAGE_DISPLAY_MODE = {
+    NATIVE: 'native',
+    BOTH: 'both',
+    LABEL: 'label'
+} as const;
+
 export const DATEPICKER_VIEW = {
     DAY: 'day',
     MONTH: 'month',
@@ -98,13 +104,15 @@ export const INPUT_ERRORS = {
 export const THEME = {
     BLUE: 'ddr-blue',
     DARK: 'ddr-dark',
-    PURPLE: 'ddr-purple'
+    PURPLE: 'ddr-purple',
+    LIGHT: 'ddr-light'
 } as const;
 
 export const THEMES = [
     THEME.BLUE,
     THEME.DARK,
-    THEME.PURPLE
+    THEME.PURPLE,
+    THEME.LIGHT
 ] as DdrTheme[]
 
 export const BADGE = {
@@ -130,4 +138,12 @@ export const PAGINATOR_ALIGNMENT = {
     CENTER: 'center',
     LEFT: 'left',
     RIGHT: 'right'
+} as const;
+
+export const SLOT_STATUS = {
+    NO_AVAILABLE: 'no-available',
+    FREE: 'free',
+    BUSY: 'busy',
+    NOT_BOOKABLE: 'not-bookable',
+    BLOCKED: 'blocked'
 } as const;

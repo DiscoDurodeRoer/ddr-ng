@@ -7,63 +7,122 @@
     </div>
 
     <div card-content>
-      <form (submit)="login($event)">
-        <div class="row g-0">
-          <div class="col-12">
-            <ddr-input 
-              class="ddr-login__user-input"
-              [label]="showLabelUser() ? labelUsername() || ('login.username' | ddrTranslate) : ''"
-              [placeholder]="labelPlaceholderUsername() || ('login.placeholder.username' | ddrTranslate)" 
-              [border]="true"
-              [size]="constants.SIZE.MEDIUM" 
-              autocomplete="username"
-              [formField]="formLogin.username"  />
-          </div>
-
-        </div>
-        <div class="row g-0">
-          <div class="col-12">
-            <ddr-input-password class="ddr-login__input-password"
-              [label]="showLabelPassword() ? labelPassword() || ('login.password' | ddrTranslate) : ''"
-              [placeholder]="labelPlaceholderPassword() || ('login.placeholder.password' | ddrTranslate)"
-              [formField]="formLogin.password" />
-          </div>
-        </div>
-
-        <div class="row g-0 mt-3">
-          <div class="col-12">
-            <ddr-button class="ddr-login__submit-button"
-              [block]="true"
-              [type]="constants.TYPE_BUTTON.SUBMIT" 
-              [text]="labelSubmit() || ('login.submit' | ddrTranslate)"
-              [size]="constants.SIZE.MEDIUM" />
-          </div>
-        </div>
-
-        @if(showForgotPassword() || showCreateUser()){
-        <div class="row g-0">
-          @if(showForgotPassword()){
-          <div class="text-start mt-3 user-select-none" 
-            [class.col-6]="showCreateUser()"
-            [class.col-12]="!showCreateUser()">
-            <a class="text-secondary text-decoration-none cursor-pointer" (click)="recoverPassword()">
-              {{ labelForgotenPassword() || ('login.forgot.password' | ddrTranslate ) }}
-            </a>
-          </div>
-          }
-
-          @if(showCreateUser()){
-          <div class="text-end mt-3 user-select-none"
-            [class.col-6]="showForgotPassword()"
-            [class.col-12]="!showForgotPassword()">
-            <a class="text-secondary text-decoration-none cursor-pointer" (click)="createUser()">
-              {{ labelCreateUser() || ('login.create.user' | ddrTranslate ) }}
-            </a>
-          </div>
-          }
-        </div>
+      @switch (view()) {
+        @case ('register') {
+          <ddr-login-register
+            [showLabels]="showLabelUser()"
+            [usernameEmail]="usernameEmail()"
+            [labelUsername]="labelUsername()"
+            [labelPlaceholderUsername]="labelPlaceholderUsername()"
+            [labelPassword]="labelPassword()"
+            [labelPlaceholderPassword]="labelPlaceholderPassword()"
+            [labelConfirmPassword]="labelConfirmPassword()"
+            [labelPlaceholderConfirmPassword]="labelPlaceholderConfirmPassword()"
+            [labelPasswordMismatch]="labelPasswordMismatch()"
+            [labelSubmit]="labelCreateAccount()"
+            [labelBack]="labelBackToLogin()"
+            (createAccount)="createAccount.emit($event)"
+            (back)="showLogin()">
+            <div register-fields>
+              <ng-content select="[register-fields]" />
+            </div>
+          </ddr-login-register>
         }
-      </form>
+        @case ('recover') {
+          <ddr-login-recover
+            [showLabels]="showLabelUser()"
+            [usernameEmail]="usernameEmail()"
+            [labelRecoverUser]="labelRecoverUser()"
+            [labelPlaceholderRecoverUser]="labelPlaceholderRecoverUser()"
+            [labelSubmit]="labelRecover()"
+            [labelBack]="labelBackToLogin()"
+            (recoverAccount)="recoverAccount.emit($event)"
+            (back)="showLogin()" />
+        }
+        @default {
+        <form (submit)="login($event)">
+          <div class="row g-0">
+            <div class="col-12">
+              @if (usernameEmail()) {
+                <ddr-input-email
+                  class="ddr-login__user-input"
+                  [label]="showLabelUser() ? labelUsername() || ('login.email' | ddrTranslate) : ''"
+                  [ariaLabel]="labelUsername() || ('login.email' | ddrTranslate)"
+                  [placeholder]="labelPlaceholderUsername() || ('login.placeholder.email' | ddrTranslate)"
+                  [border]="true"
+                  [size]="constants.SIZE.MEDIUM"
+                  autocomplete="username"
+                  [formField]="formLogin.username" />
+              } @else {
+                <ddr-input
+                  class="ddr-login__user-input"
+                  [label]="showLabelUser() ? labelUsername() || ('login.username' | ddrTranslate) : ''"
+                  [ariaLabel]="labelUsername() || ('login.username' | ddrTranslate)"
+                  [placeholder]="labelPlaceholderUsername() || ('login.placeholder.username' | ddrTranslate)"
+                  [border]="true"
+                  [size]="constants.SIZE.MEDIUM"
+                  autocomplete="username"
+                  [formField]="formLogin.username"  />
+              }
+            </div>
+
+          </div>
+          <div class="row g-0">
+            <div class="col-12">
+              <ddr-input-password class="ddr-login__input-password"
+                [label]="showLabelPassword() ? labelPassword() || ('login.password' | ddrTranslate) : ''"
+                [ariaLabel]="labelPassword() || ('login.password' | ddrTranslate)"
+                [placeholder]="labelPlaceholderPassword() || ('login.placeholder.password' | ddrTranslate)"
+                [formField]="formLogin.password" />
+            </div>
+          </div>
+
+          @if (showRememberMe()) {
+            <div class="row g-0 mt-2">
+              <div class="col-12">
+                <ddr-checkbox-binary class="ddr-login__remember-me"
+                  [label]="labelRememberMe() || ('login.remember.me' | ddrTranslate)"
+                  [(value)]="remember" />
+              </div>
+            </div>
+          }
+
+          <div class="row g-0 mt-3">
+            <div class="col-12">
+              <ddr-button class="ddr-login__submit-button"
+                [block]="true"
+                [type]="constants.TYPE_BUTTON.SUBMIT" 
+                [text]="labelSubmit() || ('login.submit' | ddrTranslate)"
+                [size]="constants.SIZE.MEDIUM" />
+            </div>
+          </div>
+
+          @if(showForgotPassword() || showCreateUser()){
+          <div class="row g-0">
+            @if(showForgotPassword()){
+            <div class="text-start mt-3 user-select-none" 
+              [class.col-6]="showCreateUser()"
+              [class.col-12]="!showCreateUser()">
+              <button type="button" class="ddr-login__link ddr-login__forgot-password btn btn-link p-0 border-0 align-baseline text-secondary text-decoration-none" (click)="recoverPassword()">
+                {{ labelForgotenPassword() || ('login.forgot.password' | ddrTranslate ) }}
+              </button>
+            </div>
+            }
+
+            @if(showCreateUser()){
+            <div class="text-end mt-3 user-select-none"
+              [class.col-6]="showForgotPassword()"
+              [class.col-12]="!showForgotPassword()">
+              <button type="button" class="ddr-login__link ddr-login__create-user btn btn-link p-0 border-0 align-baseline text-secondary text-decoration-none" (click)="createUser()">
+                {{ labelCreateUser() || ('login.create.user' | ddrTranslate ) }}
+              </button>
+            </div>
+            }
+          </div>
+          }
+        </form>
+        }
+      }
     </div>
 
     <div card-footer>

@@ -1,7 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { AnimationCallbackEvent, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { expect, describe, it, vi, beforeEach, afterEach } from 'vitest';
 import { DdrAccordionComponent } from './ddr-accordion.component';
 
@@ -49,7 +48,7 @@ describe('DdrAccordionComponent', () => {
   beforeEach(async () => {
     vi.useFakeTimers();
     await TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, AccordionHostComponent],
+      imports: [AccordionHostComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AccordionHostComponent);
@@ -141,7 +140,6 @@ describe('DdrAccordionComponent', () => {
       expect(query('.ddr-accordion__title--is-opened'), 'El título debe tener la clase abierto').not.toBeNull();
       expect(query('.ddr-accordion__content--is-opened'), 'El contenido debe tener la clase abierto').not.toBeNull();
       expect(query('.ddr-accordion__title--icon.bi-chevron-up'), 'Debe mostrar el icono chevron-up').not.toBeNull();
-      expect(query('.ddr-accordion__content')?.style.overflow, 'El overflow debe ser inherit').toBe('inherit');
     });
 
     it('should open and close when the open input changes from outside', () => {
@@ -181,11 +179,28 @@ describe('DdrAccordionComponent', () => {
       clickTitle();
 
       expect(accordion().state(), 'El estado de la animación debe pasar a close').toBe('close');
-      vi.advanceTimersByTime(400);
-      fixture.detectChanges();
-      expect(accordion().openAccordion(), 'Debe cerrarse tras la animación').toBe(false);
+      expect(accordion().openAccordion(), 'Debe cerrarse').toBe(false);
       expect(host.events, 'El host debe recibir false').toEqual([false]);
       expect(query('.projected-content'), 'No debe proyectar el contenido').toBeNull();
+    });
+  });
+
+  describe('close', () => {
+    it('should close an opened accordion and do nothing when it is closed', () => {
+      fixture.detectChanges();
+
+      accordion().close();
+      fixture.detectChanges();
+      expect(accordion().state(), 'Cerrado no debe cambiar de estado').toBe('close');
+      expect(host.events, 'No debe emitirse nada').toEqual([]);
+
+      clickTitle();
+      expect(accordion().openAccordion(), 'Debe abrirse').toBe(true);
+
+      accordion().close();
+      fixture.detectChanges();
+      expect(accordion().openAccordion(), 'Debe cerrarse con close()').toBe(false);
+      expect(host.events, 'Debe emitirse true y luego false').toEqual([true, false]);
     });
   });
 
@@ -202,6 +217,144 @@ describe('DdrAccordionComponent', () => {
     });
   });
 
+  describe('animation', () => {
+    // jsdom no implementa la Web Animations API, así que Angular no ejecuta animate.enter/leave en los tests:
+    // se simula element.animate y se llama a los callbacks como lo haría Angular tras el render.
+    class FakeAnimation extends EventTarget {
+      constructor(
+        readonly keyframes: Keyframe[],
+        readonly options: KeyframeAnimationOptions,
+      ) {
+        super();
+      }
+      finish() {
+        this.dispatchEvent(new Event('finish'));
+      }
+      cancel() {
+        this.dispatchEvent(new Event('cancel'));
+      }
+    }
+
+    let animations: FakeAnimation[];
+
+    const content = () => query('.ddr-accordion__content') as HTMLElement;
+    const body = () => query('.ddr-accordion__body') as HTMLElement;
+    const callbackEvent = (): AnimationCallbackEvent => ({ target: body(), animationComplete: vi.fn() });
+
+    beforeEach(() => {
+      animations = [];
+      const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+      proto['animate'] = vi.fn((keyframes: Keyframe[], options: KeyframeAnimationOptions) => {
+        const animation = new FakeAnimation(keyframes, options);
+        animations.push(animation);
+        return animation;
+      });
+      proto['getAnimations'] = vi.fn(() => animations);
+    });
+
+    afterEach(() => {
+      const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+      delete proto['animate'];
+      delete proto['getAnimations'];
+    });
+
+    it('should not animate the initial state', () => {
+      host.open.set(true);
+      fixture.detectChanges();
+      const event = callbackEvent();
+
+      accordion().onContentEnter(event);
+
+      expect(animations.length, 'No debe animarse el primer render').toBe(0);
+      expect(event.animationComplete, 'Debe completarse al momento').toHaveBeenCalled();
+    });
+
+    it('should animate the height when opening', () => {
+      fixture.detectChanges();
+      vi.advanceTimersByTime(0);
+      clickTitle();
+      const event = callbackEvent();
+
+      accordion().onContentEnter(event);
+
+      expect(animations.length, 'Debe lanzarse una animación al abrir').toBe(1);
+      expect(animations[0].keyframes[0], 'Debe partir de altura 0').toEqual(expect.objectContaining({ height: '0px' }));
+      expect(content().style.overflow, 'El overflow debe ser hidden durante la animación').toBe('hidden');
+      expect(event.animationComplete, 'No debe completarse antes de terminar').not.toHaveBeenCalled();
+
+      animations[0].finish();
+
+      expect(content().style.overflow, 'El overflow debe restaurarse tras la animación').toBe('');
+      expect(event.animationComplete, 'Debe completarse al terminar la animación').toHaveBeenCalled();
+    });
+
+    it('should keep the opened classes until the closing animation finishes', () => {
+      host.open.set(true);
+      fixture.detectChanges();
+      accordion().onContentEnter(callbackEvent());
+      vi.advanceTimersByTime(0);
+
+      clickTitle();
+
+      expect(host.events, 'Debe emitir false al momento').toEqual([false]);
+      expect(query('.ddr-accordion__title--icon.bi-chevron-down'), 'El icono debe cambiar al momento').not.toBeNull();
+      expect(content().classList, 'El contenedor debe seguir abierto durante la animación').toContain(
+        'ddr-accordion__content--is-opened',
+      );
+
+      const event = callbackEvent();
+      accordion().onContentLeave(event);
+
+      expect(animations.length, 'Debe lanzarse una animación al cerrar').toBe(1);
+      expect(animations[0].keyframes[1], 'Debe terminar en altura 0').toEqual(expect.objectContaining({ height: '0px' }));
+      expect(animations[0].options.fill, 'Debe mantenerse plegado hasta pintar las clases de cerrado').toBe('forwards');
+
+      animations[0].finish();
+      fixture.detectChanges();
+
+      expect(event.animationComplete, 'Debe avisar a Angular para retirar el contenido').toHaveBeenCalled();
+      expect(content().classList, 'El contenedor debe pasar a cerrado').toContain('ddr-accordion__content--is-closed');
+      expect(query('.ddr-accordion__title--is-closed'), 'El título debe pasar a cerrado').not.toBeNull();
+    });
+
+    it('should finish the previous animation when clicking during an animation', () => {
+      fixture.detectChanges();
+      vi.advanceTimersByTime(0);
+      clickTitle();
+      const enter = callbackEvent();
+      accordion().onContentEnter(enter);
+
+      clickTitle();
+      const leave = callbackEvent();
+      accordion().onContentLeave(leave);
+
+      expect(enter.animationComplete, 'La animación de entrada debe darse por terminada').toHaveBeenCalled();
+      expect(animations.length, 'Debe lanzarse la animación de salida').toBe(2);
+    });
+
+    it('should not animate when the user prefers reduced motion', () => {
+      const original = globalThis.matchMedia;
+      globalThis.matchMedia = vi.fn(() => ({ matches: true }) as MediaQueryList);
+      try {
+        host.open.set(true);
+        fixture.detectChanges();
+        accordion().onContentEnter(callbackEvent());
+        vi.advanceTimersByTime(0);
+
+        clickTitle();
+        const event = callbackEvent();
+        accordion().onContentLeave(event);
+        fixture.detectChanges();
+
+        expect(animations.length, 'No debe animarse con prefers-reduced-motion').toBe(0);
+        expect(event.animationComplete, 'Debe completarse al momento').toHaveBeenCalled();
+        expect(content().classList, 'El contenedor debe pasar a cerrado').toContain('ddr-accordion__content--is-closed');
+      } finally {
+        globalThis.matchMedia = original;
+      }
+    });
+  });
+
   describe('outputs', () => {
     it('should open immediately and emit true when clicking a closed accordion', () => {
       fixture.detectChanges();
@@ -213,17 +366,9 @@ describe('DdrAccordionComponent', () => {
       expect(host.events, 'El host debe recibir true').toEqual([true]);
       expect(accordion().state(), 'El estado debe pasar a open').toBe('open');
       expect(query('.projected-content'), 'Debe proyectar el contenido').not.toBeNull();
-      expect(query('.ddr-accordion__content')?.style.overflow, 'El overflow debe ser hidden durante la animación').toBe(
-        'hidden',
-      );
-
-      vi.advanceTimersByTime(400);
-      expect(query('.ddr-accordion__content')?.style.overflow, 'El overflow debe ser inherit tras la animación').toBe(
-        'inherit',
-      );
     });
 
-    it('should close after the animation and emit false when clicking an opened accordion', () => {
+    it('should close and emit false immediately when clicking an opened accordion', () => {
       host.open.set(true);
       fixture.detectChanges();
       vi.spyOn(accordion().clickOpen, 'emit');
@@ -231,12 +376,6 @@ describe('DdrAccordionComponent', () => {
       clickTitle();
 
       expect(accordion().state(), 'El estado debe pasar a close').toBe('close');
-      expect(accordion().clickOpen.emit, 'No debe emitir antes de terminar la animación').not.toHaveBeenCalled();
-      expect(query('.projected-content'), 'El contenido debe seguir visible durante la animación').not.toBeNull();
-
-      vi.advanceTimersByTime(400);
-      fixture.detectChanges();
-
       expect(accordion().clickOpen.emit, 'El evento clickOpen debe lanzarse con false').toHaveBeenCalledWith(false);
       expect(host.events, 'El host debe recibir false').toEqual([false]);
       expect(accordion().openAccordion(), 'Debe quedar cerrado').toBe(false);
@@ -248,10 +387,7 @@ describe('DdrAccordionComponent', () => {
       fixture.detectChanges();
 
       clickTitle();
-      vi.advanceTimersByTime(400);
       clickTitle();
-      vi.advanceTimersByTime(400);
-      fixture.detectChanges();
       clickTitle();
 
       expect(host.events, 'Debe emitir abrir, cerrar y abrir').toEqual([true, false, true]);

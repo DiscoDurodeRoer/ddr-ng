@@ -1,7 +1,6 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { expect, describe, it, vi, beforeEach, afterEach } from 'vitest';
 import { DdrOrientationDetail, DdrPositionDetail } from 'ddr-ng/types';
 import { DdrDetailComponent } from './ddr-detail.component';
@@ -37,8 +36,7 @@ describe('DdrDetailComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [DetailHostComponent],
-            providers: [provideNoopAnimations()]
+            imports: [DetailHostComponent]
         }).compileComponents();
 
         fixture = TestBed.createComponent(DetailHostComponent);

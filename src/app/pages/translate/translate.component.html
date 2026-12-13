@@ -71,13 +71,11 @@
 import &#123; provideRouter &#125; from '&#64;angular/router';
 import &#123; routes &#125; from './app.routes';
 import &#123; provideDdr &#125; from 'ddr-ng/providers/config';
-import &#123; provideAnimations &#125; from '&#64;angular/platform-browser/animations';
 
 export const appConfig: ApplicationConfig = &#123;
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideAnimations(),
     provideDdr(&#123;
       translate: &#123;
         path: `/assets/i18n/`,

@@ -27,7 +27,10 @@ describe('DdrSpinnerComponent', () => {
         expect(spinner().classList, 'Debe tener la clase ddr-overlay').toContain('ddr-overlay');
         expect(spinner().classList, 'No debe tener la clase embebida').not.toContain('ddr-spinner--overlay-embedded');
         expect(fixture.debugElement.query(By.css('.ddr-spinner--overlay__spinner')), 'Debe pintarse el contenedor del spinner').not.toBeNull();
-        expect(fixture.debugElement.query(By.css('.ddr-spinner__spinner-default[role="status"]')), 'Debe pintarse el spinner por defecto').not.toBeNull();
+        expect(spinner().getAttribute('role'), 'El contenedor debe tener role status').toBe('status');
+        expect(fixture.debugElement.query(By.css('.ddr-spinner__spinner-default[aria-hidden="true"]')), 'Debe pintarse el spinner por defecto oculto al lector').not.toBeNull();
+        expect(fixture.debugElement.query(By.css('.ddr-spinner__spinner-default--large')), 'El tamaño por defecto debe ser large').not.toBeNull();
+        expect(fixture.debugElement.query(By.css('.visually-hidden')).nativeElement.textContent.trim(), 'Debe pintarse el texto de carga oculto').toBe('spinner.loading');
         expect(fixture.debugElement.query(By.css('img')), 'No debe pintarse imagen').toBeNull();
     });
 
@@ -50,8 +53,27 @@ describe('DdrSpinnerComponent', () => {
         const img = fixture.debugElement.query(By.css('img'));
         expect(img, 'Debe pintarse la imagen').not.toBeNull();
         expect(img.nativeElement.getAttribute('src'), 'La imagen debe usar pathImg').toBe('/img/spinner.gif');
-        expect(img.nativeElement.getAttribute('alt'), 'La imagen debe tener texto alternativo').toBe('spinner');
+        expect(img.nativeElement.getAttribute('alt'), 'La imagen debe tener texto alternativo').toBe('spinner.loading');
         expect(fixture.debugElement.query(By.css('.ddr-spinner__spinner-default')), 'No debe pintarse el spinner por defecto').toBeNull();
+    });
+
+    it('should use the label as hidden text and as alt of the image', () => {
+        component.label.set('Cargando posts');
+        fixture.detectChanges();
+        expect(fixture.debugElement.query(By.css('.visually-hidden')).nativeElement.textContent.trim(), 'Debe pintarse el label').toBe('Cargando posts');
+
+        component.pathImg.set('/img/spinner.gif');
+        fixture.detectChanges();
+        expect(fixture.debugElement.query(By.css('img')).nativeElement.getAttribute('alt'), 'El alt debe ser el label').toBe('Cargando posts');
+        expect(fixture.debugElement.query(By.css('.visually-hidden')), 'Con imagen no se duplica el texto').toBeNull();
+    });
+
+    it('should apply the size class to the default spinner', () => {
+        component.size.set('small');
+        fixture.detectChanges();
+        const el = fixture.debugElement.query(By.css('.ddr-spinner__spinner-default')).nativeElement as HTMLElement;
+        expect(el.classList, 'Debe tener la clase de tamaño small').toContain('ddr-spinner__spinner-default--small');
+        expect(el.classList, 'Debe mantener spinner-border').toContain('spinner-border');
     });
 
     it('should go back to the default spinner when pathImg is cleared', () => {

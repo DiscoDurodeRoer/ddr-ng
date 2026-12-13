@@ -1,0 +1,43 @@
+<div class="ddr-input-email" [class.d-none]="hidden()">
+  <ddr-input class="ddr-input-email__input"
+    [label]="label()"
+    [ariaLabel]="ariaLabel()"
+    [placeholder]="placeholder()"
+    [border]="border()"
+    [size]="size()"
+    [dirty]="dirty()"
+    [validate]="validate()"
+    [required]="required()"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [labelBold]="labelBold()"
+    [inline]="inline()"
+    [pattern]="pattern()"
+    [minLength]="minLength()"
+    [maxLength]="maxLength()"
+    [errors]="errors()"
+    [name]="name()"
+    [tooltipOrientation]="tooltipOrientation()"
+    [tooltipText]="tooltipText()"
+    [transparent]="transparent()"
+    [focus]="focus()"
+    [autocomplete]="autocomplete()"
+    [(value)]="value"
+    (hasErrors)="onHasErrors($event)"
+    (keyPressed)="onKeyPressed($event)"
+    (inputText)="onInputText($event)"
+    (clickInput)="onClickInput($event)"
+    (focusLost)="onFocusLost()">
+
+    <ng-template #templateValid>
+      <ng-container [ngTemplateOutlet]="templateValidOutside()" />
+    </ng-template>
+
+    <ng-template #templateErrors let-errors="errors">
+      <ng-container
+        [ngTemplateOutlet]="templateErrorsOutside()"
+        [ngTemplateOutletContext]="{ errors }" />
+    </ng-template>
+
+  </ddr-input>
+</div>

@@ -27,6 +27,7 @@ export class AppComponent {
   private activatedRoute: ActivatedRoute = inject(ActivatedRoute);
   private titleService: Title = inject(Title);
 
+
   constructor() {
     this.router.events
       .pipe(

@@ -2,13 +2,15 @@
   class="ddr-dropdown user-select-none"
   [class.d-inline-block]="inline()"
   [class.ddr-dropdown--selectionable]="!disabled()"
+  (keydown)="onKeydown($event)"
 >
   <!-- Option orientations TOP -->
   @if (showItems() && orientation() == constants.ORIENTATION_DROPDOWN.TOP) {
     <div
       class="ddr-dropdown__panel-items ddr-dropdown__panel-items--top"
       [class.ddr-dropdown__panel-items--modal]="modalOptions()"
-      [@overlayAnimationTop]="{ value: 'visible' }"
+      animate.enter="ddr-dropdown__panel-items--enter-top"
+      animate.leave="ddr-dropdown__panel-items--leave-top"
     >
       <ng-container [ngTemplateOutlet]="commonTemplate" />
     </div>
@@ -49,7 +51,8 @@
     <div
       class="ddr-dropdown__panel-items"
       [class.ddr-dropdown__panel-items--modal]="modalOptions()"
-      [@overlayAnimationBottom]="{ value: 'visible' }"
+      animate.enter="ddr-dropdown__panel-items--enter-bottom"
+      animate.leave="ddr-dropdown__panel-items--leave-bottom"
     >
       <ng-container [ngTemplateOutlet]="commonTemplate" />
     </div>
@@ -60,7 +63,14 @@
       <div class="ddr-dropdown__panel-items--search">
         @if (showFilter() && options().length > 0) {
           <input
+            #filterInput
             type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            [attr.aria-controls]="listboxId"
+            [attr.aria-activedescendant]="activeOptionId()"
+            [attr.aria-label]="labelPlaceholderFilter() | ddrTranslate"
             [formField]="filterForm.filter"
             class="form-control ddr-dropdown__panel-items--search--input"
             [placeholder]="labelPlaceholderFilter() | ddrTranslate"
@@ -79,11 +89,23 @@
           }}</span>
         </div>
       } @else {
-        <ul [class.ddr-dropdown__panel-items__with-filter]="showFilter()">
+        <ul
+          role="listbox"
+          [id]="listboxId"
+          [attr.aria-label]="label() || ariaLabel()"
+          [class.ddr-dropdown__panel-items__with-filter]="showFilter()"
+        >
           @for (item of optionsShow(); track item.value; let index = $index) {
             <li
+              role="option"
+              [id]="optionId(index)"
+              [attr.aria-selected]="!!item.selected"
+              [attr.aria-disabled]="item.disabled ? true : null"
               class="d-flex align-items-center cursor-pointer ddr-dropdown__panel-items__item"
               [class.ddr-dropdown__panel-items__item--active]="item.selected"
+              [class.ddr-dropdown__panel-items__item--focused]="index === activeIndex()"
+              [class.ddr-dropdown__panel-items__item--disabled]="item.disabled"
+              (mouseenter)="activeIndex.set(index)"
               (click)="onSelectItem(item)"
             >
               @if (itemTemplateOutside()) {

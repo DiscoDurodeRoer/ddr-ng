@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { expect, describe, it, vi, beforeEach } from 'vitest';
 import { DdrButtonSplitComponent } from 'ddr-ng/components/button-split';
 import { DdrTranslatePipe } from 'ddr-ng/translate';
@@ -32,9 +31,6 @@ describe('DdrTableComponent', () => {
                 DdrTranslatePipe,
                 DdrTableComponent,
                 DdrNestedPropertyPipe
-            ],
-            providers: [
-                provideAnimations()
             ]
         }).compileComponents();
 

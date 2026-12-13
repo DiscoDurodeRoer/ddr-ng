@@ -33,6 +33,10 @@
                 background: none;
             }
 
+            &--disabled {
+                cursor: default;
+            }
+
             &--icon{
                 color: #FFF;
             }
@@ -45,8 +49,45 @@
             margin-left: 5px;
             font-size: 20px;
         }
+
+        &--disabled {
+            opacity: 0.5;
+        }
         
     }
 
+    &--small {
+        .ddr-radio__container {
+            height: 20px;
+
+            &--input {
+                width: 20px;
+                min-width: 20px;
+                height: 20px;
+                font-size: 14px;
+            }
+
+            &--label {
+                font-size: 16px;
+            }
+        }
+    }
+
+    &--large {
+        .ddr-radio__container {
+            height: 32px;
+
+            &--input {
+                width: 32px;
+                min-width: 32px;
+                height: 32px;
+                font-size: 22px;
+            }
+
+            &--label {
+                font-size: 24px;
+            }
+        }
+    }
 
 }

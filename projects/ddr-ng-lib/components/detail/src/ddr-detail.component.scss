@@ -27,6 +27,61 @@
     box-shadow: 5px 5px 5px 1px rgba(0, 0, 0, 0.75);
   }
 
+  &--slide-right-to-right-enter {
+    animation: ddr-detail-slide-right-to-right 600ms ease-in;
+  }
+
+  &--slide-right-to-right-leave {
+    animation: ddr-detail-slide-right-to-right 600ms ease-in reverse forwards;
+  }
+
+  &--slide-left-to-right-enter {
+    animation: ddr-detail-slide-left-to-right 600ms ease-in;
+  }
+
+  &--slide-left-to-right-leave {
+    animation: ddr-detail-slide-left-to-right 600ms ease-in reverse forwards;
+  }
+
+  &--slide-right-to-left-enter {
+    animation: ddr-detail-slide-right-to-left 600ms ease-in;
+  }
+
+  &--slide-right-to-left-leave {
+    animation: ddr-detail-slide-right-to-left 600ms ease-in reverse forwards;
+  }
+
+  &--slide-left-to-left-enter {
+    animation: ddr-detail-slide-left-to-left 600ms ease-in;
+  }
+
+  &--slide-left-to-left-leave {
+    animation: ddr-detail-slide-left-to-left 600ms ease-in reverse forwards;
+  }
+
+  &--slide-top-enter {
+    animation: ddr-detail-slide-top 600ms ease-in;
+  }
+
+  &--slide-top-leave {
+    animation: ddr-detail-slide-top 600ms ease-in reverse forwards;
+  }
+
+  &--slide-bottom-enter {
+    animation: ddr-detail-slide-bottom 600ms ease-in;
+  }
+
+  &--slide-bottom-leave {
+    animation: ddr-detail-slide-bottom 600ms ease-in reverse forwards;
+  }
+
+  // Sin animación, animate.leave retira el panel al momento
+  @media (prefers-reduced-motion: reduce) {
+    &[class*='ddr-detail--slide-'] {
+      animation: none;
+    }
+  }
+
   @media (min-width: 992px) {
     width: 40%;
   }
@@ -56,5 +111,65 @@
     }
 
 
+  }
+}
+
+@keyframes ddr-detail-slide-right-to-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translate(0);
+  }
+}
+
+@keyframes ddr-detail-slide-left-to-right {
+  from {
+    transform: translateX(-200%);
+  }
+
+  to {
+    transform: translate(0);
+  }
+}
+
+@keyframes ddr-detail-slide-right-to-left {
+  from {
+    transform: translateX(200%);
+  }
+
+  to {
+    transform: translate(0);
+  }
+}
+
+@keyframes ddr-detail-slide-left-to-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translate(0);
+  }
+}
+
+@keyframes ddr-detail-slide-top {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translate(0);
+  }
+}
+
+@keyframes ddr-detail-slide-bottom {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translate(0);
   }
 }

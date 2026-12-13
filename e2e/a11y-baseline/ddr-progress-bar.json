@@ -1,0 +1,24 @@
+{
+  "ddr-blue": {
+    "button-name": 6,
+    "color-contrast": 10,
+    "scrollable-region-focusable": 2,
+    "aria-progressbar-name": 6
+  },
+  "ddr-dark": {
+    "button-name": 6,
+    "color-contrast": 6,
+    "scrollable-region-focusable": 2,
+    "aria-progressbar-name": 6
+  },
+  "ddr-purple": {
+    "button-name": 6,
+    "scrollable-region-focusable": 2,
+    "aria-progressbar-name": 6
+  },
+  "ddr-light": {
+    "button-name": 6,
+    "scrollable-region-focusable": 2,
+    "aria-progressbar-name": 6
+  }
+}

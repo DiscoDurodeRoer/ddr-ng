@@ -7,7 +7,7 @@ import { DdrSpinnerBlockDirective } from './ddr-spinner-block.directive';
 @Component({
     imports: [DdrSpinnerBlockDirective],
     template: `
-        <div class="host-block" ddrSpinnerBlock [spinnerShow]="show()" [spinnerPathImg]="pathImg()">
+        <div class="host-block" ddrSpinnerBlock [spinnerShow]="show()" [spinnerPathImg]="pathImg()" [spinnerLabel]="label()" [spinnerSize]="size()">
             <span class="host-content">Contenido bloqueado</span>
         </div>
     `
@@ -15,6 +15,8 @@ import { DdrSpinnerBlockDirective } from './ddr-spinner-block.directive';
 class SpinnerBlockHostComponent {
     readonly show = signal<boolean>(false);
     readonly pathImg = signal<string>('');
+    readonly label = signal<string>('spinner.loading');
+    readonly size = signal<'small' | 'medium' | 'large'>('large');
 }
 
 describe('DdrSpinnerBlockDirective', () => {
@@ -96,5 +98,41 @@ describe('DdrSpinnerBlockDirective', () => {
         const img = spinners()[0].querySelector('img');
         expect(img, 'Debe pintarse la nueva imagen').not.toBeNull();
         expect(img!.getAttribute('src'), 'La imagen debe actualizarse').toBe('/img/spinner.gif');
+    });
+
+    it('should position the element and give it height while the spinner is shown', () => {
+        host.show.set(true);
+        fixture.detectChanges();
+
+        expect(block().classList, 'Debe añadirse la clase ddr-spinner-block').toContain('ddr-spinner-block');
+        expect(block().classList, 'Un elemento estático debe posicionarse').toContain('ddr-spinner-block--relative');
+
+        host.show.set(false);
+        fixture.detectChanges();
+
+        expect(block().classList, 'Debe quitarse la clase ddr-spinner-block').not.toContain('ddr-spinner-block');
+        expect(block().classList, 'Debe quitarse la clase de posicionamiento').not.toContain('ddr-spinner-block--relative');
+    });
+
+    it('should not change the position of an already positioned element', () => {
+        block().style.position = 'absolute';
+        host.show.set(true);
+        fixture.detectChanges();
+
+        expect(block().classList, 'No debe forzarse position relative').not.toContain('ddr-spinner-block--relative');
+    });
+
+    it('should pass spinnerLabel and spinnerSize to the spinner', () => {
+        host.label.set('Cargando listado');
+        host.size.set('medium');
+        host.show.set(true);
+        fixture.detectChanges();
+
+        expect(spinners()[0].querySelector('.visually-hidden')!.textContent!.trim(), 'Debe usarse spinnerLabel').toBe('Cargando listado');
+        expect(spinners()[0].querySelector('.ddr-spinner__spinner-default--medium'), 'Debe usarse spinnerSize').not.toBeNull();
+
+        host.label.set('Otro texto');
+        fixture.detectChanges();
+        expect(spinners()[0].querySelector('.visually-hidden')!.textContent!.trim(), 'Debe actualizarse con el spinner visible').toBe('Otro texto');
     });
 });

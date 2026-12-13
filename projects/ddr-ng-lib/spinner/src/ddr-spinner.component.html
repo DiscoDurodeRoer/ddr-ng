@@ -1,4 +1,5 @@
 <div class="ddr-spinner" 
+  role="status"
   [class.ddr-spinner--overlay]="!embedded()"
   [class.ddr-overlay]="!embedded()"
   [class.ddr-spinner--overlay-embedded]="embedded()"
@@ -7,9 +8,10 @@
     [class.ddr-spinner--overlay__spinner]="!embedded()"
     [class.ddr-spinner--overlay-embedded__spinner-embedded]="embedded()">
     @if(pathImg()){
-      <img [src]="pathImg()" alt="spinner">
+      <img [src]="pathImg()" [alt]="label() | ddrTranslate">
     }@else{
-      <div class="ddr-spinner__spinner-default spinner-border" role="status"></div>
+      <div class="ddr-spinner__spinner-default spinner-border" [class]="'ddr-spinner__spinner-default--' + size()" aria-hidden="true"></div>
+      <span class="visually-hidden">{{ label() | ddrTranslate }}</span>
     }
   </div>
 </div>

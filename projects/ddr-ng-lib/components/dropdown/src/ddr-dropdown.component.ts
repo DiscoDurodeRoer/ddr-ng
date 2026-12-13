@@ -1,11 +1,4 @@
 import {
-  animate,
-  state,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
-import {
   Component,
   inject,
   TemplateRef,
@@ -23,6 +16,9 @@ import {
   effect,
   computed,
   Signal,
+  ElementRef,
+  untracked,
+  afterRenderEffect,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
@@ -42,6 +38,8 @@ import { DdrClickOutsideDirective } from 'ddr-ng/directives/click-outside';
 import { DdrSelectItem } from 'ddr-ng/models';
 import { DdrInputGroupComponent } from 'ddr-ng/components/input-group';
 
+let nextDropdownId = 0;
+
 @Component({
   selector: 'ddr-dropdown',
   templateUrl: './ddr-dropdown.component.html',
@@ -54,44 +52,6 @@ import { DdrInputGroupComponent } from 'ddr-ng/components/input-group';
     NgTemplateOutlet,
     FormField,
   ],
-  animations: [
-    trigger('overlayAnimationBottom', [
-      state(
-        'void',
-        style({
-          transform: 'translateY(5%)',
-          opacity: 0,
-        }),
-      ),
-      state(
-        'visible',
-        style({
-          transform: 'translate(0)',
-          opacity: 1,
-        }),
-      ),
-      transition('void => visible', animate('225ms ease-out')),
-      transition('visible => void', animate('195ms ease-in')),
-    ]),
-    trigger('overlayAnimationTop', [
-      state(
-        'void',
-        style({
-          transform: 'translateY(100%)',
-          opacity: 0,
-        }),
-      ),
-      state(
-        'visible',
-        style({
-          transform: 'translateY(0)',
-          opacity: 1,
-        }),
-      ),
-      transition('void => visible', animate('225ms ease-out')),
-      transition('visible => void', animate('195ms ease-in')),
-    ]),
-  ]
 })
 export class DdrDropdownComponent<T> implements FormValueControl<T | null> {
   
@@ -132,8 +92,19 @@ export class DdrDropdownComponent<T> implements FormValueControl<T | null> {
   readonly templateErrorsOutside = contentChild<TemplateRef<any> | null>('templateErrors');
 
   readonly inputGroup = viewChild.required(DdrInputGroupComponent);
+  readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filterInput');
 
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+
+  public readonly listboxId: string = `ddr-dropdown-listbox-${nextDropdownId++}`;
   public showItems: WritableSignal<boolean> = signal<boolean>(false);
+  /** Index (in optionsShow) of the option highlighted with the keyboard. */
+  public activeIndex: WritableSignal<number> = signal<number>(-1);
+  public activeOptionId: Signal<string | null> = computed<string | null>(() =>
+    this.showItems() && this.activeIndex() >= 0 && this.activeIndex() < this.optionsShow().length
+      ? this.optionId(this.activeIndex())
+      : null,
+  );
   public optionsShow: Signal<DdrSelectItem<T>[]> = computed<DdrSelectItem<T>[]>(
     () =>
       !this.options()?.length
@@ -177,6 +148,131 @@ export class DdrDropdownComponent<T> implements FormValueControl<T | null> {
 
   constructor() {
     effect(() => this.selectValue(this.value()));
+
+    // Typing in the filter highlights the first result again
+    effect(() => {
+      this.filterForm.filter().value();
+      this.activeIndex.set(untracked(() => (this.showItems() ? 0 : -1)));
+    });
+
+    // When the panel opens: highlight the selected option and move the focus to the filter
+    effect(() => {
+      if (this.showItems()) {
+        untracked(() => {
+          const selected = this.optionsShow().findIndex((option) => option.selected);
+          this.activeIndex.set(selected >= 0 ? selected : 0);
+        });
+        setTimeout(() => (this.filterInput()?.nativeElement ?? this.triggerInput())?.focus());
+      } else {
+        this.activeIndex.set(-1);
+      }
+    });
+
+    // Combobox semantics of the trigger input and scroll of the highlighted option
+    afterRenderEffect(() => {
+      const trigger = this.triggerInput();
+      const open = this.showItems();
+      const activeId = this.activeOptionId();
+      if (trigger) {
+        trigger.setAttribute('role', 'combobox');
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', String(open));
+        this.toggleAttribute(trigger, 'aria-controls', open ? this.listboxId : null);
+        this.toggleAttribute(trigger, 'aria-activedescendant', open && !this.filterInput() ? activeId : null);
+      }
+      if (activeId) {
+        this.host.nativeElement.querySelector(`#${activeId}`)?.scrollIntoView?.({ block: 'nearest' });
+      }
+    });
+  }
+
+  optionId(index: number): string {
+    return `${this.listboxId}-option-${index}`;
+  }
+
+  private triggerInput(): HTMLInputElement | null {
+    return this.host.nativeElement.querySelector<HTMLInputElement>('ddr-input-group input');
+  }
+
+  private toggleAttribute(element: HTMLElement, name: string, value: string | null) {
+    if (value) {
+      element.setAttribute(name, value);
+    } else {
+      element.removeAttribute(name);
+    }
+  }
+
+  onKeydown(event: KeyboardEvent) {
+    if (this.disabled()) {
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    const inFilter = !!target && target === this.filterInput()?.nativeElement;
+
+    if (!this.showItems()) {
+      const onTrigger = !!target && target === this.triggerInput();
+      if (onTrigger && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        this.showItems.set(true);
+      }
+      return;
+    }
+
+    const total = this.optionsShow().length;
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        if (total) this.activeIndex.update((index) => (index + 1) % total);
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        if (total) this.activeIndex.update((index) => (index <= 0 ? total - 1 : index - 1));
+        break;
+      case 'Home':
+        if (!inFilter && total) {
+          event.preventDefault();
+          this.activeIndex.set(0);
+        }
+        break;
+      case 'End':
+        if (!inFilter && total) {
+          event.preventDefault();
+          this.activeIndex.set(total - 1);
+        }
+        break;
+      case ' ':
+        if (inFilter) break;
+        event.preventDefault();
+        this.selectActive();
+        break;
+      case 'Enter':
+        event.preventDefault();
+        this.selectActive();
+        break;
+      case 'Escape':
+        event.preventDefault();
+        this.closeAndFocusTrigger();
+        break;
+      case 'Tab':
+        this.showItems.set(false);
+        break;
+    }
+  }
+
+  private selectActive() {
+    const item = this.optionsShow()[this.activeIndex()];
+    if (!item || item.disabled) {
+      return;
+    }
+    this.onSelectItem(item);
+    if (!this.showItems()) {
+      this.triggerInput()?.focus();
+    }
+  }
+
+  private closeAndFocusTrigger() {
+    this.showItems.set(false);
+    this.triggerInput()?.focus();
   }
 
   private selectValue(value: T | null) {
@@ -201,6 +297,9 @@ export class DdrDropdownComponent<T> implements FormValueControl<T | null> {
   }
 
   onSelectItem(item: DdrSelectItem<T>) {
+    if (item.disabled) {
+      return;
+    }
     if (this.allowDeselect() || !item.selected) {
       item.selected = !item.selected;
 

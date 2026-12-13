@@ -6,7 +6,7 @@ import { provideDdrTheme } from './ddr-theme.provide';
 
 describe('DdrThemeService', () => {
 
-    const clearThemes = () => document.body.classList.remove('ddr-blue', 'ddr-dark', 'ddr-purple');
+    const clearThemes = () => document.body.classList.remove('ddr-blue', 'ddr-dark', 'ddr-purple', 'ddr-light');
 
     afterEach(() => clearThemes());
 
@@ -48,11 +48,11 @@ describe('DdrThemeService', () => {
         expect(service.currentTheme(), 'En servidor no hay tema').toBeNull();
     });
 
-    it('should apply ddr-blue by default with provideDdrTheme', () => {
+    it('should apply ddr-light by default with provideDdrTheme', () => {
         TestBed.configureTestingModule({ providers: [provideDdrTheme()] });
         // El app initializer se ejecuta al crear el entorno de TestBed
         TestBed.inject(DdrThemeService);
 
-        expect(document.body.classList.contains('ddr-blue'), 'Debe aplicarse el tema por defecto').toBe(true);
+        expect(document.body.classList.contains('ddr-light'), 'Debe aplicarse el tema por defecto').toBe(true);
     });
 });

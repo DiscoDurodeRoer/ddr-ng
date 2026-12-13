@@ -1,6 +1,6 @@
 # DDR-NG
 
-[![npm version](https://img.shields.io/badge/npm-v22.1.0-blue)](https://www.npmjs.com/package/ddr-ng/v/22.1.0)
+[![npm version](https://img.shields.io/badge/npm-v22.1.1-blue)](https://www.npmjs.com/package/ddr-ng/v/22.1.1)
 
 
 [![Discord](https://img.shields.io/badge/discord-ddr--ng-5865F2?logo=discord&logoColor=white)](https://discord.gg/Drgv4JRqxu)
@@ -28,7 +28,7 @@ It is a set of reusable components, services, pipes and directives for our proje
 To install the ddr library, run the following command:
 
 ```bash
-npm install ddr-ng@22.1.0
+npm install ddr-ng@22.1.1
 ```
 
 ## 🛠️ What should we include in the angular.json file?
@@ -37,7 +37,7 @@ We will add the following in **styles**:
 
 ```json
 "styles": [
-  "node_modules/ddr-ng/resources/themes/ddr-blue.scss",
+  "node_modules/ddr-ng/resources/themes/ddr-light.scss",
   "node_modules/bootstrap/dist/css/bootstrap.min.css",
   "node_modules/bootstrap-icons/font/bootstrap-icons.css",
   "src/styles.scss"
@@ -51,6 +51,7 @@ If you want to have all available themes, you can add them all in styles
   "node_modules/ddr-ng/resources/themes/ddr-blue.scss",
   "node_modules/ddr-ng/resources/themes/ddr-dark.scss",
   "node_modules/ddr-ng/resources/themes/ddr-purple.scss",
+  "node_modules/ddr-ng/resources/themes/ddr-light.scss",
   "node_modules/bootstrap/dist/css/bootstrap.min.css",
   "node_modules/bootstrap-icons/font/bootstrap-icons.css",
   "src/styles.scss"
@@ -65,16 +66,14 @@ To configure the library, you must add the "provideDdr" provider to the provider
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideDdr } from 'ddr-ng/providers/config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    provideAnimations(),
     provideDdr({
       theme: {
-        name: 'ddr-blue'
+        name: 'ddr-light'
       },
       translate: {
         path: `/assets/i18n/`,

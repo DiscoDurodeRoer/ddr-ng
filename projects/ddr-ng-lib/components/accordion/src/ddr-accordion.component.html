@@ -1,10 +1,9 @@
-
 <div class="ddr-accordion" [class.ddr-accordion--shadow]="shadow()">
-  <div class="ddr-accordion__title cursor-pointer" 
-    [class.ddr-accordion__title--is-opened]="openAccordion()" 
-    [class.ddr-accordion__title--is-closed]="!openAccordion()"
+  <div class="ddr-accordion__title cursor-pointer"
+    [class.ddr-accordion__title--is-opened]="contentOpened()"
+    [class.ddr-accordion__title--is-closed]="!contentOpened()"
     [class.border]="border()"
-    [class.ddr-accordion__title--slim]="slim()" 
+    [class.ddr-accordion__title--slim]="slim()"
     (click)="openClose()">
     <div class="row">
       <div class="col-md-11 col-10 text-start">
@@ -20,13 +19,16 @@
     </div>
   </div>
   <div class="ddr-accordion__content" #contentAccordion
-    [@slideInOut]="animate() ? state() : null"
-    [class.ddr-accordion__content--is-opened]="openAccordion()"
-    [class.ddr-accordion__content--is-closed]="!openAccordion()"
+    [class.ddr-accordion__content--is-opened]="contentOpened()"
+    [class.ddr-accordion__content--is-closed]="!contentOpened()"
     [class.border]="border()"
     [class.ddr-accordion__content--slim]="slim()">
     @if(openAccordion()){
-      <ng-content select="[content-accordion]" />
+      <div class="ddr-accordion__body"
+        (animate.enter)="onContentEnter($event)"
+        (animate.leave)="onContentLeave($event)">
+        <ng-content select="[content-accordion]" />
+      </div>
     }
   </div>
 </div>

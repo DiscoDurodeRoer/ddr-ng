@@ -1,0 +1,13 @@
+<ddr-accordion-multiple [allowMultiple]="true">
+    @for (item of items; track item) {
+        <ddr-accordion
+            [titleAccordion]="'accordion.multiple.title.' + item | ddrTranslate"
+            [slim]="true"
+            [shadow]="false"
+            [open]="item === 1">
+            <div content-accordion>
+                <p>{{'accordion.multiple.content.' + item | ddrTranslate}}</p>
+            </div>
+        </ddr-accordion>
+    }
+</ddr-accordion-multiple>

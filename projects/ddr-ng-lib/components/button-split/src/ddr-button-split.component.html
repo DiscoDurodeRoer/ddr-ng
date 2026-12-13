@@ -34,7 +34,8 @@
       <div
         [class]="'ddr-button-split__options ddr-button-split__options--position-' + position()"
         [class.ddr-button-split__options--with-text]="!showOnlyIcon()"
-        [@overlayAnimation]="{ value: 'visible' }"
+        animate.enter="ddr-button-split__options--enter"
+        animate.leave="ddr-button-split__options--leave"
         ddrClickOutside
         (clickOutside)="hideOptions()">
         <ul>

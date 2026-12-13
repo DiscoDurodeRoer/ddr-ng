@@ -5,7 +5,8 @@
   'ddr-toast-container--bottom-left': orientation == constants.ORIENTATION.BOTTOM_LEFT
   }">
   @for(toast of toasts; track toast; let index = $index){
-  <div [@overlayAnimation]="toast.rendered ? 'visible' : 'void'"
+  <div animate.enter="ddr-toast-container__ddr-toast--enter"
+    animate.leave="ddr-toast-container__ddr-toast--leave"
     [class]="'ddr-toast-container__ddr-toast ddr-toast-container__ddr-toast--' + toast.status">
     <div class="ddr-toast-container__ddr-toast__title text-light">
       <span class="ddr-toast-container__ddr-toast__title__message">{{toast.title}}</span>

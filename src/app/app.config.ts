@@ -5,7 +5,6 @@ import {
 } from '@angular/router';
 import { routes } from './app.routes';
 import { environment } from '../environments/environment';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideDdr } from 'ddr-ng/providers/config';
 
 export const appConfig: ApplicationConfig = {
@@ -15,14 +14,17 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'top',
         anchorScrolling: 'enabled',
       })),
-    provideAnimations(),
     provideDdr({
       theme: {
-        name: 'ddr-blue'
+        name: 'ddr-light'
       },
       translate: {
         path: `${environment.urlData}/i18n/`,
-        language: 'en'
+        language: 'en',
+        availableLanguages: [
+          { label: 'English', value: 'en' },
+          { label: 'Español', value: 'es' }
+        ]
       }
     })
   ]

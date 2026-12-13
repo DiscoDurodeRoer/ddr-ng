@@ -48,6 +48,8 @@ export class DdrButtonComponent {
   readonly tooltipText = input<string>();
   readonly tooltipOrientation = input<DdrOrientationTooltip>(this.constants.ORIENTATION.TOP);
   readonly transparent: InputSignal<boolean> = input<boolean>(false);
+  /** Bordes completamente redondeados (forma de píldora) */
+  readonly round: InputSignal<boolean> = input<boolean>(false);
   /** aria-label del botón. Si hay texto, sustituye al texto como nombre accesible */
   readonly ariaLabel: InputSignal<string | undefined> = input<string | undefined>(undefined)
   /** aria-pressed del botón, para botones que se quedan marcados (p. ej. una opción seleccionada). Sin valor no se añade */

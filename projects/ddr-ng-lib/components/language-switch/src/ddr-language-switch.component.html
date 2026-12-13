@@ -1,0 +1,24 @@
+<div class="ddr-language-switch" [class.d-inline-block]="inline()">
+  <ddr-dropdown
+    [options]="options()"
+    [value]="currentLanguage()"
+    [showFilter]="showFilter()"
+    [translate]="translateLabels()"
+    [label]="label()"
+    [name]="name()"
+    [inline]="inline()"
+    [disabled]="disabled()"
+    [size]="size()"
+    [transparent]="transparent()"
+    [ariaLabel]="ariaLabel()"
+    (selectItem)="onSelectLanguage($event)"
+  >
+    <ng-template #itemTemplate let-item="item">
+      @if (translateLabels()) {
+        <span>{{ item.label | ddrTranslate }}</span>
+      } @else {
+        <span [attr.lang]="item.value">{{ item.label }}</span>
+      }
+    </ng-template>
+  </ddr-dropdown>
+</div>

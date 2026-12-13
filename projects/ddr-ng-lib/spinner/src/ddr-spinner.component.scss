@@ -33,5 +33,31 @@
     &__spinner-default {
         width: 5rem;
         height: 5rem;
+
+        &--medium {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        &--small {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-width: 0.2em;
+        }
+
+        // Bootstrap ya ralentiza el giro con movimiento reducido; aquí se ralentiza más
+        @media (prefers-reduced-motion: reduce) {
+            --bs-spinner-animation-speed: 3s;
+        }
+    }
+}
+
+/* Elemento con ddrSpinnerBlock mientras se muestra el spinner: el overlay
+   incrustado es absoluto, así que necesita un contenedor posicionado y con altura */
+.ddr-spinner-block {
+    min-height: 100px;
+
+    &--relative {
+        position: relative;
     }
 }

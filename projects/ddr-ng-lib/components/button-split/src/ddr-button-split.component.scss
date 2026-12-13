@@ -63,6 +63,22 @@
 
     &__options {
 
+        &--enter {
+            animation: ddr-button-split-options-enter 225ms ease-out;
+        }
+
+        &--leave {
+            animation: ddr-button-split-options-enter 195ms ease-in reverse forwards;
+        }
+
+        // Sin animación, animate.leave retira el panel al momento
+        @media (prefers-reduced-motion: reduce) {
+            &--enter,
+            &--leave {
+                animation: none;
+            }
+        }
+
         &--with-text {
             min-width: 200px;
         }
@@ -112,4 +128,16 @@
 
     }
 
+}
+
+@keyframes ddr-button-split-options-enter {
+    from {
+        transform: translateY(5%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(0);
+        opacity: 1;
+    }
 }

@@ -102,6 +102,45 @@ describe('DdrCheckboxComponent', () => {
     expect(root.classList.contains('flex-column'), 'Sin columna con inline').toBe(false);
     expect(fixture.nativeElement.querySelector('.ddr-checkbox__label--inline'), 'Label en línea').not.toBeNull();
   });
+  it('should disable only the options marked as disabled', () => {
+    fixture.componentRef.setInput('options', [
+      { label: 'Java', value: 'java', disabled: true },
+      { label: 'Angular', value: 'angular' },
+    ]);
+    fixture.detectChanges();
+    vi.spyOn(component.clickCheck, 'emit');
+
+    const inputs = fixture.debugElement.queryAll(By.css('.ddr-checkbox__container--input'));
+    expect(inputs[0].nativeElement.classList, 'La primera opción debe estar deshabilitada').toContain('ddr-checkbox__container--input--disabled');
+    expect(inputs[0].nativeElement.getAttribute('aria-disabled'), 'Debe indicarse aria-disabled').toBe('true');
+    expect(inputs[1].nativeElement.classList, 'La segunda opción no debe estar deshabilitada').not.toContain('ddr-checkbox__container--input--disabled');
+    expect(inputs[1].nativeElement.getAttribute('aria-disabled'), 'Sin aria-disabled en la habilitada').toBeNull();
+
+    inputs[0].triggerEventHandler('click', new MouseEvent('click'));
+    fixture.detectChanges();
+    expect(component.clickCheck.emit, 'No debe emitirse al pulsar la deshabilitada').not.toHaveBeenCalled();
+    expect(component.value(), 'El valor no debe cambiar').toEqual([]);
+
+    inputs[1].triggerEventHandler('click', new MouseEvent('click'));
+    fixture.detectChanges();
+    expect(component.clickCheck.emit, 'Debe poder marcarse la habilitada').toHaveBeenCalledWith(['angular']);
+  });
+
+  it('should apply the size classes', () => {
+    fixture.detectChanges();
+    const root = fixture.nativeElement.querySelector('.ddr-checkbox') as HTMLElement;
+    expect(component.size(), 'El tamaño por defecto es medium').toBe('medium');
+    expect(root.classList.contains('ddr-checkbox--small') || root.classList.contains('ddr-checkbox--large'), 'Medium no añade modificador').toBe(false);
+
+    fixture.componentRef.setInput('size', 'small');
+    fixture.detectChanges();
+    expect(root.classList, 'Debe aplicarse small').toContain('ddr-checkbox--small');
+
+    fixture.componentRef.setInput('size', 'large');
+    fixture.detectChanges();
+    expect(root.classList, 'Debe aplicarse large').toContain('ddr-checkbox--large');
+    expect(root.classList, 'Ya no debe ser small').not.toContain('ddr-checkbox--small');
+  });
 });
 
 describe('DdrCheckboxComponent con objetos (compareFn)', () => {

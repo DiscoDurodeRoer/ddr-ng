@@ -1,6 +1,6 @@
 {
   "name": "ddr-ng-documentation",
-  "version": "22.1.0",
+  "version": "22.1.1",
   "scripts": {
     "ng": "ng",
     "prestart": "npm run generate-api",
@@ -9,6 +9,10 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test-library": "ng test ddr-ng-lib --watch false",
+    "test-a11y": "npm run build-documentation && playwright test",
+    "test-a11y-run": "playwright test",
+    "test-a11y-ui": "playwright test --ui",
+    "test-a11y-update": "npm run build-documentation && playwright test e2e/a11y.spec.ts --update-snapshots",
     "build-library": "ng build ddr-ng-lib --watch",
     "test-build-library": "ng build ddr-ng-lib && npm run test-library",
     "start-library": "ng serve --watch --port 5200",
@@ -29,7 +33,6 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^22.3.0",
     "@angular/cdk": "^22.3.0",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
@@ -47,7 +50,9 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "~22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@playwright/test": "^1.66.0",
     "@types/prismjs": "^1.26.5",
     "@vitest/coverage-v8": "^4.1.9",
     "jsdom": "^29.1.1",
